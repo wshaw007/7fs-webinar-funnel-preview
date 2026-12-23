@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<title>LIVE: 7 Figure Society — AI App Publishing Training with Adrian Faris</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F59E0B'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%231A1204'%3E7F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="tracking.js"></script>
+</head>
+<body data-page="room" class="room-body">
+<header class="site-header room-header">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="7 Figure Society home">
+      <span class="brand-mark" aria-hidden="true">7</span>
+      <span>7 FIGURE SOCIETY<small>AI App Publishing Private Training</small></span>
+    </a>
+    <div class="room-session-title hide-md"><em>Live Build &amp; Blueprint: Collecting Recurring Monthly Payouts From The Apple App Store</em></div>
+    <div class="header-meta">
+      <span class="pill pill-live"><span class="dot dot-pulse"></span>LIVE BROADCAST</span>
+      <span class="hide-sm">Host: Adrian Faris</span>
+    </div>
+  </div>
+</header>
+
+<main class="container room-wrap">
+  <div class="room-layout">
+    <section class="room-main" aria-label="Live training">
+      <!-- AEvent HLS player frame. PRODUCTION: replace .slide-stage with the AEvent embed / HLS <video>
+           (hls.js) and drive chat + offer timing from the AEvent timeline. -->
+      <div class="player-shell" id="player-shell">
+        <div class="player-frame" id="player-frame" data-aevent-embed="AEVENT_ROOM_EMBED_URL">
+          <div class="slide-stage" id="slide-stage" aria-live="polite">
+            <div class="slide-kicker" id="slide-kicker">7 Figure Society · Live Training</div>
+            <div class="slide-title" id="slide-title">Welcome! We're starting in a moment…</div>
+            <div class="slide-sub" id="slide-sub">Hosted by Adrian Faris</div>
+          </div>
+          <div class="presenter-pip" aria-hidden="true"><span class="pip-avatar">AF</span><span class="pip-name">Adrian Faris</span></div>
+          <div class="player-badges">
+            <span class="badge-live"><span class="dot dot-pulse"></span>Live</span>
+            <span class="badge-viewers"><span aria-hidden="true">👁</span> <span id="viewer-count">124</span> watching</span>
+          </div>
+          <div class="join-gate" id="join-gate">
+            <button class="btn btn-gold btn-lg" id="join-stream" type="button">▶ Join Live Stream…</button>
+          </div>
+          <div class="player-controls" aria-hidden="true">
+            <span class="time" id="player-time">00:00</span>
+            <span class="progress"><i id="player-progress"></i></span>
+            <span class="live-edge">● LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview / demo controls for internal review (remove before production) -->
+      <div class="demo-bar" id="demo-bar" role="group" aria-label="Preview controls">
+        <span class="demo-label">Preview</span>
+        <input type="range" id="timeline" min="0" max="6120" step="1" value="0" aria-label="Webinar timeline">
+        <span class="demo-time" id="demo-time">00:00</span>
+        <div class="chips">
+          <button class="chip" type="button" data-seek="0">Start</button>
+          <button class="chip" type="button" data-seek="2160">PawPulse Reveal 36:00</button>
+          <button class="chip" type="button" data-seek="3240" id="chip-offer">Offer Drop 54:00</button>
+          <button class="chip" type="button" data-seek="4080">Guarantee 68:00</button>
+          <button class="chip" type="button" data-seek="6110">Final Call 101:50</button>
+        </div>
+        <div class="speed" role="group" aria-label="Playback speed">
+          <button class="chip active" type="button" data-speed="1">1×</button>
+          <button class="chip" type="button" data-speed="10">10×</button>
+          <button class="chip" type="button" data-speed="60">60×</button>
+        </div>
+      </div>
+
+      <!-- Before the pitch: neutral reminder -->
+      <div class="offer-locked" id="offer-locked">
+        <span aria-hidden="true">👀</span>
+        <span data-copy="room.prePitch"><b>Watching Live:</b> Stay through the live <em>PawPulse</em> app reveal at minute 36 and the full <b>7 Figure Society</b> breakdown — your exclusive session enrollment link and <b>$500 Fast Start Rebate</b> unlock right here on this page.</span>
+      </div>
+
+      <!-- Sticky synced Offer CTA (appears at offer drop 54:00 / 3,240s) -->
+      <div class="offer-cta" id="offer-cta" hidden>
+        <div class="offer-cta-mini">
+          <div class="mini-badge" aria-hidden="true">7FS<br>OFFER</div>
+          <div>
+            <h3 data-copy="room.cta.title">7 Figure Society Enrollment Is Now Open — Save $394 on Full Pay + Unlock Your $500 Fast Start Rebate</h3>
+            <p data-copy="room.cta.text">Full Pay <b class="gold">$1,997</b> OR 3 Split Payments of <b>$797</b> • Backed by the 365-Day Profit Guarantee (100% Refund + $500)</p>
+          </div>
+        </div>
+        <div class="offer-cta-actions">
+          <button class="btn btn-gold" type="button" id="open-drawer" aria-haspopup="dialog" aria-controls="offer-drawer">Claim My 7 Figure Society Spot <span class="arrow" aria-hidden="true">→</span></button>
+          <a class="rescue-link" id="rescue-link" href="#" data-support data-track="Schedule" hidden>Card declined or split-pay question? <b>Book a 5-Min Enrollment Desk Call →</b></a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="chat" aria-label="Live chat">
+      <div class="chat-head">
+        <span>Live Chat</span>
+        <span class="count"><span class="dot"></span><span id="chat-count">124</span> online</span>
+      </div>
+      <div class="chat-list" id="chat-list" aria-live="polite"></div>
+      <form class="chat-foot" id="chat-form" autocomplete="off">
+        <label class="sr-only" for="chat-input">Type a message</label>
+        <input id="chat-input" type="text" placeholder="Say something…" maxlength="240">
+        <button class="btn btn-ghost btn-sm" type="submit">Send</button>
+      </form>
+    </aside>
+  </div>
+</main>
+
+<!-- Mobile sticky offer bar -->
+<div class="mobile-sticky" id="mobile-sticky" aria-label="Offer">
+  <button class="btn btn-gold" type="button" id="mobile-open-drawer">Claim My 7 Figure Society Spot →</button>
+  <a class="rescue-mini" href="#" data-support data-track="Schedule" aria-label="Card declined or split-pay question? Book a 5-minute Enrollment Desk call" title="Book a 5-Min Enrollment Desk Call">💳</a>
+</div>
+
+<!-- Offer drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="drawer" id="offer-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head">
+    <h3 id="drawer-title">Join 7 Figure Society Today</h3>
+    <button class="icon-btn" type="button" id="close-drawer" aria-label="Close offer">×</button>
+  </div>
+  <div class="drawer-body">
+    <span class="pill">SESSION ATTENDEE OFFER — ALL 8 BONUSES INCLUDED</span>
+    <p class="drawer-sub">Everything you need to pick a high-demand micro-app niche, build your first iOS app with AI in plain English, and launch on the Apple App Store — backed by our <b>365-Day Profit Guarantee (100% Refund + $500)</b>.</p>
+    <ul class="stack-list">
+      <li><span><span class="check">✓</span>Full <b>7 Figure Society</b> AI App Publishing Curriculum</span><span>$3,000 Value</span></li>
+      <li><span><span class="check">✓</span>12-Month Access to <b>Society App Engine</b> AI Builder</span><span>$5,000 Value</span></li>
+      <li><span><span class="check">✓</span><b>1-on-1 Niche &amp; App Blueprint Selection Call</b></span><span>$1,500 Value</span></li>
+      <li><span><span class="check">✓</span>All <b>8 Session Bonuses</b> Including the <b>$500 Fast Start Rebate</b></span><span>$11,785 Value</span></li>
+      <li><span><span class="check">✓</span><b>365-Day Profit Guarantee — 100% Refund + $500</b> Out of Our Pocket</span><span>🛡️</span></li>
+      <li class="total"><span>Combined Total Value</span><span>$24,785</span></li>
+    </ul>
+    <div class="drawer-price">
+      <div class="opt best">
+        <div class="amt">$1,997</div>
+        <small>Option 1 · Best Value — Save $394</small>
+        <a class="btn btn-gold btn-sm btn-block" href="#" data-checkout="full" data-track="InitiateCheckout" data-plan="full_1997" data-value="1997">Enroll Full Pay — $1,997 One-Time →</a>
+      </div>
+      <div class="opt">
+        <div class="amt">3 × $797</div>
+        <small>Option 2 · Flexible Financing · ($2,391 total)</small>
+        <a class="btn btn-outline-gold btn-sm btn-block" href="#" data-checkout="split" data-track="InitiateCheckout" data-plan="split_3x797" data-value="797">Start With Split-Pay — 3 × $797/mo →</a>
+      </div>
+    </div>
+    <div class="offer-locked" style="border-color:rgba(16,185,129,.4)">
+      <span aria-hidden="true">🛡️</span>
+      <span>Protected by our written 365-Day Profit Guarantee (100% Refund + $500). <a href="guarantee.html">[Read Full 1-Page Guarantee]</a></span>
+    </div>
+    <div class="rescue-card" id="drawer-rescue" hidden>
+      <h4>Hit a Bank Block, Card Limit, or Have a Quick Split-Pay Question?</h4>
+      <p>High-ticket checkouts occasionally trigger automated bank fraud filters — or maybe you want to walk through the 3 × $797 split-pay option, confirm how the $500 Fast Start Rebate works, or ask a quick question before locking in your spot. Zero pressure, zero hard sell: grab a quick 5-minute slot with Adrian's Enrollment Desk and we will hold your session bonuses while we get you squared away.</p>
+      <a class="btn btn-emerald btn-block btn-sm" href="#" data-support data-track="Schedule">Book a 5-Minute Enrollment Support Call →</a>
+    </div>
+    <a class="btn btn-emerald btn-block" style="margin-top:16px" href="offer.html" data-track="ViewContent">See Full Offer &amp; All 8 Session Bonuses <span class="arrow" aria-hidden="true">→</span></a>
+    <div class="pay-logos"><span class="pay-logo">VISA</span><span class="pay-logo">Mastercard</span><span class="pay-logo">Amex</span><span class="pay-logo">Apple Pay</span><span class="pay-logo">Stripe</span><span class="pay-logo">Whop</span></div>
+  </div>
+</aside>
+
+<!-- Payment support modal -->
+<div class="modal-backdrop" id="support-modal" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="support-title">
+    <button class="icon-btn" type="button" data-close-modal aria-label="Close">×</button>
+    <div class="modal-icon" aria-hidden="true">💳</div>
+    <h3 id="support-title">Hit a Bank Block, Card Limit, or Have a Quick Split-Pay Question?</h3>
+    <p>High-ticket checkouts occasionally trigger automated bank fraud filters — or maybe you want to walk through the 3 × $797 split-pay option, confirm how the $500 Fast Start Rebate works, or ask a quick question before locking in your spot. Zero pressure, zero hard sell: grab a quick 5-minute slot with Adrian's Enrollment Desk and we will hold your session bonuses while we get you squared away.</p>
+    <a class="btn btn-emerald btn-block" id="support-calendly" href="#" target="_blank" rel="noopener" data-track="Schedule">Book a 5-Minute Enrollment Support Call →</a>
+    <button class="skip-link" type="button" data-close-modal>Back to the training</button>
+  </div>
+</div>
+
+<script src="funnel-config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.SFS_FUNNEL;
+  var DURATION = CFG.webinar.durationSec;       // 102:00 runtime
+  var OFFER_AT = CFG.webinar.offerDropSec;      // first host offer drop
+  var PITCH_AT = CFG.webinar.sawPitchSec;
+  var RESCUE_AT = CFG.webinar.rescueSec || 3420;   // 57:00 payment-support rescue prompt
+
+  /* ---------- slides (placeholder frames until the recorded webinar / AEvent stream is wired) ---------- */
+  var SLIDES = [
+    { t: 0,    k: "7 Figure Society · Live Training", title: "Welcome! We're starting in a moment…", sub: "Hosted by Adrian Faris" },
+    { t: 30,   k: "Cold Hook & The PawPulse Open Loop", title: "How everyday non-technical people publish simple iOS utility apps — and collect recurring monthly payouts directly from Apple", sub: "Stay to minute 36 to see PawPulse revealed live" },
+    { t: 240,  k: "Live Build · Open Loop", title: "Today I'm building a brand-new pet-care app — PawPulse — LIVE", sub: "12 plain-English prompts → a working iOS subscription app" },
+    { t: 360,  k: "Adrian Faris's Story", title: "Losing $9,500 on a hyped model & discovering Apple's recurring shelf", sub: "Former operations analyst turned independent AI App Publisher" },
+    { t: 900,  k: "The 3 Core Pillars", title: "Zero-code AI builds · Organic App Store search discovery · Multi-app compounding", sub: "No coding. No paid ads. No showing your face." },
+    { t: 1560, k: "PawPulse Build Check-In", title: "Medication schedule, vet log & subscription paywall compiled", sub: "Full live walkthrough coming up around minute 36" },
+    { t: 2160, k: "Live PawPulse App Reveal", title: "The finished pet-care subscription app — live on screen", sub: "Built from 12 plain-English answers, zero lines of code by hand" },
+    { t: 2700, k: "Inside 7 Figure Society", title: "The core system walkthrough + price reveal", sub: "$1,997 Full Pay vs. 3 × $797 Split-Pay" },
+    { t: 3240, k: "Offer Drop + All 8 Session Bonuses", title: "$1,997 Full Pay", sub: "or 3 × $797 Split-Pay ($2,391 total) · Save $394 when you pay in full · $500 Fast Start Rebate", big: "$1,997" },
+    { t: 4080, k: "365-Day Profit Guarantee", title: "365-Day Profit Guarantee", sub: "100% Refund + $500 out of our pocket", big: "+$500" },
+    { t: 4560, k: "Live Q&A & Final Close", title: "Your Questions Answered", sub: "Full stack recap · last call at 101:50" },
+    { t: 6110, k: "Final Call", title: "Last call to join 7 Figure Society", sub: "$1,997 Full Pay or 3 × $797 Split-Pay · All 8 bonuses · 365-Day Profit Guarantee" }
+  ];
+
+  /* ---------- 17 timed host chat drops (Adrian Faris) — verbatim from copy/host-chat-drops.json (54:00 offer drop / 102:00 runtime) ---------- */
+  var HOST_DROPS = [
+    {"t": 90, "text": "Welcome in everyone! Drop where you're tuning in from in the chat. In a couple minutes I'm kicking off a live AI build of a brand-new pet-care utility app called PawPulse — stick around to see it go from 12 plain-English prompts to a working iOS subscription app.", "pinned": false},
+    {"t": 600, "text": "Be honest with me in the chat: have you ever tried dropshipping, affiliate marketing, or an agency and gotten tired of chasing ad algorithms? Drop a 'YES' if you know that feeling.", "pinned": false},
+    {"t": 1560, "text": "Quick PawPulse build check-in: our AI workflow just finished compiling the daily medication schedule, vet log, and recurring subscription paywall in the background. Full live walkthrough is coming up around minute 36!", "pinned": false},
+    {"t": 2400, "text": "There it is — PawPulse live on screen from 12 plain-English answers, zero lines of code written by hand. On a scale of 1 to 10, how wild is it seeing a real subscription app come together like that?", "pinned": false},
+    {"t": 3240, "text": "ENROLLMENT IS LIVE! Claim your 7 Figure Society spot now — $1,997 Full Pay (save $394 immediately) OR 3 monthly split payments of $797 ($2,391 total). All 8 session bonuses, the $500 Fast Start Rebate, and our written 365-Day Profit Guarantee (100% Refund + $500) are included. I'm unpacking every bonus live right now while enrollment is open!", "pinned": true, "link": "offer", "cta": "Join 7 Figure Society Now"},
+    {"t": 3420, "text": "Quick heads-up: if your bank flags a high-ticket checkout or you want to walk through the 3 × $797 split-pay option with a real human, don't stress. Grab a quick 5-minute slot with my Enrollment Desk right here and we'll hold all 8 bonuses for you.", "pinned": false, "link": "support", "cta": "Book 5-Min Payment Support Call"},
+    {"t": 3600, "text": "Bonus #1 is the $500 Fast Start Rebate: submit your first app within 30 days and we send $500 straight back to you. Full Pay at $1,997 saves you $394 — and after the rebate your effective net is $1,497.", "pinned": false, "link": "offer", "cta": "Lock In Full Pay ($1,997) + $500 Rebate"},
+    {"t": 3720, "text": "Bonuses #2 and #3 are live on the stack: the App Store Spotlight Launch Boost and the 5-Star Rating & Review Engine. Prefer to spread it out? Start today with $797 on the 3 × $797 split-pay plan ($2,391 total).", "pinned": false, "link": "split", "cta": "Start Today With 3 × $797 Split-Pay"},
+    {"t": 3840, "text": "Bonus #4 — the 2026 High-Demand Micro-App Vault with 100 vetted niches — means you never have to guess what to build. Claim your seat now and bring your favorites to your 1-on-1 Niche Call.", "pinned": false, "link": "offer", "cta": "Claim Your Seat + 100-Niche Vault"},
+    {"t": 3990, "text": "Bonus #8 — the Partner Seat Pass! Bring your spouse, family member, or business partner into 7 Figure Society with their own login at $0 extra cost. Full stack: $24,785 in total value.", "pinned": false, "link": "offer", "cta": "Join With Free Partner Seat Pass"},
+    {"t": 4110, "text": "Every enrollment is backed in writing by our 365-Day Profit Guarantee: follow the 4 milestones, publish your first utility app, and if you aren't profitable within 365 days, we refund 100% of what you paid PLUS send you $500 out of our pocket.", "pinned": false, "link": "offer", "cta": "Enroll Risk-Free (365-Day Guarantee + $500)"},
+    {"t": 4440, "text": "Seeing a couple card-limit messages come in — totally normal on a $1,997 or $797 checkout. Use this direct Enrollment Desk link to book a quick 5-minute call so our team can help clear your bank or set up your split-pay smoothly.", "pinned": false, "link": "support", "cta": "Get Instant Checkout & Financing Help"},
+    {"t": 4680, "text": "Answering your questions live now — no coding, no tech degree needed, just 12 plain-English answers. If you're ready, the enrollment button is still right below the video: $1,997 Full Pay or 3 × $797 split-pay.", "pinned": false, "link": "offer", "cta": "Claim Your 7 Figure Society Seat"},
+    {"t": 4950, "text": "As soon as you enroll, your onboarding dashboard lets you book your 60-minute 1-on-1 Niche & App Blueprint Selection Call within the next 48 hours, so you never guess what to build.", "pinned": false, "link": "offer", "cta": "Enroll & Book Your 1-on-1 Niche Call"},
+    {"t": 5220, "text": "Still finishing checkout or sorting out financing? No rush — take your time, and if your card gets flagged, the Enrollment Desk can help. Your seat includes all 8 bonuses and the $500 Fast Start Rebate.", "pinned": false, "link": "offer", "cta": "Finish My Enrollment"},
+    {"t": 5505, "text": "Quick reminder: the optional $147 App Store Launch & ASO Conversion Vault on checkout is just that — optional. Everything you need to launch is already inside 7 Figure Society. If you've been burned before, remember you're protected by 100% Refund + $500 for a full 365 days.", "pinned": false, "link": "offer", "cta": "Claim Your Seat — Backed By The 365-Day Guarantee"},
+    {"t": 6110, "text": "LAST CALL! We're wrapping up the broadcast right now. Click the button below to claim your 7 Figure Society spot — $1,997 Full Pay or 3 × $797 split-pay — lock in all 8 bonuses and the $500 Fast Start Rebate, and schedule your 1-on-1 Niche Call. I'll see you inside!", "pinned": true, "link": "offer", "cta": "Final Call — Join 7 Figure Society"},
+  ];
+
+  /* ---------- simulated attendee chat (atmosphere) ---------- */
+  var ATTENDEES = [
+    [20, "Marcus T", "Just joined from Texas 👋"], [95, "Priya S", "Excited for this!"],
+    [180, "Danielle R", "Hello everyone!"], [330, "Kevin O", "Can you hear Adrian ok? Audio is great here"],
+    [520, "Sofia M", "Love this already"], [760, "James L", "Never thought about apps this way"],
+    [1010, "Hannah B", "Taking notes 📝"], [1240, "Omar A", "This makes so much sense"],
+    [1530, "Lucy W", "Can't wait to see the live build!"], [1780, "Daniel K", "Watching from the UK 🇬🇧"],
+    [2050, "Nina P", "So AI does the coding part?"], [2300, "Chris D", "Mind blown 🤯"],
+    [2560, "Rachel G", "Where do we join?"], [2700, "Tom H", "Just signed up! 🙌"],
+    [3050, "Aisha N", "The guarantee is amazing"], [3400, "Ben C", "Split payments worked for me ✅"],
+    [3700, "Maria V", "Is this beginner friendly?"], [4100, "Leo F", "I'm in!"],
+    [4500, "Grace E", "This is the best training I've watched"], [5000, "Sam J", "How much time per week?"],
+    [5400, "Olivia T", "Thank you Adrian!"], [5800, "Noah R", "Just joined, let's go 🚀"]
+  ];
+
+  var WELCOME = { t: 0, system: true, text: "Welcome to the live training! Chat is moderated. Please be respectful." };
+
+  /* ---------- state ---------- */
+  var params = new URLSearchParams(location.search);
+  var t = 0;
+  var speed = 1;
+  var joined = false;
+  var lastTick = null;
+  var sawPitchSent = false;
+  var rendered = new Set();
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    gate: $("join-gate"), time: $("player-time"), prog: $("player-progress"), viewers: $("viewer-count"), chatCount: $("chat-count"),
+    slider: $("timeline"), demoTime: $("demo-time"), kicker: $("slide-kicker"), title: $("slide-title"), sub: $("slide-sub"),
+    cta: $("offer-cta"), locked: $("offer-locked"), sticky: $("mobile-sticky"), chat: $("chat-list"),
+    drawer: $("offer-drawer"), backdrop: $("drawer-backdrop"), stage: $("slide-stage")
+  };
+
+  function fmt(s) { s = Math.max(0, Math.floor(s)); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; var mm = (h ? String(m).padStart(2, "0") : String(m).padStart(2, "0")); return (h ? h + ":" : "") + mm + ":" + String(x).padStart(2, "0"); }
+
+  /* Viewer curve mirroring the reference JIT room: 124 → 150 @2m → 280 peak @15m → ~300 at end, with small jitter */
+  function viewers(sec) {
+    var m = sec / 60, v;
+    if (m < 2) v = 124 + (150 - 124) * (m / 2);
+    else if (m < 15) v = 150 + (280 - 150) * ((m - 2) / 13);
+    else v = 280 + (300 - 280) * Math.min(1, (m - 15) / 85);
+    v += Math.round(Math.sin(sec / 37) * 2 + Math.sin(sec / 11));
+    return Math.round(v);
+  }
+
+  function currentSlide(sec) { var s = SLIDES[0]; for (var i = 0; i < SLIDES.length; i++) if (SLIDES[i].t <= sec) s = SLIDES[i]; return s; }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function allMessages() {
+    var list = [WELCOME];
+    ATTENDEES.forEach(function (a) { list.push({ t: a[0], name: a[1], text: a[2] }); });
+    HOST_DROPS.forEach(function (h, i) { list.push({ t: h.t, host: true, text: h.text, link: h.link, cta: h.cta, pinned: h.pinned, idx: i + 1 }); });
+    return list.sort(function (a, b) { return a.t - b.t; });
+  }
+  var MESSAGES = allMessages();
+
+  function msgNode(m) {
+    var div = document.createElement("div");
+    if (m.system) {
+      div.className = "msg system";
+      div.innerHTML = '<div class="msg-body"><div class="msg-text">' + esc(m.text) + '</div></div>';
+      return div;
+    }
+    var name = m.host ? "Adrian Faris" : m.name;
+    var initials = name.split(" ").map(function (p) { return p[0]; }).join("").slice(0, 2);
+    var link = "";
+    if (m.host && m.link === "offer") link = ' <a href="offer.html" data-chat-offer>👉 ' + esc(m.cta) + '</a>';
+    if (m.host && m.link === "split") link = ' <a href="' + esc(CFG.checkout.split) + '" data-checkout="split">👉 ' + esc(m.cta) + '</a>';
+    if (m.host && m.link === "support") link = ' <a href="#" data-support>👉 ' + esc(m.cta) + '</a>';
+    div.className = "msg" + (m.host ? " host" : "") + (m.host && m.pinned ? " pinned" : "");
+    if (m.host) div.dataset.hostDrop = m.idx;
+    div.innerHTML = '<div class="msg-avatar" aria-hidden="true">' + esc(initials) + '</div><div class="msg-body"><div class="msg-meta"><b>' + esc(name) + '</b>' + (m.host ? '<span class="tag">HOST</span>' + (m.pinned ? '<span class="tag tag-pinned">📌 PINNED</span>' : '') : '') + '<time>' + fmt(m.t) + '</time></div><div class="msg-text">' + esc(m.text) + link + '</div></div>';
+    return div;
+  }
+
+  function renderChat(rebuild) {
+    if (rebuild) { els.chat.innerHTML = ""; rendered.clear(); }
+    var added = false;
+    MESSAGES.forEach(function (m, i) {
+      if (m.t <= t && !rendered.has(i)) { els.chat.appendChild(msgNode(m)); rendered.add(i); added = true; }
+    });
+    if (added || rebuild) {
+      window.SFS.decorateAll(els.chat);
+      els.chat.scrollTop = els.chat.scrollHeight;
+    }
+  }
+
+  function render() {
+    els.time.textContent = fmt(t);
+    els.demoTime.textContent = fmt(t);
+    els.slider.value = String(Math.floor(t));
+    els.prog.style.width = (t / DURATION * 100).toFixed(2) + "%";
+    var v = viewers(t);
+    els.viewers.textContent = v;
+    els.chatCount.textContent = v;
+
+    var s = currentSlide(t);
+    if (els.stage.dataset.t !== String(s.t)) {
+      els.stage.dataset.t = String(s.t);
+      els.kicker.textContent = s.k;
+      els.title.innerHTML = s.big ? '<span class="slide-big">' + esc(s.big) + '</span>' : esc(s.title);
+      els.sub.textContent = s.big ? s.title + " · " + s.sub : s.sub;
+    }
+
+    var offerOn = t >= OFFER_AT;
+    els.cta.hidden = !offerOn;
+    els.locked.hidden = offerOn;
+    els.sticky.classList.toggle("show", offerOn);
+    var rescueOn = t >= RESCUE_AT;
+    if ($("rescue-link")) $("rescue-link").hidden = !offerOn;
+    var rm = document.querySelector("#mobile-sticky .rescue-mini"); if (rm) rm.hidden = !offerOn;
+    if ($("drawer-rescue")) $("drawer-rescue").hidden = !rescueOn;
+    document.body.classList.toggle("room-has-sticky", offerOn);
+
+    document.querySelectorAll("[data-seek]").forEach(function (b) {
+      b.classList.toggle("active", Math.abs(Number(b.dataset.seek) - t) < 45);
+    });
+
+    if (!sawPitchSent && t >= PITCH_AT) { sawPitchSent = true; window.SFS.track("SawPitch", { watch_seconds: Math.floor(t) }); try { localStorage.setItem("sfs_saw_pitch", "1"); } catch (e) {} }
+    renderChat(false);
+  }
+
+  function seek(sec) {
+    var prev = t;
+    t = Math.max(0, Math.min(DURATION, sec));
+    renderChat(t < prev);
+    render();
+  }
+
+  function loop(ts) {
+    if (lastTick == null) lastTick = ts;
+    var dt = (ts - lastTick) / 1000;
+    lastTick = ts;
+    if (joined && t < DURATION) { t = Math.min(DURATION, t + dt * speed); render(); }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- join gate (matches reference "Join Live Stream…" click-to-start) ---------- */
+  function joinStream() {
+    if (joined) return;
+    joined = true;
+    els.gate.hidden = true;
+    window.SFS.track("ViewContent", { content_category: "webinar_room_join" });
+    try { if (!localStorage.getItem("sfs_replay_start")) localStorage.setItem("sfs_replay_start", String(Date.now())); } catch (e) {}
+  }
+  $("join-stream").addEventListener("click", joinStream);
+
+  /* preview controls */
+  els.slider.addEventListener("input", function () { joinStream(); seek(Number(els.slider.value)); });
+  document.querySelectorAll("[data-seek]").forEach(function (b) {
+    b.addEventListener("click", function () { joinStream(); seek(Number(b.dataset.seek)); });
+  });
+  document.querySelectorAll("[data-speed]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      speed = Number(b.dataset.speed);
+      document.querySelectorAll("[data-speed]").forEach(function (x) { x.classList.toggle("active", x === b); });
+    });
+  });
+
+  /* drawer */
+  var lastFocus = null;
+  function openDrawer() {
+    lastFocus = document.activeElement;
+    els.backdrop.hidden = false; els.drawer.hidden = false;
+    requestAnimationFrame(function () { els.backdrop.classList.add("open"); els.drawer.classList.add("open"); });
+    $("close-drawer").focus();
+    document.body.style.overflow = "hidden";
+    window.SFS.track("ViewContent", { content_category: "offer_drawer_open" });
+  }
+  function closeDrawer() {
+    els.backdrop.classList.remove("open"); els.drawer.classList.remove("open");
+    setTimeout(function () { els.backdrop.hidden = true; els.drawer.hidden = true; }, 300);
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  $("open-drawer").addEventListener("click", openDrawer);
+  $("mobile-open-drawer").addEventListener("click", openDrawer);
+  $("close-drawer").addEventListener("click", closeDrawer);
+  els.backdrop.addEventListener("click", closeDrawer);
+
+  /* support modal + checkout links */
+  var modal = $("support-modal");
+  function openSupport() { modal.hidden = false; requestAnimationFrame(function () { modal.classList.add("open"); }); }
+  function closeSupport() { modal.classList.remove("open"); setTimeout(function () { modal.hidden = true; }, 200); }
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest("[data-support]");
+    if (s) { e.preventDefault(); openSupport(); return; }
+    var c = e.target.closest("[data-checkout]");
+    if (c) {
+      e.preventDefault();
+      var url = CFG.checkout[c.dataset.checkout];
+      window.SFS.go(url);
+    }
+    if (e.target.closest("[data-close-modal]")) closeSupport();
+  });
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeSupport(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!modal.hidden) closeSupport();
+    else if (!els.drawer.hidden) closeDrawer();
+  });
+  $("support-calendly").setAttribute("href", CFG.calendlySupport);
+
+  /* user chat */
+  $("chat-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = $("chat-input");
+    var text = input.value.trim();
+    if (!text) return;
+    var lead = {}; try { lead = JSON.parse(localStorage.getItem("sfs_lead") || "{}"); } catch (x) {}
+    els.chat.appendChild(msgNode({ t: t, name: (lead.name || params.get("n") || "You"), text: text }));
+    els.chat.scrollTop = els.chat.scrollHeight;
+    input.value = "";
+  });
+
+  /* checkout links inside drawer */
+  document.querySelectorAll("#offer-drawer [data-checkout]").forEach(function (a) { a.setAttribute("href", CFG.checkout[a.dataset.checkout]); });
+  window.SFS.decorateAll();
+  $("support-calendly").setAttribute("href", window.SFS.decorate(CFG.calendlySupport));
+
+  /* URL preview helpers: room.html?t=2520&join=1 */
+  if (params.get("join") === "1" || params.get("t")) joinStream();
+  if (params.get("t")) seek(Number(params.get("t")) || 0);
+  render();
+  requestAnimationFrame(loop);
+
+  window.SFS_ROOM = { seek: seek, join: joinStream, get time() { return t; }, hostDrops: HOST_DROPS.length, openDrawer: openDrawer };
+})();
+</script>
+</body>
+</html>
