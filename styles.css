@@ -1737,3 +1737,23 @@ body[data-page="room"] .chat-pitch-dock .pitch-note{color:#B45309;font-weight:80
 body[data-page="room"] .chat-pitch-dock .pitch-btn{border-radius:16px;background:var(--cta-grad,linear-gradient(180deg,#F59E0B 0%,#D97706 100%));color:#FFFFFF!important;font-weight:800;letter-spacing:.02em;box-shadow:var(--gold-glow,0 12px 32px -10px rgba(217,119,6,.55)),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
 body[data-page="room"] .chat-pitch-dock .pitch-btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
 body[data-page="room"] .chat-pitch-dock .pitch-btn:active{transform:translateY(1px) scale(.995)}
+
+/* ---------- Dec 24 2026, 7:04 PM: shimmer / shine sweep on the orange room buttons (Warren: "On the button should have a shimmer effect") ----------
+   Applies to the claim button under the video, the mobile sticky claim button and the chat pitch card button.
+   The shine is a ::after band behind the button text (z-index -1 inside the button's own stacking context), clipped by overflow:hidden. */
+body[data-page="room"] #open-drawer,
+body[data-page="room"] #mobile-open-drawer,
+body[data-page="room"] .chat-pitch-dock .pitch-btn{position:relative;overflow:hidden;isolation:isolate}
+body[data-page="room"] #open-drawer::after,
+body[data-page="room"] #mobile-open-drawer::after,
+body[data-page="room"] .chat-pitch-dock .pitch-btn::after{content:"";position:absolute;top:-60%;bottom:-60%;left:0;width:38%;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.18) 30%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.18) 70%,rgba(255,255,255,0) 100%);transform:translateX(-160%) skewX(-20deg);animation:btnShimmer 4.2s ease-in-out infinite;will-change:transform}
+@keyframes btnShimmer{
+  0%{transform:translateX(-160%) skewX(-20deg)}
+  32%{transform:translateX(420%) skewX(-20deg)}
+  100%{transform:translateX(420%) skewX(-20deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  body[data-page="room"] #open-drawer::after,
+  body[data-page="room"] #mobile-open-drawer::after,
+  body[data-page="room"] .chat-pitch-dock .pitch-btn::after{animation:none;opacity:0}
+}
