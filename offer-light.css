@@ -132,3 +132,18 @@ a{color:#B45309}
 @media (max-width:480px){
   body[data-page="offer"] .brand-logo{height:34px}
 }
+
+/* ---------- Dec 24 2026, 4:17 PM: Warren said the green on the light offer page looks too light. Deeper greens. ---------- */
+:root{--emerald:#047857;--emerald-2:#065F46;--emerald-soft:#D1FAE5}
+.pill-emerald{background:#D1FAE5;color:#065F46;border-color:#6EE7B7}
+.save-tag{background:#D1FAE5;color:#065F46;border-color:#6EE7B7}
+.check{color:#047857}
+.btn-emerald{background:linear-gradient(180deg,#065F46,#064E3B);color:#FFFFFF}
+.bump{border-color:#059669;background:#DCFCE7}
+.bump.selected{background:#BBF7D0}
+.bump-flag{background:#065F46;color:#FFFFFF}
+.bump .bump-price{color:#065F46}
+.stack-list li .emerald{color:#065F46}
+.guarantee-band{border-color:#6EE7B7;background:radial-gradient(600px 300px at 0% 0%,rgba(4,120,87,.22),transparent 60%),linear-gradient(180deg,#D1FAE5,#FFFFFF)}
+.guarantee-band .emerald{color:#065F46}
+.shield{filter:drop-shadow(0 18px 30px rgba(4,120,87,.35))}
