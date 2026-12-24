@@ -502,3 +502,6 @@ p{margin:0 0 1em}
 }
 
 /* ---------- Dec 24 2026, 4:06-4:07 PM: orange logo icon on all pages; dark mode has no white plate, wordmark text is white (img/7fs-logo-dark.png). ---------- */
+
+/* ---------- Dec 24 2026, 4:11 PM: Warren asked to remove the scrolling ticker strip on the offer page. Hidden, not deleted. ---------- */
+body[data-page="offer"] .ticker{display:none!important}
