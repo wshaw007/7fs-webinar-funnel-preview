@@ -1527,3 +1527,8 @@ body[data-page="room"][data-theme="dark"] .room-header .brand-logo-plate{padding
 body[data-page="room"][data-theme="light"] .room-header .brand-logo-plate{background:transparent;padding:0;box-shadow:none;border-radius:0}
 body[data-page="room"][data-theme="dark"] .room-header .brand-logo-plate{margin-left:-10px}
 @media (max-width:640px){ body[data-page="room"][data-theme="dark"] .room-header .brand-logo-plate{padding:4px 8px;margin-left:-8px} }
+
+/* ---------- Dec 24 2026, 4:06-4:07 PM: orange logo icon on all pages; dark mode has no white plate, wordmark text is white (img/7fs-logo-dark.png). ---------- */
+.brand-logo.logo-on-dark{display:none}
+body[data-page="room"][data-theme="dark"] .brand-logo.logo-on-light{display:none}
+body[data-page="room"][data-theme="dark"] .brand-logo.logo-on-dark{display:block}
