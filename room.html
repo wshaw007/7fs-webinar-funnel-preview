@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#070B14">
 <title>LIVE: 7 Figure Society — AI App Publishing Training with Adrian Faris</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F59E0B'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%231A1204'%3E7F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,12 @@
             <div class="slide-title" id="slide-title">Welcome! We're starting in a moment…</div>
             <div class="slide-sub" id="slide-sub">Hosted by Adrian Faris</div>
           </div>
-          <div class="presenter-pip" aria-hidden="true"><span class="pip-avatar">AF</span><span class="pip-name">Adrian Faris</span></div>
+          <div class="presenter-pip host-video-slot" id="host-video-slot" data-host-video-slot aria-label="F10 · Host talking video – coming soon" data-slot="F10">
+            <!-- HOST TALKING VIDEO SLOT: set hostVideo.src (MP4) or hostVideo.embedUrl (VTurb/iframe) in funnel-config.js -->
+            <video id="host-video" muted playsinline loop preload="none" hidden></video>
+            <iframe id="host-video-embed" title="Host talking video" allow="autoplay; fullscreen" hidden></iframe>
+            <div class="host-video-ph" id="host-video-ph"><span class="hv-ico" aria-hidden="true">▶</span><span class="hv-label"><b class="slot-id">F10</b> · Host video – coming soon</span><span class="hv-name">Adrian Faris</span></div>
+          </div>
           <div class="player-badges">
             <span class="badge-live"><span class="dot dot-pulse"></span>Live</span>
             <span class="badge-viewers"><span aria-hidden="true">👁</span> <span id="viewer-count">124</span> watching</span>
@@ -56,29 +61,12 @@
         </div>
       </div>
 
-      <!-- Preview / demo controls for internal review (remove before production) -->
-      <div class="demo-bar" id="demo-bar" role="group" aria-label="Preview controls">
-        <span class="demo-label">Preview</span>
-        <input type="range" id="timeline" min="0" max="6120" step="1" value="0" aria-label="Webinar timeline">
-        <span class="demo-time" id="demo-time">00:00</span>
-        <div class="chips">
-          <button class="chip" type="button" data-seek="0">Start</button>
-          <button class="chip" type="button" data-seek="2160">PawPulse Reveal 36:00</button>
-          <button class="chip" type="button" data-seek="3240" id="chip-offer">Offer Drop 54:00</button>
-          <button class="chip" type="button" data-seek="4080">Guarantee 68:00</button>
-          <button class="chip" type="button" data-seek="6110">Final Call 101:50</button>
-        </div>
-        <div class="speed" role="group" aria-label="Playback speed">
-          <button class="chip active" type="button" data-speed="1">1×</button>
-          <button class="chip" type="button" data-speed="10">10×</button>
-          <button class="chip" type="button" data-speed="60">60×</button>
-        </div>
-      </div>
+      <!-- Preview scrubber / chapter jumps / speed controls removed from the visible UI (rev3). Dev-only time jump: room.html?t=3240 (or window.SFS_ROOM.seek(sec)). -->
 
       <!-- Before the pitch: neutral reminder -->
       <div class="offer-locked" id="offer-locked">
         <span aria-hidden="true">👀</span>
-        <span data-copy="room.prePitch"><b>Watching Live:</b> Stay through the live <em>PawPulse</em> app reveal at minute 36 and the full <b>7 Figure Society</b> breakdown — your exclusive session enrollment link and <b>$500 Fast Start Rebate</b> unlock right here on this page.</span>
+        <span data-copy="room.prePitch"><b>Watching Live:</b> Stay through the live <em>PawPulse</em> app reveal at minute 34 and the full <b>7 Figure Society</b> breakdown — your exclusive session enrollment link and <b>$500 Fast Start Rebate</b> unlock right here on this page.</span>
       </div>
 
       <!-- Sticky synced Offer CTA (appears at offer drop 54:00 / 3,240s) -->
@@ -86,13 +74,13 @@
         <div class="offer-cta-mini">
           <div class="mini-badge" aria-hidden="true">7FS<br>OFFER</div>
           <div>
-            <h3 data-copy="room.cta.title">7 Figure Society Enrollment Is Now Open — Save $394 on Full Pay + Unlock Your $500 Fast Start Rebate</h3>
-            <p data-copy="room.cta.text">Full Pay <b class="gold">$1,997</b> OR 3 Split Payments of <b>$797</b> • Backed by the 365-Day Profit Guarantee (100% Refund + $500)</p>
+            <h3 data-copy="room.cta.title">7 Figure Society Enrollment Is Now Open — Save $194 on Full Pay + Unlock Your $500 Fast Start Rebate</h3>
+            <p data-copy="room.cta.text">Do-It-Yourself Full Pay <b class="gold">$997</b> OR 3 Split Payments of <b>$397</b> · Done-For-You <b class="gold">$1,997</b> • Backed by the 365-Day Profit Guarantee (100% Refund + $500)</p>
           </div>
         </div>
         <div class="offer-cta-actions">
           <button class="btn btn-gold" type="button" id="open-drawer" aria-haspopup="dialog" aria-controls="offer-drawer">Claim My 7 Figure Society Spot <span class="arrow" aria-hidden="true">→</span></button>
-          <a class="rescue-link" id="rescue-link" href="#" data-support data-track="Schedule" hidden>Card declined or split-pay question? <b>Book a 5-Min Enrollment Desk Call →</b></a>
+          <a class="rescue-link" id="rescue-link" href="#" data-support data-track="Schedule" hidden>Payment trouble? <b>Book a 5-min call →</b></a>
         </div>
       </div>
     </section>
@@ -131,21 +119,21 @@
     <ul class="stack-list">
       <li><span><span class="check">✓</span>Full <b>7 Figure Society</b> AI App Publishing Curriculum</span><span>$3,000 Value</span></li>
       <li><span><span class="check">✓</span>12-Month Access to <b>Society App Engine</b> AI Builder</span><span>$5,000 Value</span></li>
-      <li><span><span class="check">✓</span><b>1-on-1 Niche &amp; App Blueprint Selection Call</b></span><span>$1,500 Value</span></li>
+      <li><span><span class="check">✓</span><b>1-on-1 Niche &amp; App Blueprint Selection Call</b></span><span>Priceless</span></li>
       <li><span><span class="check">✓</span>All <b>8 Session Bonuses</b> Including the <b>$500 Fast Start Rebate</b></span><span>$11,785 Value</span></li>
       <li><span><span class="check">✓</span><b>365-Day Profit Guarantee — 100% Refund + $500</b> Out of Our Pocket</span><span>🛡️</span></li>
-      <li class="total"><span>Combined Total Value</span><span>$24,785</span></li>
+      <li class="total"><span>Combined Total Value</span><span>$23,285</span></li>
     </ul>
     <div class="drawer-price">
       <div class="opt best">
-        <div class="amt">$1,997</div>
-        <small>Option 1 · Best Value — Save $394</small>
-        <a class="btn btn-gold btn-sm btn-block" href="#" data-checkout="full" data-track="InitiateCheckout" data-plan="full_1997" data-value="1997">Enroll Full Pay — $1,997 One-Time →</a>
+        <div class="amt">$997</div>
+        <small>Option 1 · Do-It-Yourself · Best Value — Save $194</small>
+        <a class="btn btn-gold btn-sm btn-block" href="#" data-checkout="full" data-track="InitiateCheckout" data-plan="full_997" data-value="997">Enroll Full Pay — $997 One-Time →</a>
       </div>
       <div class="opt">
-        <div class="amt">3 × $797</div>
-        <small>Option 2 · Flexible Financing · ($2,391 total)</small>
-        <a class="btn btn-outline-gold btn-sm btn-block" href="#" data-checkout="split" data-track="InitiateCheckout" data-plan="split_3x797" data-value="797">Start With Split-Pay — 3 × $797/mo →</a>
+        <div class="amt">3 × $397</div>
+        <small>Option 2 · Flexible Financing · ($1,191 total)</small>
+        <a class="btn btn-outline-gold btn-sm btn-block" href="#" data-checkout="split" data-track="InitiateCheckout" data-plan="split_3x397" data-value="397">Start With Split-Pay — 3 × $397/mo →</a>
       </div>
     </div>
     <div class="offer-locked" style="border-color:rgba(16,185,129,.4)">
@@ -154,7 +142,7 @@
     </div>
     <div class="rescue-card" id="drawer-rescue" hidden>
       <h4>Hit a Bank Block, Card Limit, or Have a Quick Split-Pay Question?</h4>
-      <p>High-ticket checkouts occasionally trigger automated bank fraud filters — or maybe you want to walk through the 3 × $797 split-pay option, confirm how the $500 Fast Start Rebate works, or ask a quick question before locking in your spot. Zero pressure, zero hard sell: grab a quick 5-minute slot with Adrian's Enrollment Desk and we will hold your session bonuses while we get you squared away.</p>
+      <p>High-ticket checkouts occasionally trigger automated bank fraud filters — or maybe you want to walk through the split-pay option, confirm how the $500 Fast Start Rebate works, or ask a quick question before locking in your spot. Zero pressure, zero hard sell: grab a quick 5-minute slot with Adrian's Enrollment Desk and we will hold your session bonuses while we get you squared away.</p>
       <a class="btn btn-emerald btn-block btn-sm" href="#" data-support data-track="Schedule">Book a 5-Minute Enrollment Support Call →</a>
     </div>
     <a class="btn btn-emerald btn-block" style="margin-top:16px" href="offer.html" data-track="ViewContent">See Full Offer &amp; All 8 Session Bonuses <span class="arrow" aria-hidden="true">→</span></a>
@@ -168,7 +156,7 @@
     <button class="icon-btn" type="button" data-close-modal aria-label="Close">×</button>
     <div class="modal-icon" aria-hidden="true">💳</div>
     <h3 id="support-title">Hit a Bank Block, Card Limit, or Have a Quick Split-Pay Question?</h3>
-    <p>High-ticket checkouts occasionally trigger automated bank fraud filters — or maybe you want to walk through the 3 × $797 split-pay option, confirm how the $500 Fast Start Rebate works, or ask a quick question before locking in your spot. Zero pressure, zero hard sell: grab a quick 5-minute slot with Adrian's Enrollment Desk and we will hold your session bonuses while we get you squared away.</p>
+    <p>High-ticket checkouts occasionally trigger automated bank fraud filters — or maybe you want to walk through the split-pay option, confirm how the $500 Fast Start Rebate works, or ask a quick question before locking in your spot. Zero pressure, zero hard sell: grab a quick 5-minute slot with Adrian's Enrollment Desk and we will hold your session bonuses while we get you squared away.</p>
     <a class="btn btn-emerald btn-block" id="support-calendly" href="#" target="_blank" rel="noopener" data-track="Schedule">Book a 5-Minute Enrollment Support Call →</a>
     <button class="skip-link" type="button" data-close-modal>Back to the training</button>
   </div>
@@ -179,46 +167,51 @@
 (function () {
   "use strict";
   var CFG = window.SFS_FUNNEL;
-  var DURATION = CFG.webinar.durationSec;       // 102:00 runtime
+  var DURATION = CFG.webinar.durationSec;       // 90:00 runtime (v2)
   var OFFER_AT = CFG.webinar.offerDropSec;      // first host offer drop
   var PITCH_AT = CFG.webinar.sawPitchSec;
   var RESCUE_AT = CFG.webinar.rescueSec || 3420;   // 57:00 payment-support rescue prompt
 
   /* ---------- slides (placeholder frames until the recorded webinar / AEvent stream is wired) ---------- */
   var SLIDES = [
+    // Placeholder slide frames synced to the v2 beat map (90:00 runtime, offer drop 54:00)
     { t: 0,    k: "7 Figure Society · Live Training", title: "Welcome! We're starting in a moment…", sub: "Hosted by Adrian Faris" },
-    { t: 30,   k: "Cold Hook & The PawPulse Open Loop", title: "How everyday non-technical people publish simple iOS utility apps — and collect recurring monthly payouts directly from Apple", sub: "Stay to minute 36 to see PawPulse revealed live" },
-    { t: 240,  k: "Live Build · Open Loop", title: "Today I'm building a brand-new pet-care app — PawPulse — LIVE", sub: "12 plain-English prompts → a working iOS subscription app" },
-    { t: 360,  k: "Adrian Faris's Story", title: "Losing $9,500 on a hyped model & discovering Apple's recurring shelf", sub: "Former operations analyst turned independent AI App Publisher" },
-    { t: 900,  k: "The 3 Core Pillars", title: "Zero-code AI builds · Organic App Store search discovery · Multi-app compounding", sub: "No coding. No paid ads. No showing your face." },
-    { t: 1560, k: "PawPulse Build Check-In", title: "Medication schedule, vet log & subscription paywall compiled", sub: "Full live walkthrough coming up around minute 36" },
-    { t: 2160, k: "Live PawPulse App Reveal", title: "The finished pet-care subscription app — live on screen", sub: "Built from 12 plain-English answers, zero lines of code by hand" },
-    { t: 2700, k: "Inside 7 Figure Society", title: "The core system walkthrough + price reveal", sub: "$1,997 Full Pay vs. 3 × $797 Split-Pay" },
-    { t: 3240, k: "Offer Drop + All 8 Session Bonuses", title: "$1,997 Full Pay", sub: "or 3 × $797 Split-Pay ($2,391 total) · Save $394 when you pay in full · $500 Fast Start Rebate", big: "$1,997" },
-    { t: 4080, k: "365-Day Profit Guarantee", title: "365-Day Profit Guarantee", sub: "100% Refund + $500 out of our pocket", big: "+$500" },
-    { t: 4560, k: "Live Q&A & Final Close", title: "Your Questions Answered", sub: "Full stack recap · last call at 101:50" },
-    { t: 6110, k: "Final Call", title: "Last call to join 7 Figure Society", sub: "$1,997 Full Pay or 3 × $797 Split-Pay · All 8 bonuses · 365-Day Profit Guarantee" }
+    { t: 20,   k: "Cold Hook & The PawPulse Open Loop", title: "How everyday non-technical people publish simple iOS utility apps — and collect recurring monthly payouts directly from Apple", sub: "Stay to minute 34 to see PawPulse revealed live" },
+    { t: 65,   k: "Host Payout Proof", title: "Real recurring payouts from Apple — Adrian's own App Store results", sub: "Proof first, then the live build" },
+    { t: 390,  k: "Adrian Faris's Story", title: "Losing $9,500 on a hyped model & discovering Apple's recurring shelf", sub: "Former operations analyst turned independent AI App Publisher" },
+    { t: 870,  k: "The 3 Core Pillars", title: "Zero-code AI builds · Organic App Store search discovery · Multi-app compounding", sub: "No coding. No paid ads. No showing your face." },
+    { t: 2040, k: "Live PawPulse App Reveal", title: "The finished pet-care subscription app — live on screen", sub: "Built from plain-English answers, zero lines of code by hand" },
+    { t: 2460, k: "Inside 7 Figure Society", title: "The core system walkthrough", sub: "How members go from idea to a published subscription app" },
+    { t: 2895, k: "Price Reveal", title: "7 Figure Society pricing", sub: "Do-It-Yourself $997 Full Pay vs. 3 × $397 Split-Pay · Save $194 when you pay in full" },
+    { t: 3240, k: "Offer Drop + All 8 Session Bonuses", title: "$997 Full Pay", sub: "Do-It-Yourself · or 3 × $397 Split-Pay ($1,191 total) · Save $194 when you pay in full · $500 Fast Start Rebate", big: "$997" },
+    { t: 3495, k: "365-Day Profit Guarantee", title: "365-Day Profit Guarantee", sub: "100% Refund + $500 out of our pocket · covers Do-It-Yourself & Done-For-You", big: "+$500" },
+    { t: 3690, k: "Member Proof Wall", title: "Real Member Results", sub: "Verified member results from inside 7 Figure Society" },
+    { t: 3990, k: "Member Interview", title: "Live-Style Member Interview", sub: "A member walks through their journey step by step" },
+    { t: 4410, k: "Live Q&A", title: "Your Questions Answered", sub: "Rapid-fire Q&A moderated by Maya" },
+    { t: 4830, k: "Your Life In Weeks", title: "Your Life In Weeks", sub: "What one decision today looks like a year from now" },
+    { t: 5010, k: "Done-For-You Launch Tier", title: "Want our team to build App #1 for you?", sub: "Done-For-You Launch Tier · $1,997 Full Pay · only for the first 10 buyers" },
+    { t: 5190, k: "Final Call", title: "Last call to join 7 Figure Society", sub: "Only a few of those 33 partner spots left · Do-It-Yourself $997 or Done-For-You $1,997 Full Pay · 365-Day Profit Guarantee" }
   ];
 
-  /* ---------- 17 timed host chat drops (Adrian Faris) — verbatim from copy/host-chat-drops.json (54:00 offer drop / 102:00 runtime) ---------- */
+  /* ---------- 17 timed chat drops (Adrian Faris / co-host Maya) — verbatim from copy/host-chat-drops.json (v2: 54:00 offer drop / 90:00 runtime) ---------- */
   var HOST_DROPS = [
-    {"t": 90, "text": "Welcome in everyone! Drop where you're tuning in from in the chat. In a couple minutes I'm kicking off a live AI build of a brand-new pet-care utility app called PawPulse — stick around to see it go from 12 plain-English prompts to a working iOS subscription app.", "pinned": false},
-    {"t": 600, "text": "Be honest with me in the chat: have you ever tried dropshipping, affiliate marketing, or an agency and gotten tired of chasing ad algorithms? Drop a 'YES' if you know that feeling.", "pinned": false},
-    {"t": 1560, "text": "Quick PawPulse build check-in: our AI workflow just finished compiling the daily medication schedule, vet log, and recurring subscription paywall in the background. Full live walkthrough is coming up around minute 36!", "pinned": false},
-    {"t": 2400, "text": "There it is — PawPulse live on screen from 12 plain-English answers, zero lines of code written by hand. On a scale of 1 to 10, how wild is it seeing a real subscription app come together like that?", "pinned": false},
-    {"t": 3240, "text": "ENROLLMENT IS LIVE! Claim your 7 Figure Society spot now — $1,997 Full Pay (save $394 immediately) OR 3 monthly split payments of $797 ($2,391 total). All 8 session bonuses, the $500 Fast Start Rebate, and our written 365-Day Profit Guarantee (100% Refund + $500) are included. I'm unpacking every bonus live right now while enrollment is open!", "pinned": true, "link": "offer", "cta": "Join 7 Figure Society Now"},
-    {"t": 3420, "text": "Quick heads-up: if your bank flags a high-ticket checkout or you want to walk through the 3 × $797 split-pay option with a real human, don't stress. Grab a quick 5-minute slot with my Enrollment Desk right here and we'll hold all 8 bonuses for you.", "pinned": false, "link": "support", "cta": "Book 5-Min Payment Support Call"},
-    {"t": 3600, "text": "Bonus #1 is the $500 Fast Start Rebate: submit your first app within 30 days and we send $500 straight back to you. Full Pay at $1,997 saves you $394 — and after the rebate your effective net is $1,497.", "pinned": false, "link": "offer", "cta": "Lock In Full Pay ($1,997) + $500 Rebate"},
-    {"t": 3720, "text": "Bonuses #2 and #3 are live on the stack: the App Store Spotlight Launch Boost and the 5-Star Rating & Review Engine. Prefer to spread it out? Start today with $797 on the 3 × $797 split-pay plan ($2,391 total).", "pinned": false, "link": "split", "cta": "Start Today With 3 × $797 Split-Pay"},
-    {"t": 3840, "text": "Bonus #4 — the 2026 High-Demand Micro-App Vault with 100 vetted niches — means you never have to guess what to build. Claim your seat now and bring your favorites to your 1-on-1 Niche Call.", "pinned": false, "link": "offer", "cta": "Claim Your Seat + 100-Niche Vault"},
-    {"t": 3990, "text": "Bonus #8 — the Partner Seat Pass! Bring your spouse, family member, or business partner into 7 Figure Society with their own login at $0 extra cost. Full stack: $24,785 in total value.", "pinned": false, "link": "offer", "cta": "Join With Free Partner Seat Pass"},
-    {"t": 4110, "text": "Every enrollment is backed in writing by our 365-Day Profit Guarantee: follow the 4 milestones, publish your first utility app, and if you aren't profitable within 365 days, we refund 100% of what you paid PLUS send you $500 out of our pocket.", "pinned": false, "link": "offer", "cta": "Enroll Risk-Free (365-Day Guarantee + $500)"},
-    {"t": 4440, "text": "Seeing a couple card-limit messages come in — totally normal on a $1,997 or $797 checkout. Use this direct Enrollment Desk link to book a quick 5-minute call so our team can help clear your bank or set up your split-pay smoothly.", "pinned": false, "link": "support", "cta": "Get Instant Checkout & Financing Help"},
-    {"t": 4680, "text": "Answering your questions live now — no coding, no tech degree needed, just 12 plain-English answers. If you're ready, the enrollment button is still right below the video: $1,997 Full Pay or 3 × $797 split-pay.", "pinned": false, "link": "offer", "cta": "Claim Your 7 Figure Society Seat"},
-    {"t": 4950, "text": "As soon as you enroll, your onboarding dashboard lets you book your 60-minute 1-on-1 Niche & App Blueprint Selection Call within the next 48 hours, so you never guess what to build.", "pinned": false, "link": "offer", "cta": "Enroll & Book Your 1-on-1 Niche Call"},
-    {"t": 5220, "text": "Still finishing checkout or sorting out financing? No rush — take your time, and if your card gets flagged, the Enrollment Desk can help. Your seat includes all 8 bonuses and the $500 Fast Start Rebate.", "pinned": false, "link": "offer", "cta": "Finish My Enrollment"},
-    {"t": 5505, "text": "Quick reminder: the optional $147 App Store Launch & ASO Conversion Vault on checkout is just that — optional. Everything you need to launch is already inside 7 Figure Society. If you've been burned before, remember you're protected by 100% Refund + $500 for a full 365 days.", "pinned": false, "link": "offer", "cta": "Claim Your Seat — Backed By The 365-Day Guarantee"},
-    {"t": 6110, "text": "LAST CALL! We're wrapping up the broadcast right now. Click the button below to claim your 7 Figure Society spot — $1,997 Full Pay or 3 × $797 split-pay — lock in all 8 bonuses and the $500 Fast Start Rebate, and schedule your 1-on-1 Niche Call. I'll see you inside!", "pinned": true, "link": "offer", "cta": "Final Call — Join 7 Figure Society"},
+    {"t": 90, "sender": "Maya", "role": "Co-Host", "text": "Welcome in everyone! Drop where you're tuning in from in the chat. In a few minutes Adrian is kicking off a live AI build of a brand-new subscription utility app called PawPulse right here on the call!", "pinned": false},
+    {"t": 600, "sender": "Maya", "role": "Co-Host", "text": "Be honest in the chat: have you ever tried dropshipping, FBA, or an agency and gotten tired of chasing ad algorithms? Drop a 'YES' if you know that feeling.", "pinned": false},
+    {"t": 1290, "sender": "Maya", "role": "Co-Host", "text": "Quick PawPulse live build check-in: onboarding screens and the daily med tracker database are already compiled in the background — StoreKit paywall is wiring now!", "pinned": false},
+    {"t": 2010, "sender": "Maya", "role": "Co-Host", "text": "PawPulse build just hit 100% COMPLETE! Full live iOS simulator walkthrough coming up right now.", "pinned": false},
+    {"t": 2280, "sender": "Maya", "role": "Co-Host", "text": "Drop a '1' in the chat if seeing PawPulse running live with zero hand-written code makes this whole model click for you!", "pinned": false},
+    {"t": 3240, "sender": "Adrian Faris", "role": "Host", "text": "ENROLLMENT IS LIVE! Claim your 7 Figure Society seat here: {{CHECKOUT_URL}} — Choose Do-It-Yourself $997 Full Pay (Save $194) OR 3 × $397 Split-Pay, or Done-For-You $1,997 Full Pay. All 8 Bonuses ($11,785 Value), $500 Fast Start Rebate & 365-Day Profit Guarantee included!", "pinned": true, "link": "offer"},
+    {"t": 3420, "sender": "Maya", "role": "Co-Host", "text": "Bank security block or quick question on split-pay? Book a 5-min Enrollment Desk call here: {{CALENDLY_SUPPORT_URL}} — we'll hold your cohort seat & all 8 bonuses while we help!", "pinned": false, "link": "support"},
+    {"t": 3540, "sender": "Maya", "role": "Co-Host", "text": "Every partner spot is backed by our written 365-Day Profit Guarantee — one guarantee covering Do-It-Yourself and Done-For-You: do the bare minimum (publish 1 app and get 10 reviews) and if your app doesn't generate a profit, 100% refund + $500 out of our pocket. Claim your spot: {{CHECKOUT_URL}}", "pinned": false, "link": "offer"},
+    {"t": 3720, "sender": "Maya", "role": "Co-Host", "text": "Welcome in to all the new partners locking in right now! We're welcoming 33 partners in this intake, and those partner spots are filling: {{CHECKOUT_URL}}", "pinned": false, "link": "offer"},
+    {"t": 3870, "sender": "Maya", "role": "Co-Host", "text": "Reminder: Bonus #4 (100 Vetted Micro-App Niches) + Bonus #1 ($500 Fast Start Rebate) are BOTH included when you enroll today: {{CHECKOUT_URL}}", "pinned": false, "link": "offer"},
+    {"t": 4020, "sender": "Maya", "role": "Co-Host", "text": "Live member spotlight starting now! Drop any questions you have for Marcus in the chat.", "pinned": false},
+    {"t": 4380, "sender": "Maya", "role": "Co-Host", "text": "Need help splitting across two cards or checking international Apple payouts? Grab a quick 5-min Enrollment Desk call here: {{CALENDLY_SUPPORT_URL}}", "pinned": false, "link": "support"},
+    {"t": 4500, "sender": "Maya", "role": "Co-Host", "text": "We're live in rapid-fire Q&A! Remember: zero coding required & Apple approves clean utility apps. Lock in your seat while open: {{CHECKOUT_URL}}", "pinned": false, "link": "offer"},
+    {"t": 4650, "sender": "Maya", "role": "Co-Host", "text": "Do-It-Yourself $997 Full Pay (Save $194) OR 3 × $397 Split-Pay — identical instant access to everything today: {{CHECKOUT_URL}}", "pinned": false, "link": "offer"},
+    {"t": 4800, "sender": "Maya", "role": "Co-Host", "text": "Bonus #8 includes a FREE Spouse/Partner seat pass — build together at no extra cost! Claim your seat: {{CHECKOUT_URL}}", "pinned": false, "link": "offer"},
+    {"t": 5040, "sender": "Adrian Faris", "role": "Host", "text": "Want our senior team to build & submit App #1 for you? The Done-For-You Launch Tier is only for the first 10 buyers — check it out on the enrollment page right now: {{CHECKOUT_URL}}", "pinned": false, "link": "offer"},
+    {"t": 5385, "sender": "Adrian Faris", "role": "Host", "text": "LAST CALL — Session closing in moments! Only a few of those 33 partner spots are left. Lock in your 7 Figure Society spot, all 8 bonuses ($23,285 value), $500 Fast Start Rebate & 365-Day Profit Guarantee now: {{CHECKOUT_URL}}", "pinned": true, "link": "offer"}
   ];
 
   /* ---------- simulated attendee chat (atmosphere) ---------- */
@@ -250,7 +243,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var els = {
     gate: $("join-gate"), time: $("player-time"), prog: $("player-progress"), viewers: $("viewer-count"), chatCount: $("chat-count"),
-    slider: $("timeline"), demoTime: $("demo-time"), kicker: $("slide-kicker"), title: $("slide-title"), sub: $("slide-sub"),
+    kicker: $("slide-kicker"), title: $("slide-title"), sub: $("slide-sub"),
     cta: $("offer-cta"), locked: $("offer-locked"), sticky: $("mobile-sticky"), chat: $("chat-list"),
     drawer: $("offer-drawer"), backdrop: $("drawer-backdrop"), stage: $("slide-stage")
   };
@@ -274,10 +267,19 @@
   function allMessages() {
     var list = [WELCOME];
     ATTENDEES.forEach(function (a) { list.push({ t: a[0], name: a[1], text: a[2] }); });
-    HOST_DROPS.forEach(function (h, i) { list.push({ t: h.t, host: true, text: h.text, link: h.link, cta: h.cta, pinned: h.pinned, idx: i + 1 }); });
+    HOST_DROPS.forEach(function (h, i) { list.push({ t: h.t, host: true, name: h.sender, role: h.role, text: h.text, link: h.link, cta: h.cta, pinned: h.pinned, idx: i + 1 }); });
     return list.sort(function (a, b) { return a.t - b.t; });
   }
   var MESSAGES = allMessages();
+
+  function linkify(m) {
+    var body = esc(m.text);
+    if (!m.host) return body;
+    // v2 drops carry {{CHECKOUT_URL}} / {{CALENDLY_SUPPORT_URL}} tokens — render them as inline links
+    body = body.replace(/\{\{CHECKOUT_URL\}\}/g, '<a href="offer.html" data-chat-offer>Open the enrollment page →</a>')
+               .replace(/\{\{CALENDLY_SUPPORT_URL\}\}/g, '<a href="#" data-support>Book a 5-min call →</a>');
+    return body;
+  }
 
   function msgNode(m) {
     var div = document.createElement("div");
@@ -286,7 +288,7 @@
       div.innerHTML = '<div class="msg-body"><div class="msg-text">' + esc(m.text) + '</div></div>';
       return div;
     }
-    var name = m.host ? "Adrian Faris" : m.name;
+    var name = m.host ? (m.name || "Adrian Faris") : m.name;
     var initials = name.split(" ").map(function (p) { return p[0]; }).join("").slice(0, 2);
     var link = "";
     if (m.host && m.link === "offer") link = ' <a href="offer.html" data-chat-offer>👉 ' + esc(m.cta) + '</a>';
@@ -294,7 +296,7 @@
     if (m.host && m.link === "support") link = ' <a href="#" data-support>👉 ' + esc(m.cta) + '</a>';
     div.className = "msg" + (m.host ? " host" : "") + (m.host && m.pinned ? " pinned" : "");
     if (m.host) div.dataset.hostDrop = m.idx;
-    div.innerHTML = '<div class="msg-avatar" aria-hidden="true">' + esc(initials) + '</div><div class="msg-body"><div class="msg-meta"><b>' + esc(name) + '</b>' + (m.host ? '<span class="tag">HOST</span>' + (m.pinned ? '<span class="tag tag-pinned">📌 PINNED</span>' : '') : '') + '<time>' + fmt(m.t) + '</time></div><div class="msg-text">' + esc(m.text) + link + '</div></div>';
+    div.innerHTML = '<div class="msg-avatar" aria-hidden="true">' + esc(initials) + '</div><div class="msg-body"><div class="msg-meta"><b>' + esc(name) + '</b>' + (m.host ? '<span class="tag">' + (m.role === 'Co-Host' ? 'CO-HOST' : 'HOST') + '</span>' + (m.pinned ? '<span class="tag tag-pinned">📌 PINNED</span>' : '') : '') + '<time>' + fmt(m.t) + '</time></div><div class="msg-text">' + linkify(m) + '</div></div>';
     return div;
   }
 
@@ -312,8 +314,6 @@
 
   function render() {
     els.time.textContent = fmt(t);
-    els.demoTime.textContent = fmt(t);
-    els.slider.value = String(Math.floor(t));
     els.prog.style.width = (t / DURATION * 100).toFixed(2) + "%";
     var v = viewers(t);
     els.viewers.textContent = v;
@@ -336,10 +336,6 @@
     var rm = document.querySelector("#mobile-sticky .rescue-mini"); if (rm) rm.hidden = !offerOn;
     if ($("drawer-rescue")) $("drawer-rescue").hidden = !rescueOn;
     document.body.classList.toggle("room-has-sticky", offerOn);
-
-    document.querySelectorAll("[data-seek]").forEach(function (b) {
-      b.classList.toggle("active", Math.abs(Number(b.dataset.seek) - t) < 45);
-    });
 
     if (!sawPitchSent && t >= PITCH_AT) { sawPitchSent = true; window.SFS.track("SawPitch", { watch_seconds: Math.floor(t) }); try { localStorage.setItem("sfs_saw_pitch", "1"); } catch (e) {} }
     renderChat(false);
@@ -370,17 +366,13 @@
   }
   $("join-stream").addEventListener("click", joinStream);
 
-  /* preview controls */
-  els.slider.addEventListener("input", function () { joinStream(); seek(Number(els.slider.value)); });
-  document.querySelectorAll("[data-seek]").forEach(function (b) {
-    b.addEventListener("click", function () { joinStream(); seek(Number(b.dataset.seek)); });
-  });
-  document.querySelectorAll("[data-speed]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      speed = Number(b.dataset.speed);
-      document.querySelectorAll("[data-speed]").forEach(function (x) { x.classList.toggle("active", x === b); });
-    });
-  });
+  /* dev-only time jump (no visible controls): room.html?t=3240&join=1, or call window.SFS_ROOM.seek(sec) */
+  var hostCfg = CFG.hostVideo || {};
+  (function () {
+    var slot = $("host-video-slot"), v = $("host-video"), f = $("host-video-embed"), ph = $("host-video-ph");
+    if (hostCfg.src) { v.src = hostCfg.src; if (hostCfg.poster) v.poster = hostCfg.poster; v.hidden = false; v.muted = true; ph.hidden = true; slot.classList.add("has-video"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    else if (hostCfg.embedUrl) { f.src = hostCfg.embedUrl; f.hidden = false; ph.hidden = true; slot.classList.add("has-video"); }
+  })();
 
   /* drawer */
   var lastFocus = null;

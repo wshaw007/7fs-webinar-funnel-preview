@@ -29,8 +29,8 @@
 <main class="container">
   <section class="replay-hero">
     <span class="eyebrow">Your Private Replay</span>
-    <h1 data-copy="replay.headline">Missed Part of the Live <em>PawPulse</em> Build? Watch the Full 102-Minute Training <span class="gold">Before This Replay Comes Down</span></h1>
-    <p class="muted" data-copy="replay.sub">Jump directly to the exact section you missed below — or unlock your <b>7 Figure Society</b> seat now while all 8 bonuses and the <b>$500 Fast Start Rebate</b> are still active.</p>
+    <h1 data-copy="replay.headline">Missed Part of the Live <em>PawPulse</em> Build? Watch the Full 90-Minute Training <span class="gold">Before This Replay Comes Down</span></h1>
+    <p class="muted" data-copy="replay.sub">Jump directly to the exact section you missed below — or unlock your <b>7 Figure Society</b> spot now — one of 33 partner spots in this intake — while all 8 bonuses and the <b>$500 Fast Start Rebate</b> are still active.</p>
     <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Replay time remaining">
       <div class="unit"><div class="num" id="cd-h">48</div><div class="lbl">Hours</div></div>
       <div class="unit"><div class="num" id="cd-m">00</div><div class="lbl">Minutes</div></div>
@@ -48,32 +48,39 @@
             <div class="slide-title" id="rp-title">Cold Hook &amp; The PawPulse Open Loop</div>
             <div class="slide-sub">with Adrian Faris</div>
           </div>
-          <div class="presenter-pip" aria-hidden="true"><span class="pip-avatar">AF</span><span class="pip-name">Adrian Faris</span></div>
+          <div class="presenter-pip host-video-slot" data-slot="F32" role="img" aria-label="F32 · PLACEHOLDER – host talking video (coming soon)" title="F32 · PLACEHOLDER – host talking video"><span class="pip-avatar slot-pip"><b class="slot-id">F32</b></span><span class="pip-name">Host video – soon</span></div>
         </div>
           <div class="replay-play" id="rp-play-wrap"><button type="button" id="rp-play" aria-label="Play replay"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
         <div class="replay-controls">
           <button class="chip" type="button" id="rp-toggle" aria-label="Play or pause">▶</button>
           <span id="rp-time" style="font-variant-numeric:tabular-nums;font-weight:700">00:00</span>
-          <input type="range" id="rp-seek" min="0" max="6120" step="1" value="0" aria-label="Replay position">
-          <span style="font-variant-numeric:tabular-nums" id="rp-dur">1:42:00</span>
+          <input type="range" id="rp-seek" min="0" max="5400" step="1" value="0" aria-label="Replay position">
+          <span style="font-variant-numeric:tabular-nums" id="rp-dur">1:30:00</span>
         </div>
       </div>
     </section>
 
     <aside class="card chapters" aria-label="Chapters">
+      <div class="chapters-locked" id="chapters-locked">
+        <h3>Jump To A Chapter</h3>
+        <p>Chapter jump markers unlock once you reach the offer section of the training (<b>54:00</b>). Keep watching — or use the timeline bar under the video.</p>
+        <div class="chapters-locked-bar" aria-hidden="true"><i id="chapters-locked-fill"></i></div>
+      </div>
+      <div class="chapters-unlocked" id="chapters-unlocked" hidden>
       <h3>Jump To A Chapter</h3>
       <ul class="chapter-list" id="chapters"></ul>
+      </div>
       <button class="btn btn-ghost btn-sm btn-block" type="button" id="open-sms" style="margin-top:12px">📲 Text Me My Replay Link &amp; Reminder</button>
     </aside>
   </div>
 
 <section class="section-sm" aria-label="Offer">
     <div class="replay-cta-stack">
-      <a class="btn btn-gold btn-lg btn-block" href="#" data-checkout="full" data-track="InitiateCheckout" data-plan="full_1997" data-value="1997">Enroll Full Pay — $1,997 (Save $394 + $500 Fast Start Rebate) →</a>
-      <a class="btn btn-slate btn-lg btn-block" href="#" data-checkout="split" data-track="InitiateCheckout" data-plan="split_3x797" data-value="797">Start With Split-Pay — 3 × $797/mo ($2,391 Total) →</a>
-      <p class="center" style="margin:6px 0 0">Have a quick question before the 48-hour window closes? <a href="#" data-support data-track="Schedule"><b>Book a 5-Min Enrollment Desk Call →</b></a></p>
+      <a class="btn btn-gold btn-lg btn-block" href="#" data-checkout="full" data-track="InitiateCheckout" data-plan="full_997" data-value="997">Enroll Full Pay — $997 (Save $194 + $500 Fast Start Rebate) →</a>
+      <a class="btn btn-slate btn-lg btn-block" href="#" data-checkout="split" data-track="InitiateCheckout" data-plan="split_3x397" data-value="397">Start With Split-Pay — 3 × $397/mo ($1,191 Total) →</a>
+      <p class="center" style="margin:6px 0 0">Payment trouble? <a href="#" data-support data-track="Schedule"><b>Book a 5-min call →</b></a></p>
     </div>
-    <p class="center" style="margin-top:18px"><a href="offer.html">See the full offer, all 8 session bonuses &amp; FAQ →</a> · <a href="guarantee.html">365-Day Profit Guarantee (100% Refund + $500)</a></p>
+    <p class="center" style="margin-top:18px"><a href="offer.html">See the full offer, all 8 session bonuses &amp; FAQ →</a> · <a href="guarantee.html">365-Day Profit Guarantee (100% Refund + $500 · covers Do-It-Yourself &amp; Done-For-You)</a></p>
   </section>
 </main>
 
@@ -102,14 +109,14 @@
       <ol class="sms-list">
         <li>A <b>1-tap mobile link</b> to pick up right where you left off,</li>
         <li>A <b>1-hour heads-up text</b> before your $500 Fast Start Rebate expires, and</li>
-        <li>Optional direct access to <b>text or request a 5-minute callback</b> with Adrian's Enrollment Desk if you have questions about the 3 × $797 split-pay or 365-Day Profit Guarantee.</li>
+        <li>Optional direct access to <b>text or request a 5-minute callback</b> with Adrian's Enrollment Desk if you have questions about split-pay or 365-Day Profit Guarantee.</li>
       </ol>
       <form id="sms-form" novalidate>
         <div class="field phone-row">
           <label class="sr-only" for="sms-cc">Country code</label>
           <select id="sms-cc" aria-label="Country code"><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+61">🇦🇺 +61</option><option value="+971">🇦🇪 +971</option><option value="+27">🇿🇦 +27</option></select>
           <label class="sr-only" for="sms-phone">Mobile Number (Optional — SMS reminders only)</label>
-          <input class="input" id="sms-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile Number (Optional — SMS reminders only)">
+          <input class="input" id="sms-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number (optional)">
         </div>
         <label class="sms-check"><input type="checkbox" id="sms-desk"> Also have Adrian's Enrollment Desk send me a quick text to answer a question</label>
         <p class="field-error" id="sms-error" role="alert"></p>
@@ -131,7 +138,7 @@
     <button class="icon-btn" type="button" data-close-modal aria-label="Close">×</button>
     <div class="modal-icon" aria-hidden="true">💳</div>
     <h3 id="support-title">Hit a Bank Block, Card Limit, or Have a Quick Split-Pay Question?</h3>
-    <p>High-ticket checkouts occasionally trigger automated bank fraud filters — or maybe you want to walk through the 3 × $797 split-pay option, confirm how the $500 Fast Start Rebate works, or ask a quick question before locking in your spot. Zero pressure, zero hard sell: grab a quick 5-minute slot with Adrian's Enrollment Desk and we will hold your session bonuses while we get you squared away.</p>
+    <p>High-ticket checkouts occasionally trigger automated bank fraud filters — or maybe you want to walk through the split-pay option, confirm how the $500 Fast Start Rebate works, or ask a quick question before locking in your spot. Zero pressure, zero hard sell: grab a quick 5-minute slot with Adrian's Enrollment Desk and we will hold your session bonuses while we get you squared away.</p>
     <a class="btn btn-emerald btn-block" id="support-calendly" href="#" target="_blank" rel="noopener" data-track="Schedule">Book a 5-Minute Enrollment Support Call →</a>
     <button class="skip-link" type="button" data-close-modal>Close</button>
   </div>
@@ -172,19 +179,26 @@ document.addEventListener("DOMContentLoaded", function () {
   tickCd(); setInterval(tickCd, 1000);
 
   /* ---- replay player (simulated until AEvent replay embed is wired) ---- */
-  /* 8 chapter jump markers synced to Remy's 102-minute timeline */
+  /* 14 chapter jump markers synced to the v2 beat map (90:00 runtime); hidden until the 54:00 offer drop */
   var CHAPTERS = [
-    [0, "Cold Hook & The PawPulse Open Loop", "Why simple iOS utility apps beat ad-dependent models (live PawPulse build starts ~04:00)."],
-    [360, "Adrian Faris's Story", "Losing $9,500 on a hyped model & discovering Apple's recurring shelf."],
-    [900, "The 3 Core Pillars", "Zero-code AI builds, organic App Store search discovery, and multi-app compounding."],
-    [2160, "Live PawPulse App Reveal", "Watch the finished pet-care subscription app run live on screen."],
-    [2700, "Inside 7 Figure Society", "The core system walkthrough + price reveal ($1,997 Full Pay vs. 3 × $797 Split-Pay)."],
-    [3240, "Offer Drop + All 8 Session Bonuses", "Enrollment opens; all 8 bonuses ($24,785 total stack) + $500 Fast Start Rebate unpacked live."],
-    [4080, "365-Day Profit Guarantee (100% Refund + $500)", "Guarantee deep dive, milestones, and verified member proof."],
-    [4560, "Live Q&A & Final Close", "Every final objection answered, full stack recap, and last call at 101:50."]
+    [0, "Opening", "Welcome and the PawPulse open loop."],
+    [65, "Host Payout Proof", "Adrian's own recurring App Store payouts, shown up front."],
+    [390, "Adrian Faris's Origin Story", "Losing $9,500 on a hyped model & discovering Apple's recurring shelf."],
+    [870, "The 3 Core Pillars", "Zero-code AI builds, organic App Store search discovery, and multi-app compounding."],
+    [2040, "Live PawPulse App Reveal", "Watch the finished pet-care subscription app run live on screen."],
+    [2460, "The 7 Figure Society Core System", "How members go from idea to a published subscription app."],
+    [2895, "Price Reveal", "Do-It-Yourself $997 Full Pay vs. 3 × $397 Split-Pay."],
+    [3240, "Offer Drop + All 8 Session Bonuses", "Enrollment opens; all 8 bonuses + $500 Fast Start Rebate unpacked live."],
+    [3690, "Member Proof Wall", "Verified member results from inside 7 Figure Society."],
+    [3990, "Member Interview", "Live-style interview with a 7 Figure Society member."],
+    [4410, "Live Q&A", "Rapid-fire questions answered by Adrian and Maya."],
+    [4830, "Your Life In Weeks", "What one decision today looks like a year from now."],
+    [5010, "Done-For-You Tier", "Optional Done-For-You Launch Tier for members who want App #1 built for them — only for the first 10 buyers."],
+    [5385, "Last Call", "Final recap and last call — only a few of those 33 partner spots left — before the broadcast closes at 90:00."]
   ];
   var DUR = CFG.webinar.durationSec;
-  var t = 0, playing = false, last = null;
+  var t = 0, playing = false, last = null, maxT = 0;
+  var CHAPTER_UNLOCK_AT = CFG.webinar.offerDropSec || 3240;   // 54:00 offer drop
   var list = $("chapters");
   CHAPTERS.forEach(function (c, i) {
     var li = document.createElement("li");
@@ -203,16 +217,21 @@ document.addEventListener("DOMContentLoaded", function () {
     $("rp-seek").value = String(Math.floor(t));
     var idx = 0; CHAPTERS.forEach(function (c, i) { if (c[0] <= t) idx = i; });
     Array.prototype.forEach.call(list.querySelectorAll("button"), function (b, i) { b.classList.toggle("active", i === idx); });
+    // Rev3: chapter jump markers only appear once the replay reaches the 54:00 offer drop
+    var unlocked = t >= CHAPTER_UNLOCK_AT || maxT >= CHAPTER_UNLOCK_AT;
+    $("chapters-unlocked").hidden = !unlocked;
+    $("chapters-locked").hidden = unlocked;
+    var fill = $("chapters-locked-fill"); if (fill) fill.style.width = Math.min(100, maxT / CHAPTER_UNLOCK_AT * 100).toFixed(1) + "%";
     $("rp-kicker").textContent = "7 Figure Society · Replay · " + CHAPTERS[idx][1];
     $("rp-title").textContent = CHAPTERS[idx][1];
   }
-  function seek(sec) { t = Math.max(0, Math.min(DUR, sec)); render(); }
+  function seek(sec) { t = Math.max(0, Math.min(DUR, sec)); if (t > maxT) maxT = t; render(); }
   function play() { playing = true; $("rp-play-wrap").hidden = true; $("rp-toggle").textContent = "❚❚"; }
   function pause() { playing = false; $("rp-toggle").textContent = "▶"; }
   $("rp-play").addEventListener("click", function () { play(); window.SFS.track("ReplayView", { action: "play" }); });
   $("rp-toggle").addEventListener("click", function () { playing ? pause() : play(); });
   $("rp-seek").addEventListener("input", function () { seek(Number(this.value)); });
-  function loop(ts) { if (last == null) last = ts; var dt = (ts - last) / 1000; last = ts; if (playing && t < DUR) { t = Math.min(DUR, t + dt); render(); } if (t >= DUR) pause(); requestAnimationFrame(loop); }
+  function loop(ts) { if (last == null) last = ts; var dt = (ts - last) / 1000; last = ts; if (playing && t < DUR) { t = Math.min(DUR, t + dt); if (t > maxT) maxT = t; render(); } if (t >= DUR) pause(); requestAnimationFrame(loop); }
   requestAnimationFrame(loop);
   render();
   window.SFS.track("ReplayView", { action: "view" });
@@ -261,6 +280,7 @@ document.addEventListener("DOMContentLoaded", function () {
     resetIdle();
   }
 
+  if (q.get("t")) seek(Number(q.get("t")) || 0);
   window.SFS_REPLAY = { openSms: openSms, seek: seek };
 })();
 </script>
