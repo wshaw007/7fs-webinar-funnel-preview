@@ -1,0 +1,134 @@
+/* ==========================================================================
+   LIGHT VERSION OF THE FIRST OFFER DESIGN (Dec 24 2026, 3:51 PM)
+   Warren asked for a light version of offer.html. offer-light.html uses the same
+   markup as the dark offer.html and loads offer-first.css first; this file only
+   recolours it to the funnel's light look (light #F6F8FB / white cards, navy
+   #0F172B text, amber accents). Layout, spacing and Lato are unchanged.
+   ========================================================================== */
+:root{
+  --bg:#F6F8FB;
+  --bg-2:#F8FAFC;
+  --card:#FFFFFF;
+  --card-2:#FFFFFF;
+  --line:#E2E8F0;
+  --line-strong:#CBD5E1;
+  --text:#0F172B;
+  --muted:#475569;
+  --dim:#62748E;
+  --gold:#E17100;
+  --gold-2:#B45309;
+  --gold-soft:#FEF3C6;
+  --emerald:#059669;
+  --emerald-2:#047857;
+  --emerald-soft:#ECFDF5;
+  --shadow:0 22px 55px -24px rgba(15,23,43,.18);
+  --gold-glow:0 12px 32px -10px rgba(217,119,6,.5);
+}
+html{color-scheme:light}
+body{background:#F6F8FB;color:#0F172B}
+body::before{background:radial-gradient(900px 520px at 50% -10%,rgba(245,158,11,.10),transparent 62%),linear-gradient(180deg,#FFFFFF 0%,#F6F8FB 60%)}
+h1,h2,h3,h4{color:#0F172B}
+a{color:#B45309}
+:focus-visible{outline-color:#F59E0B}
+
+/* Header */
+.site-header{background:rgba(255,255,255,.92);border-bottom:1px solid #E2E8F0}
+.header-meta{color:#62748E}
+.pill{background:#FEF3C6;color:#BB4D00;border-color:#FEE685}
+.pill-emerald{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+
+/* Ticker */
+.ticker{background:#FFFFFF;border-color:#E2E8F0}
+.ticker-item{color:#334155}
+.ticker-item .dot{background:#F59E0B}
+
+/* Buttons */
+/* Gold buttons and ribbon keep the dark design's dark-on-amber text (high contrast, same look as offer.html) */
+.btn-gold{background:linear-gradient(180deg,#FBBF24,#F59E0B);color:#1A1204}
+.btn-emerald{background:linear-gradient(180deg,#047857,#065F46);color:#FFFFFF}
+.btn-outline-gold{color:#B45309;border-color:#F59E0B}
+.btn-outline-gold:hover{background:#FEF3C6}
+.btn-ghost{background:#FFFFFF;color:#0F172B;border-color:#CBD5E1}
+
+/* Cards */
+.card{background:#FFFFFF;border-color:#E2E8F0}
+.section-sub{color:#475569}
+.eyebrow{color:#B45309}
+
+/* Pricing */
+.price-card.featured{border-color:#F59E0B;box-shadow:0 0 0 1px rgba(245,158,11,.35),0 30px 80px -34px rgba(217,119,6,.45)}
+.ribbon{background:linear-gradient(180deg,#FBBF24,#F59E0B);color:#1A1204}
+.price-card .plan-note,.price-amount .per{color:#475569}
+.price-card.featured .price-amount .big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#B45309}
+.price-amount .big{color:#0F172B}
+.save-tag{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+.save-tag[style]{background:#F1F5F9!important;color:#475569!important;border-color:#E2E8F0!important}
+.plan-includes li{color:#1E293B}
+.check{color:#047857}
+.price-card .fine{color:#62748E}
+.trust-row{color:#475569}
+.pay-logo{background:#FFFFFF;border-color:#E2E8F0;color:#334155}
+
+/* Order bump */
+.bump{border-color:rgba(5,150,105,.55);background:#F0FDF4}
+.bump.selected{background:#DCFCE7}
+.bump-flag{background:#047857;color:#FFFFFF}
+.bump p{color:#475569}
+.bump .bump-price{color:#047857}
+
+/* Value stack + bonuses */
+.stack-list li span:last-child{color:#475569}
+.stack-list li.total span:last-child{color:#B45309}
+.stack-list li .emerald{color:#047857}
+.bonus-card{background:linear-gradient(180deg,#FFFBEB,#FFFFFF);border-color:#FDE68A}
+.bonus-list li{background:#FFFFFF;border-color:#E2E8F0}
+.bonus-num{background:linear-gradient(145deg,#FBBF24,#F59E0B);color:#1A1204}
+.bonus-list small{color:#475569}
+.bonus-val{color:#B45309}
+
+/* Guarantee */
+.guarantee-band{border-color:#A7F3D0;background:radial-gradient(600px 300px at 0% 0%,rgba(16,185,129,.12),transparent 60%),linear-gradient(180deg,#F0FDF4,#FFFFFF)}
+.guarantee-band p{color:#334155}
+.guarantee-band .emerald{color:#047857}
+.shield{filter:drop-shadow(0 18px 30px rgba(5,150,105,.25))}
+
+/* Rescue bar */
+.rescue-bar{background:#FFFFFF;border-color:#E2E8F0}
+.rescue-bar p{color:#475569}
+
+/* FAQ */
+.faq details{background:#FFFFFF;border-color:#E2E8F0}
+.faq details[open]{border-color:#F59E0B}
+.faq summary{color:#0F172B}
+.faq summary::after{background:#FEF3C6;color:#B45309}
+.faq .faq-a{color:#475569}
+
+/* Proof */
+.proof-card .stars{color:#B45309}
+.proof-card p{color:#1E293B}
+.proof-card .who small{color:#62748E}
+.proof-card .who .msg-avatar{background:linear-gradient(145deg,#E2E8F0,#CBD5E1);color:#0F172B}
+.placeholder-proof{border-color:#CBD5E1;color:#62748E;background:#F8FAFC}
+
+/* Modal */
+.modal-backdrop{background:rgba(15,23,43,.55)}
+.modal{border-color:#FDE68A}
+.modal p{color:#475569}
+.icon-btn{background:#F8FAFC;color:#0F172B;border-color:#CBD5E1}
+.modal-icon{background:#FEF3C6;border-color:#FEE685}
+
+/* Footer */
+.site-footer{border-top-color:#E2E8F0;color:#62748E}
+.site-footer a{color:#475569}
+.disclaimer,.site-footer{color:#52627A}
+
+/* Mobile sticky CTA (if shown) */
+@media (max-width:760px){
+  .mobile-sticky{background:rgba(255,255,255,.96);border-top-color:#F59E0B}
+  .mobile-sticky .rescue-mini{background:#F8FAFC;color:#0F172B}
+}
+
+/* Mobile: the "Attendee-Only Pricing" pill wraps to two lines, so keep the logo from being squeezed (offer pages only). */
+@media (max-width:480px){
+  body[data-page="offer"] .brand-logo{height:34px}
+}

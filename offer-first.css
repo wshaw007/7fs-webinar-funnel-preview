@@ -482,3 +482,21 @@ p{margin:0 0 1em}
   .replay-play{padding:8px 0 10px}
   .replay-play button{width:52px;height:52px}
 }
+
+/* ---------- CORRECT 7FS LOGO ON ALL PAGES (Dec 24 2026, 3:51 PM): Warren attached the correct logo and asked for it to match on all pages. The header brand (mark + text) is replaced by the attached logo image (img/7fs-logo.png, transparent background). ---------- */
+.brand-logo{display:block;height:46px;width:auto;max-width:100%;flex:none;object-fit:contain}
+.site-header .brand{flex:none}
+.site-header .brand{gap:0}
+@media (max-width:640px){
+  .brand-logo{height:38px}
+}
+/* Dark surfaces: the logo's wordmark is dark navy, so it sits on a light rounded plate (same logo, not recoloured). */
+.brand-logo-plate{display:inline-flex;align-items:center;background:#FDFDFE;border-radius:12px;padding:6px 12px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+
+/* Dark offer header: logo on a light rounded plate */
+.site-header .brand-logo-plate{padding:5px 10px}
+
+/* Mobile: the "Attendee-Only Pricing" pill wraps to two lines, so keep the logo from being squeezed (offer pages only). */
+@media (max-width:480px){
+  body[data-page="offer"] .brand-logo{height:34px}
+}
