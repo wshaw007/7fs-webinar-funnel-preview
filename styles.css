@@ -1800,3 +1800,33 @@ body[data-page="replay"] .replay-pay .pay-methods{margin-top:0}
   body[data-page="replay"] .slide-stage .slide-kicker,
   body[data-page="replay"] .slide-stage .slide-title{align-self:stretch;max-width:none;margin-left:0;margin-right:24%}
 }
+
+/* ===================== Dec 24 2026, 8:06 PM round (Warren) ===================== */
+/* Replay desktop: tighten the header and hero so the whole video, including the controls bar, sits above the fold.
+   On shorter screens the player also scales down (keeping 16:9) to fit the remaining viewport height. */
+@media (min-width:901px){
+  body[data-page="replay"] .site-header{padding:8px 0}
+  body[data-page="replay"] .site-header .brand-logo{height:38px}
+  body[data-page="replay"] .replay-hero{padding-top:12px;padding-bottom:0}
+  body[data-page="replay"] .replay-hero h1{font-size:clamp(28px,2.9vw,40px);margin:6px auto 6px;line-height:1.08}
+  body[data-page="replay"] .replay-hero .muted{margin-top:8px;font-size:15.5px;line-height:1.45}
+  body[data-page="replay"] .replay-hero .countdown{margin-top:10px;margin-bottom:0}
+  body[data-page="replay"] .replay-hero .countdown .unit{min-width:64px;padding:7px 8px}
+  body[data-page="replay"] .replay-hero .countdown .num{font-size:26px}
+  body[data-page="replay"] .replay-hero .countdown .lbl{margin-top:4px}
+  body[data-page="replay"] .replay-layout{margin-top:12px}
+  body[data-page="replay"] .replay-hero h1{max-width:1140px}
+  body[data-page="replay"] .replay-layout .player-shell{width:min(100%,calc((100vh - 384px) * 16 / 9));margin-left:auto;margin-right:auto}
+  /* Play button nudged down from the centre of the frame */
+  body[data-page="replay"] .replay-play button{transform:translateY(22px)}
+}
+/* Replay desktop, shorter players: keep the slide text at the top of the frame and on one line per row,
+   so the play button (nudged down) never covers "with Adrian Faris". */
+@media (min-width:901px) and (max-height:820px){
+  body[data-page="replay"] .slide-stage{padding-top:2.5%}
+  body[data-page="replay"] .slide-stage .slide-kicker{margin-bottom:6px}
+  body[data-page="replay"] .slide-stage .slide-sub{margin-top:8px}
+}
+@media (min-width:901px) and (max-width:1300px) and (max-height:820px){
+  body[data-page="replay"] .slide-stage .slide-kicker{align-self:stretch;max-width:none;margin-left:0;margin-right:24%;text-align:center}
+}
