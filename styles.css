@@ -1473,3 +1473,9 @@ body[data-page="room"] .join-gate .btn{border-radius:12px;min-width:240px}
 
 /* refmatch: 33-partner note sits under both columns */
 .sp-spots2{margin:16px auto 0;text-align:center}
+
+/* ---------- REG EDITS (Dec 24 2026, 2:52 PM) — Warren: close the gap above the pill ---------- */
+body[data-page="register"] .reg-hero{align-items:flex-start;padding:44px 0 48px}
+@media (max-width:640px){
+  body[data-page="register"] .reg-hero{padding:22px 0 28px}
+}
