@@ -1450,3 +1450,15 @@ body[data-page="register"] .reg-hero{align-items:flex-start;padding:44px 0 48px}
   .join-logo .brand-mark{width:54px;height:54px;border-radius:15px;font-size:22px}
   .join-logo-text{font-size:24px}
 }
+
+/* ---------- LOGO ON THE SEMINAR SCREEN (Dec 24 2026, 3:29 PM): Warren asked to have the logo on the seminar screen. The 7FS logo is now drawn onto the projection screen in the background image, so the overlay logo above the text is hidden to avoid showing it twice. ---------- */
+.join-overlay .join-logo{display:none}
+.join-overlay .spinner{margin-top:0}
+/* Keep the projection screen and its logo bright: lighter darkening over the middle of the background. */
+.join-overlay::before{background:radial-gradient(ellipse at center,rgba(3,5,10,.22) 0%,rgba(3,5,10,.3) 50%,rgba(3,5,10,.38) 100%)}
+/* Desktop: move the spinner and text below the projection screen so they never cover the logo. */
+@media (min-width:641px){
+  .join-overlay{align-items:start}
+  .join-overlay .join-box{margin-top:46vh}
+}
+.join-overlay::before{background:radial-gradient(ellipse at center,rgba(3,5,10,0) 0%,rgba(3,5,10,.08) 55%,rgba(3,5,10,.3) 100%)}
