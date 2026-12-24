@@ -581,3 +581,106 @@ body[data-page="offer"]:not([data-theme="light"]){--emerald:#047857;--emerald-2:
 body[data-page="offer"]:not([data-theme="light"]) .pill-emerald{border-color:rgba(5,150,105,.55)}
 body[data-page="offer"]:not([data-theme="light"]) .btn-emerald{background:linear-gradient(180deg,#047857,#065F46);color:#FFFFFF;box-shadow:0 10px 34px -10px rgba(4,120,87,.65),inset 0 1px 0 rgba(255,255,255,.25)}
 body[data-page="offer"]:not([data-theme="light"]) .save-tag{border-color:rgba(5,150,105,.5)}
+
+/* ---------- Dec 24 2026, 5:45 PM (Warren): bonus subtitles on one line, lighter orange bonus box,
+   testimonial messages restyled as the phone-screen conversations on the7figuresociety.com/earn-1k-2k-per-day ---------- */
+/* bonus box: give the bonus column a bit more room and tighten padding so every subtitle fits on one line on desktop */
+@media (min-width:901px){
+  .stack-grid.stack-grid-plus{grid-template-columns:minmax(0,.92fr) auto minmax(0,1.08fr)}
+  .bonus-card{padding-left:22px;padding-right:22px}
+  .bonus-list li{padding:12px 10px;gap:10px}
+}
+.bonus-list small{display:block}
+@media (min-width:1100px){.bonus-list small{white-space:nowrap}}
+@media (max-width:640px){.bonus-list li{padding:12px 10px;gap:10px}.bonus-card{padding-left:14px;padding-right:14px}}
+
+/* light offer: lighter orange bonus box */
+body[data-page="offer"][data-theme="light"] .bonus-card{background:linear-gradient(180deg,#FFF3D6,#FFF9EC);border-color:#F8D48A}
+/* dark offer: equivalent warm tint — a subtle dark amber instead of the near-black navy, still clearly a dark card */
+body[data-page="offer"]:not([data-theme="light"]) .bonus-card{background:linear-gradient(180deg,#2A2011,#1C160C);border-color:rgba(250,204,21,.34)}
+
+/* testimonial phone screens */
+.proof-grid.proof-phones{display:block;columns:3;column-gap:28px}
+@media (max-width:960px){.proof-grid.proof-phones{columns:2;column-gap:24px}}
+@media (max-width:640px){.proof-grid.proof-phones{columns:1}}
+.proof-phone-wrap{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;margin:0 auto 28px;width:100%;max-width:320px}
+.proof-phone{overflow:hidden;border-radius:1.8rem;background:#FFFFFF;box-shadow:0 22px 55px -15px rgba(0,0,0,.4);border:1px solid rgba(0,0,0,.06);text-align:left;font-family:var(--font);transition:transform .3s ease}
+.proof-phone:hover{transform:translateY(-6px)}
+.proof-phone .ph-status{display:flex;align-items:center;justify-content:space-between;background:#FFFFFF;padding:10px 20px 4px;font-size:11px;font-weight:600;color:#000000;line-height:1.2}
+.proof-phone .ph-status-and{padding:8px 16px 4px;font-size:10px;color:#1E293B}
+.proof-phone .ph-icons{display:flex;align-items:center;gap:6px}
+.proof-phone .ph-sig{display:flex;align-items:flex-end;gap:1.5px}
+.proof-phone .ph-sig i{display:block;width:2.5px;border-radius:2px;background:#000000}
+.proof-phone .ph-sig i:nth-child(1){height:3px}.proof-phone .ph-sig i:nth-child(2){height:5px}.proof-phone .ph-sig i:nth-child(3){height:7px}.proof-phone .ph-sig i:nth-child(4){height:9px}
+.proof-phone .ph-wifi{display:block;color:#000000}
+.proof-phone .ph-batt{display:block;width:22px;height:11px;border-radius:3px;border:1px solid rgba(0,0,0,.4);padding:1.5px}
+.proof-phone .ph-batt span{display:block;height:100%;border-radius:1px;background:#000000}
+.proof-phone .ph-batt-and{width:20px;height:10px;border-radius:2px;border-color:rgba(51,65,85,.7);padding:1.5px}
+.proof-phone .ph-batt-and span{background:#1E293B}
+.proof-phone .ph-head-ios{display:flex;flex-direction:column;align-items:center;gap:4px;border-bottom:1px solid rgba(226,232,240,.7);padding:6px 16px 8px}
+.proof-phone .ph-head-ios .ph-av{width:36px;height:36px}
+.proof-phone .ph-head-ios .ph-name{font-size:11px;font-weight:500;color:#334155}
+.proof-phone .ph-head-app{display:flex;align-items:center;gap:10px;border-bottom:1px solid #F1F5F9;padding:6px 12px 8px;color:#475569}
+.proof-phone .ph-back{width:16px;height:16px;flex:none}
+.proof-phone .ph-head-app .ph-av{width:32px;height:32px}
+.proof-phone .ph-id{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.proof-phone .ph-head-app .ph-name{font-size:13px;font-weight:600;color:#0F172A}
+.proof-phone .ph-sub{font-size:9px;color:#94A3B8}
+.proof-phone .ph-av{display:flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;flex:none;font-size:11px;font-weight:700;color:#FFFFFF}
+.proof-phone .ph-av img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.proof-phone .ph-av-ig{background:linear-gradient(to top right,#D946EF,#F43F5E,#FBBF24)}
+.proof-phone .ph-av-tyler{background:#818CF8;font-size:12px}
+.proof-phone .ph-body{display:flex;flex-direction:column;gap:6px;padding:12px;background:#FFFFFF}
+.proof-phone .ph-row{display:flex}
+.proof-phone .ph-in{justify-content:flex-start}
+.proof-phone .ph-out{justify-content:flex-end}
+.proof-phone .ph-bubble{max-width:80%;padding:8px 14px;font-size:13px;line-height:1.375;border-radius:16px;overflow-wrap:anywhere}
+.proof-phone .ph-in .ph-bubble{color:#0F172A}
+.proof-phone .ph-out .ph-bubble{color:#FFFFFF}
+.proof-phone .ph-foot{margin:0;padding-right:4px;text-align:right;font-size:9px;color:#94A3B8}
+/* iMessage */
+.proof-phone.ph-imessage .ph-in .ph-bubble{background:#E9E9EB;border-bottom-left-radius:6px}
+.proof-phone.ph-imessage .ph-out .ph-bubble{background:#0A84FF;border-bottom-right-radius:6px}
+/* Instagram DM */
+.proof-phone.ph-instagram .ph-bubble{border-radius:18px}
+.proof-phone.ph-instagram .ph-in .ph-bubble{background:#EFEFEF}
+.proof-phone.ph-instagram .ph-out .ph-bubble{background:#3797F0}
+/* Android SMS */
+.proof-phone.ph-sms .ph-in .ph-bubble{background:#E8EAED;border-bottom-left-radius:6px}
+.proof-phone.ph-sms .ph-out .ph-bubble{background:#0B57D0;border-bottom-right-radius:6px}
+/* WhatsApp */
+.proof-phone.ph-whatsapp .ph-status-and{background:#075E54;color:rgba(255,255,255,.9);font-weight:500}
+.proof-phone.ph-whatsapp .ph-batt-and{border-color:rgba(255,255,255,.6)}
+.proof-phone.ph-whatsapp .ph-batt-and span{background:#FFFFFF}
+.proof-phone.ph-whatsapp .ph-head-app{background:#075E54;color:#FFFFFF;border-bottom:0;padding:4px 12px 10px}
+.proof-phone.ph-whatsapp .ph-head-app .ph-name{color:#FFFFFF}
+.proof-phone.ph-whatsapp .ph-sub{color:rgba(255,255,255,.7)}
+.proof-phone.ph-whatsapp .ph-body{background:#E5DDD5}
+.proof-phone.ph-whatsapp .ph-bubble{max-width:82%;padding:6px 10px;font-size:12.5px;border-radius:8px;color:#0F172A;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.proof-phone.ph-whatsapp .ph-in .ph-bubble{background:#FFFFFF;border-top-left-radius:0}
+.proof-phone.ph-whatsapp .ph-out .ph-bubble{background:#DCF8C6;border-top-right-radius:0}
+.proof-phone .ph-mtime{margin-left:8px;font-size:9px;color:#94A3B8;vertical-align:bottom;white-space:nowrap}
+.proof-phone .ph-out .ph-mtime{color:#64748B}
+.proof-phone .ph-ticks{color:#53BDEB;letter-spacing:-2px}
+
+/* ---------- Dec 24 2026: bonus subtitles on one line at every width where it fits at a readable size ---------- */
+@media (min-width:901px){
+  .stack-grid.stack-grid-plus{grid-template-columns:minmax(0,.8fr) auto minmax(0,1.2fr)}
+  .bonus-card{padding-left:16px;padding-right:16px}
+  .bonus-list li{padding:12px 8px;gap:8px}
+  .bonus-list small{white-space:nowrap}
+}
+@media (min-width:901px) and (max-width:1023px){.bonus-list small{font-size:12px}}
+/* mobile/tablet: price stays on the title row at the right (as before); subtitle gets its own full-width line */
+@media (max-width:900px){
+  .bonus-list li{grid-template-columns:auto minmax(0,1fr) auto}
+  .bonus-list li > span:nth-child(2){display:contents}
+  .bonus-list li > .bonus-num{grid-column:1;grid-row:1}
+  .bonus-list li b{grid-column:2;grid-row:1}
+  .bonus-list li > .bonus-val{grid-column:3;grid-row:1}
+  .bonus-list small{grid-column:1 / -1;grid-row:2;white-space:nowrap}
+}
+@media (max-width:640px){.bonus-card{padding-left:10px;padding-right:10px}.bonus-list li{padding:12px 8px;gap:8px}}
+@media (max-width:440px){.bonus-list small{font-size:12px}}
+@media (max-width:374px){.bonus-list small{font-size:11px}}
+@media (max-width:345px){.bonus-list small{white-space:normal}}

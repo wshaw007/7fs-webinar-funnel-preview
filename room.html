@@ -314,6 +314,67 @@
   var sawPitchSent = false;
   var rendered = new Set();
 
+  /* ---------- Dec 24 2026, 5:45 PM: Warren asked for chat timestamps to be real clock times in the visitor's
+     timezone, based on their IP address. Each message shows the session start clock time + the message's offset.
+     Timezone: ipwho.is (free, HTTPS, CORS *), then geojs.io as a second IP source, then the browser's own timezone. ---------- */
+  /* Session anchor = wall-clock time of webinar position 0:00, so a message at offset m shows the clock time
+     it actually appeared (now - (current position - m)). Kept in sessionStorage so a reload keeps the same times. */
+  /* Dec 24 finish: the anchor follows the playback position. anchor = now - current position, recomputed on every
+     render, so a message at offset m always shows now - (current position - m): the clock time it appeared.
+     Jumps (?t=, seek) and background-tab pauses stay correct. The anchor is saved so a reload that resumes at the
+     same position within a few seconds keeps identical minute labels; otherwise it is recomputed. */
+  var SESSION_START_MS = Date.now();
+  function syncAnchor() {
+    var now = Date.now();
+    SESSION_START_MS = now - Math.max(0, t) * 1000;
+    try { sessionStorage.setItem("sfs_chat_anchor", JSON.stringify({ a: Math.round(SESSION_START_MS), t: Math.round(t), at: now })); } catch (e) {}
+  }
+  (function restoreAnchor() {
+    try {
+      var c = JSON.parse(sessionStorage.getItem("sfs_chat_anchor") || "null");
+      var startT = params.get("t") ? (Number(params.get("t")) || 0) : 0;
+      if (c && c.a > 0 && Date.now() - c.at < 15000 && Math.abs((c.t || 0) - startT) <= 3) SESSION_START_MS = c.a;
+    } catch (e) {}
+  })();
+  var browserTZ = null;
+  try { browserTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) {}
+  var chatTZ = browserTZ, tzSource = "browser";
+  function validTZ(tz) { if (!tz || typeof tz !== "string") return false; try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return true; } catch (e) { return false; } }
+  function clockTime(sec) {
+    var d = new Date(SESSION_START_MS + Math.max(0, sec) * 1000);
+    var opts = { hour: "numeric", minute: "2-digit", hour12: true };
+    if (chatTZ) opts.timeZone = chatTZ;
+    try { return new Intl.DateTimeFormat("en-US", opts).format(d).replace(/\u202f/g, " "); }
+    catch (e) { delete opts.timeZone; return new Intl.DateTimeFormat("en-US", opts).format(d); }
+  }
+  function refreshTimes() {
+    if (typeof els === "undefined" || !els || !els.chat) return;   // cached timezone can apply before the elements are looked up
+    els.chat.querySelectorAll("time[data-t]").forEach(function (el) { el.textContent = clockTime(Number(el.dataset.t)); });
+  }
+  function fetchTZ(url, pick, ms) {
+    return new Promise(function (resolve) {
+      var done = false, ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = setTimeout(function () { if (!done) { done = true; if (ctrl) ctrl.abort(); resolve(null); } }, ms);
+      try {
+        fetch(url, { signal: ctrl ? ctrl.signal : undefined, credentials: "omit" }).then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) { if (done) return; done = true; clearTimeout(timer); resolve(j ? pick(j) : null); })
+          .catch(function () { if (done) return; done = true; clearTimeout(timer); resolve(null); });
+      } catch (e) { if (!done) { done = true; clearTimeout(timer); resolve(null); } }
+    });
+  }
+  (function () {
+    var cached = null;
+    try { var c = JSON.parse(sessionStorage.getItem("sfs_ip_tz") || "null"); if (c && validTZ(c.tz) && Date.now() - c.at < 6 * 3600e3) cached = c; } catch (e) {}
+    function apply(tz, src) { if (!validTZ(tz)) return false; chatTZ = tz; tzSource = src; refreshTimes(); return true; }
+    if (cached) { apply(cached.tz, cached.src + " (cached)"); return; }
+    fetchTZ("https://ipwho.is/", function (j) { return j && j.success !== false && j.timezone ? j.timezone.id : null; }, 3500).then(function (tz) {
+      if (apply(tz, "ipwho.is")) { try { sessionStorage.setItem("sfs_ip_tz", JSON.stringify({ tz: tz, src: "ipwho.is", at: Date.now() })); } catch (e) {} return; }
+      return fetchTZ("https://get.geojs.io/v1/ip/geo.json", function (j) { return j ? j.timezone : null; }, 3500).then(function (tz2) {
+        if (apply(tz2, "geojs.io")) { try { sessionStorage.setItem("sfs_ip_tz", JSON.stringify({ tz: tz2, src: "geojs.io", at: Date.now() })); } catch (e) {} }
+      });
+    });
+  })();
+
   var $ = function (id) { return document.getElementById(id); };
   var els = {
     gate: $("join-gate"), time: $("player-time"), prog: $("player-progress"), viewers: $("viewer-count"), chatCount: $("chat-count"),
@@ -342,7 +403,12 @@
     var list = [WELCOME];
     ATTENDEES.forEach(function (a) { list.push({ t: a[0], name: a[1], text: a[2] }); });
     HOST_DROPS.forEach(function (h, i) { list.push({ t: h.t, host: true, name: h.sender, role: h.role, text: h.text, link: h.link, cta: h.cta, pinned: h.pinned, idx: i + 1 }); });
-    return list.sort(function (a, b) { return a.t - b.t; });
+    list.push({ t: OFFER_AT, pitch: true });   // Dec 24 5:45 PM: pitch card appears in chat when the offer is revealed (54:00)
+    list.sort(function (a, b) { return a.t - b.t; });
+    // pitch card goes right after the host "ENROLLMENT IS LIVE" drop at the same time (54:00)
+    var pi = list.findIndex(function (m) { return m.pitch; });
+    if (pi > -1) { var pc = list.splice(pi, 1)[0]; var hi = list.findIndex(function (m) { return m.host && m.t === OFFER_AT; }); list.splice(hi > -1 ? hi + 1 : list.length, 0, pc); }
+    return list;
   }
   var MESSAGES = allMessages();
 
@@ -357,6 +423,17 @@
 
   function msgNode(m) {
     var div = document.createElement("div");
+    if (m.pitch) {
+      /* Dec 24 2026, 5:45 PM: pitch card in the chat when the pitch is revealed (Warren's reference design) */
+      div.className = "msg chat-pitch";
+      div.innerHTML = '<div class="pitch-card">' +
+        '<p class="pitch-title">Partner With Me — I\'ll Build Your Business FOR You</p>' +
+        '<a class="pitch-ecover" href="offer.html" data-chat-offer aria-label="See the 7 Figure Society offer"><picture><source srcset="img/7fs-ecover.webp" type="image/webp"><img src="img/7fs-ecover.jpg" alt="7 Figure Society" width="1536" height="1024"></picture></a>' +
+        '<p class="pitch-note"><span aria-hidden="true">⚠️</span> Enrollment is limited</p>' +
+        '<a class="pitch-btn" href="offer.html" data-chat-offer data-track="ViewContent">Yes Adrian - Build My Business &gt;&gt;</a>' +
+        '</div>';
+      return div;
+    }
     if (m.system) {
       div.className = "msg system";
       div.innerHTML = '<div class="msg-body"><div class="msg-text">' + esc(m.text) + '</div></div>';
@@ -370,11 +447,12 @@
     if (m.host && m.link === "support") link = ' <a href="#" data-support>👉 ' + esc(m.cta) + '</a>';
     div.className = "msg" + (m.host ? " host" : "") + (m.host && m.pinned ? " pinned" : "");
     if (m.host) div.dataset.hostDrop = m.idx;
-    div.innerHTML = '<div class="msg-avatar" aria-hidden="true">' + esc(initials) + '</div><div class="msg-body"><div class="msg-meta"><b>' + esc(name) + '</b>' + (m.host ? '<span class="tag">' + (m.role === 'Co-Host' ? 'CO-HOST' : 'HOST') + '</span>' + (m.pinned ? '<span class="tag tag-pinned">📌 PINNED</span>' : '') : '') + '<time>' + fmt(m.t) + '</time></div><div class="msg-text">' + linkify(m) + '</div></div>';
+    div.innerHTML = '<div class="msg-avatar" aria-hidden="true">' + esc(initials) + '</div><div class="msg-body"><div class="msg-meta"><b>' + esc(name) + '</b>' + (m.host ? '<span class="tag">' + (m.role === 'Co-Host' ? 'CO-HOST' : 'HOST') + '</span>' + (m.pinned ? '<span class="tag tag-pinned">📌 PINNED</span>' : '') : '') + '<time data-t="' + m.t + '">' + clockTime(m.t) + '</time></div><div class="msg-text">' + linkify(m) + '</div></div>';
     return div;
   }
 
   function renderChat(rebuild) {
+    syncAnchor();
     if (rebuild) { els.chat.innerHTML = ""; rendered.clear(); }
     var added = false;
     MESSAGES.forEach(function (m, i) {
@@ -383,9 +461,38 @@
     updateTyping(rebuild);
     if (added || rebuild) {
       window.SFS.decorateAll(els.chat);
-      els.chat.scrollTop = els.chat.scrollHeight;
+      setChatScroll(els.chat.scrollHeight);
+      keepPitchVisible();
+      if (added || rebuild) schedulePitchVisible();
     }
   }
+
+  /* Dec 24 2026: on phones/tablets the chat panel is short; once messages arrive after the pitch card,
+     keep the whole pitch card (title, ecover, CTA) in view instead of scrolling past its top. */
+  var pitchTimers = [];
+  function setChatScroll(y) {
+    // instant: the list uses scroll-behavior:smooth, and reading scrollTop mid-animation gave stale values
+    try { els.chat.scrollTo({ top: y, behavior: "instant" }); } catch (e) { els.chat.scrollTop = y; }
+  }
+  function keepPitchVisible() {
+    var pc = els.chat.querySelector(".chat-pitch");
+    if (!pc) return;
+    var chat = els.chat;
+    var top = pc.getBoundingClientRect().top - chat.getBoundingClientRect().top + chat.scrollTop;
+    var fits = pc.offsetHeight <= chat.clientHeight - 12;
+    if (!fits) { setChatScroll(Math.max(0, top - 6)); return; }
+    var viewTop = chat.scrollTop, viewBot = chat.scrollTop + chat.clientHeight;
+    if (top < viewTop + 2 || top + pc.offsetHeight > viewBot - 2) setChatScroll(Math.max(0, top - 6));
+  }
+  function schedulePitchVisible() {
+    if (!els.chat.querySelector(".chat-pitch")) return;
+    pitchTimers.forEach(clearTimeout); pitchTimers = [];
+    keepPitchVisible();
+    [60, 250, 700, 1500].forEach(function (ms) { pitchTimers.push(setTimeout(keepPitchVisible, ms)); });
+    var img = els.chat.querySelector(".chat-pitch img");
+    if (img && !img.complete) img.addEventListener("load", keepPitchVisible, { once: true });
+  }
+
 
   /* ---------- Dec 24 2026, 4:21 PM: Warren asked for a bubble effect when people are typing. ----------
      Shortly before each simulated attendee message lands, show that person's name with an animated
@@ -408,7 +515,7 @@
       if (m.t > t && !m.host && !m.system && m.t - t <= TYPING_LEAD) { next = i; break; }
     }
     if (next === typingFor && (!typingEl || typingEl.parentNode === els.chat)) {
-      if (typingEl && typingEl.nextSibling) { els.chat.appendChild(typingEl); els.chat.scrollTop = els.chat.scrollHeight; }
+      if (typingEl && typingEl.nextSibling) { els.chat.appendChild(typingEl); setChatScroll(els.chat.scrollHeight); keepPitchVisible(); }
       return;
     }
     if (typingEl) { typingEl.remove(); typingEl = null; }
@@ -416,11 +523,17 @@
     if (next >= 0) {
       typingEl = typingNode(MESSAGES[next]);
       els.chat.appendChild(typingEl);
-      els.chat.scrollTop = els.chat.scrollHeight;
+      setChatScroll(els.chat.scrollHeight);
+      keepPitchVisible();
+      if (next >= 0) schedulePitchVisible();
     }
   }
 
+  var shownAnchor = null;
   function render() {
+    syncAnchor();
+    // anchor moved (time jump, seek, tab pause): relabel messages already on screen
+    if (shownAnchor === null || Math.abs(SESSION_START_MS - shownAnchor) > 1500) { shownAnchor = SESSION_START_MS; refreshTimes(); }
     els.time.textContent = fmt(t);
     els.prog.style.width = (t / DURATION * 100).toFixed(2) + "%";
     var v = Math.max(viewersMax, viewers(t)); viewersMax = v;
@@ -548,8 +661,12 @@
   if (params.get("t")) seek(Number(params.get("t")) || 0);
   render();
   requestAnimationFrame(loop);
+  // pitch card image/layout settle after the initial seek: re-check that the pitch card stays fully in view
+  window.addEventListener("load", schedulePitchVisible);
+  schedulePitchVisible();
+  window.addEventListener("resize", schedulePitchVisible);
 
-  window.SFS_ROOM = { seek: seek, join: joinStream, get time() { return t; }, hostDrops: HOST_DROPS.length, openDrawer: openDrawer };
+  window.SFS_ROOM = { get tz() { return chatTZ; }, get tzSource() { return tzSource; }, get sessionStart() { return SESSION_START_MS; }, seek: seek, join: joinStream, get time() { return t; }, hostDrops: HOST_DROPS.length, openDrawer: openDrawer };
 })();
 </script>
 <script>

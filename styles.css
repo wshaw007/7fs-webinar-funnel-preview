@@ -1622,3 +1622,36 @@ body[data-page="replay"] .replay-faq .section-title{margin-bottom:28px}
 body[data-page="replay"] .faq details[open]{border-color:#F59E0B}
 body[data-page="replay"] .faq details:first-child[open]{background:#FFF7ED;border-color:#FDBA74}
 body[data-page="replay"] .replay-pay{margin-top:26px}
+
+/* ---------- Dec 24 2026, 5:45 PM: live chat bubbles light grey with a light border (Warren's reference screenshot). Typing bubble kept. ---------- */
+body[data-page="room"][data-theme="light"] .msg:not(.host):not(.system) .msg-text{background:#F1F3F6;border:1px solid #E3E7ED;color:#1E293B}
+body[data-page="room"][data-theme="light"] .msg.host .msg-text{background:#F1F3F6;border:1px solid #E3E7ED;color:#1E293B}
+body[data-page="room"][data-theme="light"] .msg.host .msg-text a{color:#B45309}
+body[data-page="room"][data-theme="light"] .msg.pinned .msg-text{border-color:#FCD9A3}
+body[data-page="room"][data-theme="light"] .msg.typing .typing-bubble{background:#F1F3F6;border:1px solid #E3E7ED}
+/* dark mode: dark grey equivalent with a slightly lighter border, readable light text */
+body[data-page="room"][data-theme="dark"] .msg:not(.system) .msg-text{background:#1B2436;border:1px solid #2E3A50;color:#E2E8F0}
+body[data-page="room"][data-theme="dark"] .msg.host .msg-text a{color:#FBBF24}
+body[data-page="room"][data-theme="dark"] .msg.pinned .msg-text{border-color:rgba(251,191,36,.55)}
+body[data-page="room"][data-theme="dark"] .msg.typing .typing-bubble{background:#1B2436;border:1px solid #2E3A50}
+
+/* ---------- Dec 24 2026, 5:45 PM: pitch card in the chat when the pitch is revealed (54:00) ---------- */
+.msg.chat-pitch{display:block}
+.chat-pitch .pitch-card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;padding:22px 16px 20px;text-align:center;box-shadow:0 10px 26px -18px rgba(15,23,42,.45)}
+.chat-pitch .pitch-title{margin:0 0 14px;font-size:19px;line-height:1.3;font-weight:700;color:#A3A9B3}
+.chat-pitch .pitch-ecover{display:block;margin:0 0 14px}
+.chat-pitch .pitch-ecover img{display:block;width:100%;height:auto;border-radius:6px}
+.chat-pitch .pitch-note{margin:0 0 16px;font-size:18px;font-weight:700;color:#A3A9B3}
+.chat-pitch .pitch-btn{display:block;padding:15px 12px;border-radius:7px;background:#62CE9B;color:#1F2937!important;font-size:16.5px;font-weight:800;text-decoration:none!important;line-height:1.25;transition:filter .15s ease}
+.chat-pitch .pitch-btn:hover{filter:brightness(.96)}
+body[data-page="room"][data-theme="dark"] .chat-pitch .pitch-card{background:#FFFFFF;border-color:#E5E7EB}
+
+/* ---------- Dec 24 2026: keep the chat pitch card fully visible in the short mobile/tablet chat panel (460px) ---------- */
+@media (max-width:900px){
+  .chat-pitch .pitch-card{padding:14px 14px 14px}
+  .chat-pitch .pitch-title{margin-bottom:8px;font-size:17px}
+  .chat-pitch .pitch-ecover{margin-bottom:8px}
+  .chat-pitch .pitch-ecover img{width:auto;max-width:100%;max-height:140px;margin:0 auto}
+  .chat-pitch .pitch-note{margin-bottom:10px;font-size:16px}
+  .chat-pitch .pitch-btn{padding:12px 10px;font-size:15.5px}
+}
