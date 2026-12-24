@@ -1340,8 +1340,8 @@ body[data-page="room"] .player-controls{pointer-events:none}
    (light, Lato, navy #0F172B, amber #F59E0B, our radius/buttons/logo).
    ========================================================================== */
 :root{ --rm-bg:#F6F8FB; --rm-line:#E3E9F2; --rm-radius:18px; }
-body[data-page="register"],body[data-page="offer"],body[data-page="guarantee"],body[data-page="replay"]{background:var(--rm-bg)}
-body[data-page="register"]::before,body[data-page="offer"]::before,body[data-page="guarantee"]::before,body[data-page="replay"]::before{background:var(--rm-bg)}
+body[data-page="register"],body[data-page="guarantee"],body[data-page="replay"]{background:var(--rm-bg)}
+body[data-page="register"]::before,body[data-page="guarantee"]::before,body[data-page="replay"]::before{background:var(--rm-bg)}
 [hidden]{display:none!important}
 
 /* ---------- Registration: single reference-style screen ---------- */
@@ -1402,58 +1402,6 @@ body[data-page="register"] .site-footer .income-disclaimer{margin:0 auto 6px}
   .reg-pill .ph-avatar{width:22px;height:22px}
 }
 
-/* ---------- Offer: reference structure (ticker, logo header, two columns, one panel, one CTA) ---------- */
-body[data-page="offer"] .site-header{background:transparent;border-bottom:0;padding:14px 0 4px}
-body[data-page="offer"] .site-header .container{justify-content:center}
-body[data-page="offer"] .header-meta{display:none}
-body[data-page="offer"] .wins-ticker{padding:8px 0}
-.offer-simple{padding:22px 0 0}
-.sp-layout{max-width:1060px;gap:24px}
-@media (min-width:901px){ .sp-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
-.sp-card.sp-card2{border-radius:20px;border:1px solid var(--rm-line);box-shadow:0 24px 60px -40px rgba(15,23,43,.4);padding:34px 44px 26px}
-.sp-card::before{display:none}
-.sp-eyebrow{margin:14px 0 6px}
-.offer-simple .sp-title2,.sp-title2{font-size:32px;line-height:1.15}
-.sp-cta2{margin-top:34px}
-.sp-btn2{min-height:56px;border-radius:14px;font-size:18px}
-.sp-btn-diy{border-radius:14px}
-.sp-btn-fin{border-radius:12px;min-height:48px}
-.sp-included2{background:#F8FAFC;border-color:var(--rm-line)}
-.sp-card2 .sp-gstrip{margin-top:18px;background:#F8FAFC;border:1px solid var(--rm-line);border-radius:14px;padding:12px 16px}
-.sp-gstrip .shield-sm{width:46px;height:52px}
-.sp-gstrip b{color:#0F172B}
-.sp-bnpl{margin-top:16px;gap:10px}
-.sp-bnpl .pay-logo{flex:1 1 0;display:inline-grid;place-items:center;min-height:42px;background:#F8FAFC;border:1px solid var(--rm-line);border-radius:10px;font-weight:800}
-.sp-spots2{margin-top:12px}
-.bonus-collage{border-radius:20px;padding:24px 34px 30px}
-.bc-thumb-wide{aspect-ratio:16/5.2;border-radius:14px}
-.bc-title{font-size:26px;margin:16px 0 12px}
-.bc-list{gap:9px}
-.bc-list li{font-size:15px}
-/* lower panel */
-.sp-panel-section{padding:28px 0 8px}
-.sp-panel{max-width:1060px;margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;border-radius:20px;border:1px solid var(--rm-line);padding:40px 40px 36px;box-shadow:0 24px 60px -44px rgba(15,23,43,.4)}
-.sp-mockup{aspect-ratio:4/3.1;border-radius:16px}
-.sp-gbox{position:relative;background:#FFFBEB;border:2px dashed #F59E0B;border-radius:16px;padding:58px 30px 30px;align-self:stretch;justify-content:center}
-.sp-gbox .shield{position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:84px;height:94px;margin:0}
-.sp-gbox h2{margin:0 0 14px;font-size:24px}
-.sp-gbox h2 .emerald{color:#B45309}
-.sp-gbox p{font-size:15px}
-.sp-panel-cta{margin:34px 0 0}
-.sp-panel-cta .btn{min-width:220px;border-radius:14px}
-.sp-support{margin:16px 0 0}
-body[data-page="offer"] .site-footer{margin-top:36px;background:transparent}
-@media (max-width:900px){
-  .sp-side .bonus-collage{display:flex;margin-top:20px;padding:18px 18px 22px}
-  .bonus-strip-m{display:none!important}
-  .sp-panel{grid-template-columns:1fr;padding:24px 18px 22px;gap:52px}
-  .sp-card.sp-card2{padding:26px 18px 22px}
-}
-@media (max-width:520px){
-  .offer-simple .sp-title2,.sp-title2{font-size:25px}
-  .sp-bnpl .pay-logo{min-height:38px;font-size:12px}
-}
-
 /* ---------- Guarantee + replay: consistent with the redesigned registration/offer ---------- */
 body[data-page="guarantee"] .site-header,body[data-page="replay"] .site-header{background:rgba(255,255,255,.75);border-bottom:1px solid var(--rm-line)}
 body[data-page="guarantee"] .policy-card,body[data-page="replay"] .chapters{border-radius:20px;border:1px solid var(--rm-line);box-shadow:0 24px 60px -44px rgba(15,23,43,.4)}
@@ -1471,11 +1419,11 @@ body[data-page="room"] .room-wrap{padding-top:12px}
 body[data-page="room"] .player-shell{border-radius:12px}
 body[data-page="room"] .join-gate .btn{border-radius:12px;min-width:240px}
 
-/* refmatch: 33-partner note sits under both columns */
-.sp-spots2{margin:16px auto 0;text-align:center}
 
 /* ---------- REG EDITS (Dec 24 2026, 2:52 PM) — Warren: close the gap above the pill ---------- */
 body[data-page="register"] .reg-hero{align-items:flex-start;padding:44px 0 48px}
 @media (max-width:640px){
   body[data-page="register"] .reg-hero{padding:22px 0 28px}
 }
+
+/* ---------- OFFER REVERT (Dec 24 2026, 2:56 PM): Warren asked to go back to the earlier offer design with the financing options. Offer uses its pre-refmatch CSS again. ---------- */
