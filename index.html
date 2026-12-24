@@ -14,7 +14,7 @@
 <script src="tracking.js"></script>
 </head>
 <body data-page="register">
-<header class="site-header">
+<header class="site-header" hidden> <!-- refmatch: reference registration has no logo header; kept hidden, not deleted -->
   <div class="container">
     <a class="brand" href="index.html" aria-label="7 Figure Society home">
       <span class="brand-mark" aria-hidden="true">7</span>
@@ -27,7 +27,7 @@
 <main>
   <section class="reg-hero">
     <div class="container">
-      <div class="reg-top-row">
+      <div class="reg-top-row reg-pill-wrap"><div class="reg-pill">
         <div class="avatar-cluster" aria-label="Member avatars (placeholders)">
           <span class="ph-avatar" data-ph="avatar-1" data-slot="F01" title="F01 · PLACEHOLDER – member avatar #1" aria-label="F01 · PLACEHOLDER – member avatar #1"><b class="slot-id">F01</b></span>
           <span class="ph-avatar" data-ph="avatar-2" data-slot="F02" title="F02 · PLACEHOLDER – member avatar #2" aria-label="F02 · PLACEHOLDER – member avatar #2"><b class="slot-id">F02</b></span>
@@ -37,14 +37,13 @@
         <div class="proof-row proof-row-colored" aria-label="Training status">
           <span data-copy="reg.preheadline">FREE 2026 AI APP PUBLISHING TRAINING — WATCH INSTANTLY (NO WAITING)</span>
         </div>
-      </div>
+      </div></div>
 
-      <h1 data-copy="reg.headline">How Everyday People Get Paid <span class="gold">$1,000 – $5,000 Every Day</span> In Recurring Income From Apple</h1>
-      <p class="income-disclaimer" id="earnings-disclaimer">Results not typical. Income figures are illustrative possibilities, not guarantees — individual results vary with effort, niche and execution. <a href="#disclaimer">See earnings disclaimer</a>.</p>
+      <h1 data-copy="reg.headline">How Everyday People Get Paid <span class="gold rm-nowrap">$1,000 – $5,000 Every Day</span> In Recurring Income From Apple</h1>
       <p class="sub" data-copy="reg.sub">Without writing a single line of code, hiring expensive developers, running paid ads, or ever showing your face on camera. Watch Adrian Faris build a complete subscription app (<em>PawPulse</em>) live on screen from scratch during this private session.</p>
 
       <div class="card reg-card">
-        <div class="reg-status reg-status-green">NEXT SESSION STARTING IN SECONDS</div>
+        <div class="reg-status reg-status-green" hidden>NEXT SESSION STARTING IN SECONDS</div>
         <h2 class="form-title-green" data-copy="reg.formTitle">Reserve Your Instant Seat Now</h2>
         <form id="reg-form" data-capture-attribution novalidate>
           <div class="field">
@@ -56,11 +55,13 @@
             <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="Best Email Address*" aria-describedby="email-error">
           </div>
           <p class="field-error" id="email-error" role="alert"></p>
-          <button class="btn btn-green btn-lg btn-block" type="submit" data-copy="reg.cta">Enter The Live Training Room Now <span class="arrow" aria-hidden="true">→</span></button>
-          <p class="jit-note jit-note-plain">100% Free. Zero spam. Instant entry.</p>
+          <button class="btn btn-gold btn-lg btn-block" type="submit" data-copy="reg.cta">Enter The Live Training Room Now <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="jit-note jit-note-plain"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>100% Free. Zero spam. Instant entry.</p>
         </form>
       </div>
 
+      <div class="refmatch-hidden" hidden aria-hidden="true">
+      <!-- refmatch: sections below the form hidden to match the reference single-screen registration; kept, not deleted -->
       <div class="reg-discover">
         <h2 class="section-title">What You Will Discover Inside This Free Training</h2>
         <div class="discover-grid">
@@ -105,6 +106,7 @@
         </div>
         <p class="proof-slot-note">Individual results vary and are not typical. See the disclaimer below.</p>
       </div>
+      </div>
     </div>
   </section>
 </main>
@@ -117,6 +119,7 @@
       <a href="#terms">Terms</a> ·
       <a href="#" data-support>Payment Support</a>
     </div>
+    <p class="disclaimer income-disclaimer" id="earnings-disclaimer">Results not typical. Income figures are illustrative possibilities, not guarantees — individual results vary with effort, niche and execution. <a href="#disclaimer">See earnings disclaimer</a>.</p>
     <p class="disclaimer" id="disclaimer">Individual results vary and depend on effort, niche selection, execution, and market conditions. Building a digital publishing business requires following the training and taking consistent action. 7 Figure Society is an independent educational and software publishing program and is not affiliated with, endorsed by, or sponsored by Apple Inc. All trademarks belong to their respective owners. Any purchase is subject to our <a href="guarantee.html">365-Day Profit Guarantee &amp; Refund Policy</a>.</p>
     <p style="margin-top:10px">© 2026 7 Figure Society. All rights reserved.</p>
   </div>
