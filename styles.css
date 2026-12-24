@@ -1655,3 +1655,34 @@ body[data-page="room"][data-theme="dark"] .chat-pitch .pitch-card{background:#FF
   .chat-pitch .pitch-note{margin-bottom:10px;font-size:16px}
   .chat-pitch .pitch-btn{padding:12px 10px;font-size:15.5px}
 }
+
+/* ===================== Dec 24 2026, 6:26 PM round (Warren) ===================== */
+/* Replay: big play button centred horizontally and vertically in the video frame (the area above the controls bar).
+   The overlay now sits inside .player-frame, so inset:0 covers only the frame. */
+body[data-page="replay"] .replay-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;border:0;pointer-events:none;z-index:3}
+/* Replay hero without the headline: tidy spacing between eyebrow, sub text and countdown */
+body[data-page="replay"] .replay-hero{padding-top:34px}
+body[data-page="replay"] .replay-hero .muted{max-width:760px;margin:14px auto 0;font-size:17px;line-height:1.6}
+body[data-page="replay"] .replay-hero .countdown{margin-top:22px}
+@media (max-width:640px){
+  body[data-page="replay"] .replay-hero{padding-top:22px}
+  body[data-page="replay"] .replay-hero .muted{font-size:15.5px;margin-top:12px}
+  body[data-page="replay"] .replay-hero .countdown{margin-top:18px}
+}
+
+/* ---------- Dec 24 2026, 6:27 PM: co-host (Maya) and host/owner (Adrian) chat messages in orange (Warren). Attendee messages unchanged. ---------- */
+body[data-page="room"][data-theme="light"] .msg.host .msg-text,
+body[data-page="room"][data-theme="light"] .msg.host.pinned .msg-text{background:#FED7AA;border:1px solid #FB923C;color:#1A1204}
+body[data-page="room"][data-theme="light"] .msg.host .msg-text a{color:#9A3412}
+body[data-page="room"][data-theme="dark"] .msg.host .msg-text,
+body[data-page="room"][data-theme="dark"] .msg.host.pinned .msg-text{background:#FDBA74;border:1px solid #FB923C;color:#1A1204}
+body[data-page="room"][data-theme="dark"] .msg.host .msg-text a{color:#7C2D12}
+/* Replay: with the play button centred, lift the slide text into the top part of the frame so the button does not cover it */
+body[data-page="replay"] .slide-stage{justify-content:flex-start;padding-top:5%}
+@media (min-width:641px){body[data-page="replay"] .slide-stage{padding-top:4.5%}}
+@media (max-width:640px){
+  body[data-page="replay"] .slide-stage{padding-top:0}
+  body[data-page="replay"] .slide-stage .slide-kicker{margin-top:0;margin-bottom:2px;font-size:9.5px;line-height:1.25}
+  body[data-page="replay"] .slide-stage .slide-title{font-size:20px}
+  body[data-page="replay"] .slide-stage .slide-sub{margin-top:2px;font-size:12px}
+}

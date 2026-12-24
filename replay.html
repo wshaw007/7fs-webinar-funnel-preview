@@ -27,7 +27,6 @@
 <main class="container">
   <section class="replay-hero">
     <span class="eyebrow">Your Private Replay</span>
-    <h1 data-copy="replay.headline">Missed Part of the Live <em>PawPulse</em> Build? Watch the Full 90-Minute Training <span class="gold">Before This Replay Comes Down</span></h1>
     <p class="muted" data-copy="replay.sub">Jump directly to the exact section you missed below — or unlock your <b>7 Figure Society</b> spot now — one of 33 partner spots in this intake — while all 8 bonuses and the <b>$500 Fast Start Rebate</b> are still active.</p>
     <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Replay time remaining">
       <div class="unit"><div class="num" id="cd-h">48</div><div class="lbl">Hours</div></div>
@@ -47,8 +46,8 @@
             <div class="slide-sub">with Adrian Faris</div>
           </div>
           <div class="presenter-pip host-video-slot" data-slot="F32" role="img" aria-label="F32 · PLACEHOLDER – host talking video (coming soon)" title="F32 · PLACEHOLDER – host talking video"><span class="pip-avatar slot-pip"><b class="slot-id">F32</b></span><span class="pip-name">Host video – soon</span></div>
-        </div>
           <div class="replay-play" id="rp-play-wrap"><button type="button" id="rp-play" aria-label="Play replay"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+        </div>
         <div class="replay-controls">
           <button class="chip" type="button" id="rp-toggle" aria-label="Play or pause">▶</button>
           <span id="rp-time" style="font-variant-numeric:tabular-nums;font-weight:700">00:00</span>
@@ -72,7 +71,7 @@
     </aside>
   </div>
 
-<div class="replay-delayed" id="replay-delayed" hidden>
+<div class="replay-delayed" id="replay-delayed">
   <section class="section-sm" aria-label="Offer">
     <div class="replay-cta-stack">
       <a class="btn btn-gold btn-lg btn-block" href="#" data-checkout="full" data-track="InitiateCheckout" data-plan="full_997" data-value="997">Enroll Full Pay — $997 (Save $194 + $500 Fast Start Rebate) →</a>
@@ -283,15 +282,8 @@ document.addEventListener("DOMContentLoaded", function () {
     li.appendChild(b); list.appendChild(li);
   });
   function fmt(s) { s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return (h ? h + ":" + pad(m) : pad(m)) + ":" + pad(s % 60); }
-  /* Dec 24 2026, 5:14 PM: Warren asked to "set the delay for the price" and include the FAQs and Profit Guarantee with the delay.
-     The price buttons, Profit Guarantee, FAQs and payment cards stay hidden until the replay reaches the 48:15 "Price Reveal" chapter
-     (the same chapter timing used by the replay's chapter list). Once revealed they stay revealed; ?reveal=1 shows them for review. */
-  var PRICE_REVEAL_AT = 2895;   // 48:15 — "Price Reveal" chapter
-  var priceRevealed = q0.get("reveal") === "1";
-  function updateDelayed() {
-    if (!priceRevealed && (t >= PRICE_REVEAL_AT || maxT >= PRICE_REVEAL_AT)) priceRevealed = true;
-    var d = $("replay-delayed"); if (d) d.hidden = !priceRevealed;
-  }
+  /* Dec 24 2026, 6:26 PM: Warren asked to reveal the payment content on the replay page: the price buttons,
+     Profit Guarantee, FAQs and payment logo cards are now shown straight away on load (the 48:15 delay is removed). */
   function render() {
     $("rp-time").textContent = fmt(t);
     $("rp-seek").value = String(Math.floor(t));
@@ -304,7 +296,6 @@ document.addEventListener("DOMContentLoaded", function () {
     var fill = $("chapters-locked-fill"); if (fill) fill.style.width = Math.min(100, maxT / CHAPTER_UNLOCK_AT * 100).toFixed(1) + "%";
     $("rp-kicker").textContent = "7 Figure Society · Replay · " + CHAPTERS[idx][1];
     $("rp-title").textContent = CHAPTERS[idx][1];
-    updateDelayed();
   }
   function seek(sec) { t = Math.max(0, Math.min(DUR, sec)); if (t > maxT) maxT = t; render(); }
   function play() { playing = true; $("rp-play-wrap").hidden = true; $("rp-toggle").textContent = "❚❚"; }

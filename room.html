@@ -307,6 +307,7 @@
 
   /* ---------- state ---------- */
   var params = new URLSearchParams(location.search);
+  var previewReveal = params.get("reveal") === "1";
   var t = 0;
   var speed = 1;
   var joined = false;
@@ -548,7 +549,7 @@
       els.sub.textContent = s.big ? s.title + " · " + s.sub : s.sub;
     }
 
-    var offerOn = t >= OFFER_AT;
+    var offerOn = t >= OFFER_AT || previewReveal;
     els.cta.hidden = !offerOn;
     els.locked.hidden = offerOn;
     els.sticky.classList.toggle("show", offerOn);
@@ -657,7 +658,10 @@
   $("support-calendly").setAttribute("href", window.SFS.decorate(CFG.calendlySupport));
 
   /* URL preview helpers: room.html?t=2520&join=1 */
-  if (params.get("join") === "1" || params.get("t")) joinStream();
+  if (params.get("join") === "1" || params.get("t") || previewReveal) joinStream();
+  /* Dec 24 2026, 6:27 PM: preview of the delayed content. room.html?reveal=1 joins the room and jumps to the 54:00 offer drop,
+     so the offer CTA, mobile sticky bar, pitch card in chat and the offer drawer behave exactly as they do after the drop. */
+  if (previewReveal && !params.get("t")) seek(OFFER_AT);
   if (params.get("t")) seek(Number(params.get("t")) || 0);
   render();
   requestAnimationFrame(loop);

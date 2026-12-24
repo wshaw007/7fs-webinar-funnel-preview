@@ -684,3 +684,51 @@ body[data-page="offer"]:not([data-theme="light"]) .bonus-card{background:linear-
 @media (max-width:440px){.bonus-list small{font-size:12px}}
 @media (max-width:374px){.bonus-list small{font-size:11px}}
 @media (max-width:345px){.bonus-list small{white-space:normal}}
+
+/* ===================== Dec 24 2026, 6:26 PM round (Warren) ===================== */
+/* Core Program box and 8 Fast-Start Bonuses box the same width on desktop, + sign between; stacked full width on mobile */
+@media (min-width:901px){
+  .stack-grid.stack-grid-plus{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:22px 16px}
+  .stack-plus span{width:52px;height:52px;font-size:34px}
+  .stack-card{padding:26px 24px}
+  .bonus-card{padding:26px 20px}
+  .bonus-list li{padding:12px 10px;gap:10px}
+  /* every Core Program item on a single line */
+  .stack-card .stack-list li{font-size:14px;gap:10px}
+  .stack-card .stack-list li > span:first-child{white-space:nowrap}
+}
+@media (min-width:901px) and (max-width:1099px){
+  .stack-grid.stack-grid-plus{gap:22px 12px}
+  .stack-plus span{width:44px;height:44px;font-size:30px}
+  .stack-card{padding:24px 16px}
+  .bonus-card{padding:24px 12px}
+  .bonus-list li{padding:12px 8px;gap:8px}
+  .stack-card .stack-list li{font-size:13.5px;gap:8px}
+}
+/* mobile: keep core items on one line where possible, readable size, no overflow */
+@media (max-width:900px){
+  .stack-grid.stack-grid-plus > *{min-width:0}
+  .stack-card{padding-left:16px;padding-right:16px}
+  .stack-card .stack-list li{font-size:14px;gap:8px}
+  .stack-card .stack-list li > span:first-child{white-space:nowrap}
+}
+/* tablets/large phones 401-900px: slightly smaller text and tighter side padding keep every item on one line */
+@media (max-width:900px) and (min-width:401px){
+  .stack-card{padding-left:12px;padding-right:12px}
+  .stack-card .stack-list li{font-size:13px;gap:6px}
+  .stack-card .stack-list li .check{margin-right:5px}
+}
+/* phones 390-400px: compact padding so every item still fits on one line */
+@media (max-width:400px) and (min-width:390px){
+  .stack-card{padding-left:8px;padding-right:8px}
+  .stack-card .stack-list li{font-size:12.5px;gap:6px}
+  .stack-card .stack-list li .check{margin-right:4px}
+}
+/* phones narrower than 390px: the longest items cannot fit on one line at a readable size, so let them wrap */
+@media (max-width:389px){
+  .stack-card{padding-left:14px;padding-right:14px}
+  .stack-card .stack-list li > span:first-child{white-space:normal}
+}
+/* Bonus box: spread the bonus rows so the "Total Bonus Value" bar sits at the bottom, matching the Core Program box height */
+.bonus-card{display:flex;flex-direction:column}
+.bonus-card .bonus-list{flex:1 1 auto;align-content:space-between}
