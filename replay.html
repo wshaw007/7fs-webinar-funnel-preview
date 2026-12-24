@@ -296,7 +296,18 @@ document.addEventListener("DOMContentLoaded", function () {
     var fill = $("chapters-locked-fill"); if (fill) fill.style.width = Math.min(100, maxT / CHAPTER_UNLOCK_AT * 100).toFixed(1) + "%";
     $("rp-kicker").textContent = "7 Figure Society · Replay · " + CHAPTERS[idx][1];
     $("rp-title").textContent = CHAPTERS[idx][1];
+    fitSlideText();
   }
+  /* Dec 24 8:18 PM: keep the kicker and chapter title on one line on desktop/tablet by shrinking the font only when needed */
+  function fitOneLine(el, minPx) {
+    el.style.fontSize = "";
+    if (window.innerWidth <= 640) return;
+    var size = parseFloat(getComputedStyle(el).fontSize), guard = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && size > minPx && guard++ < 40) { size -= 1; el.style.fontSize = size + "px"; }
+  }
+  function fitSlideText() { fitOneLine($("rp-title"), 20); fitOneLine($("rp-kicker"), 9); }
+  window.addEventListener("resize", fitSlideText);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSlideText);
   function seek(sec) { t = Math.max(0, Math.min(DUR, sec)); if (t > maxT) maxT = t; render(); }
   function play() { playing = true; $("rp-play-wrap").hidden = true; $("rp-toggle").textContent = "❚❚"; }
   function pause() { playing = false; $("rp-toggle").textContent = "▶"; }

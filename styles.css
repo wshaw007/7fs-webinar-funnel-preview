@@ -1830,3 +1830,14 @@ body[data-page="replay"] .replay-pay .pay-methods{margin-top:0}
 @media (min-width:901px) and (max-width:1300px) and (max-height:820px){
   body[data-page="replay"] .slide-stage .slide-kicker{align-self:stretch;max-width:none;margin-left:0;margin-right:24%;text-align:center}
 }
+
+/* ===================== Dec 24 2026, 8:18 PM round (Warren) ===================== */
+/* Replay: longer chapter titles no longer run under the host-video box or push "with Adrian Faris" behind the play button.
+   Desktop/tablet: host-video box moves to the bottom-right corner, and the kicker + chapter title use the full top width
+   and stay on one line (JS shrinks the font only when a long chapter name would otherwise wrap). */
+@media (min-width:641px){
+  body[data-page="replay"] .player-frame .presenter-pip{top:auto;bottom:4%}
+  body[data-page="replay"] .slide-stage .slide-kicker,
+  body[data-page="replay"] .slide-stage .slide-title{align-self:stretch;max-width:none;width:auto;margin-left:0;margin-right:0;white-space:nowrap}
+  body[data-page="replay"] .slide-stage{padding-left:4%;padding-right:4%}
+}
