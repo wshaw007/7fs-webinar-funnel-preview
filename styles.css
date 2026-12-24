@@ -1427,3 +1427,26 @@ body[data-page="register"] .reg-hero{align-items:flex-start;padding:44px 0 48px}
 }
 
 /* ---------- OFFER REVERT (Dec 24 2026, 2:56 PM): Warren asked to go back to the earlier offer design with the financing options. Offer uses its pre-refmatch CSS again. ---------- */
+
+
+/* ---------- JOIN OVERLAY DARK SEMINAR (Dec 24 2026, 3:05 PM): Warren asked for a dark background of people sitting in a seminar facing forward, our logo, and a slight delay like the reference. ---------- */
+.join-overlay{background:#05070C url("img/seminar-audience-dark.jpg") center/cover no-repeat;backdrop-filter:none;animation:joinFade .45s ease both}
+.join-overlay::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(3,5,10,.62) 0%,rgba(3,5,10,.45) 45%,rgba(3,5,10,.3) 100%);pointer-events:none}
+.join-overlay .join-box{position:relative;z-index:1}
+@keyframes joinFade{from{opacity:0}to{opacity:1}}
+.join-logo{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 26px}
+.join-logo .brand-mark{width:64px;height:64px;border-radius:18px;font-size:26px;background:linear-gradient(145deg,#FCD34D,#F59E0B 55%,#B45309);color:#1A1204;box-shadow:0 0 0 1px rgba(250,204,21,.35),0 12px 34px -10px rgba(245,158,11,.8)}
+.join-logo-text{text-align:left;font-weight:900;font-size:28px;letter-spacing:-.01em;color:#FFFFFF;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.join-logo-text small{display:block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FBBF24}
+.join-overlay .spinner{width:40px;height:40px;border-width:3px;border-color:rgba(250,204,21,.22);border-top-color:#F59E0B;margin-bottom:16px}
+.join-overlay #join-title{color:#FFFFFF;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.join-overlay .muted{color:#E2E8F0;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.join-overlay .join-steps li{color:#94A3B8;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.join-overlay .join-steps li::before{border-color:#64748B}
+.join-overlay .join-steps li.done{color:#F8FAFC}
+.join-overlay .join-steps li.done::before{background:#10B981;border-color:#10B981}
+@media (max-width:640px){
+  .join-overlay{background-image:url("img/seminar-audience-dark-mobile.jpg")}
+  .join-logo .brand-mark{width:54px;height:54px;border-radius:15px;font-size:22px}
+  .join-logo-text{font-size:24px}
+}

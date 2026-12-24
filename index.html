@@ -12,6 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="tracking.js"></script>
+<link rel="preload" as="image" href="img/seminar-audience-dark.jpg" media="(min-width: 641px)">
+<link rel="preload" as="image" href="img/seminar-audience-dark-mobile.jpg" media="(max-width: 640px)">
 </head>
 <body data-page="register">
 <header class="site-header" hidden> <!-- refmatch: reference registration has no logo header; kept hidden, not deleted -->
@@ -127,6 +129,10 @@
 
 <div class="join-overlay" id="join-overlay" hidden role="status" aria-live="polite">
   <div class="join-box">
+    <div class="join-logo" aria-label="7 Figure Society">
+      <span class="brand-mark" aria-hidden="true">7</span>
+      <span class="join-logo-text">7 Figure Society<small>AI App Publishing</small></span>
+    </div>
     <div class="spinner" aria-hidden="true"></div>
     <h2 id="join-title">You're in<span id="join-name"></span>!</h2>
     <p class="muted">Opening your live training room…</p>
@@ -173,14 +179,15 @@
     overlay.hidden = false;
     document.getElementById("join-name").textContent = lead.name ? ", " + lead.name.split(" ")[0] : "";
     var steps = ["js-1", "js-2", "js-3"].map(function (id) { return document.getElementById(id); });
+    // Slight delay like the reference: hold on the dark seminar-audience screen with our logo for about 4.5s.
     steps[0].classList.add("done");
-    setTimeout(function () { steps[1].classList.add("done"); }, 600);
-    setTimeout(function () { steps[2].classList.add("done"); }, 1150);
+    setTimeout(function () { steps[1].classList.add("done"); }, 1700);
+    setTimeout(function () { steps[2].classList.add("done"); }, 3300);
     setTimeout(function () {
       var q = new URLSearchParams({ joined: "1" });
       if (lead.name) q.set("n", lead.name.split(" ")[0]);
       window.SFS.go("room.html?" + q.toString());
-    }, 1600);
+    }, 4500);
   });
 })();
 </script>
