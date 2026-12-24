@@ -505,3 +505,12 @@ p{margin:0 0 1em}
 
 /* ---------- Dec 24 2026, 4:11 PM: Warren asked to remove the scrolling ticker strip on the offer page. Hidden, not deleted. ---------- */
 body[data-page="offer"] .ticker{display:none!important}
+
+/* ---------- Dec 24 2026, 4:18 PM: Warren asked for an ecover placeholder in the empty space of the Core Program card. ---------- */
+.stack-card{display:flex;flex-direction:column}
+.ecover-slot{margin:auto 0 0;padding-top:26px;display:flex;align-items:center;justify-content:center}
+.ecover-slot img{display:block;width:100%;height:auto;border-radius:14px}
+@media (max-width:900px){.ecover-slot{margin-top:0}}
+
+/* ---------- Dec 24 2026, 4:19 PM: Warren said the ecover should be above, not under. Moved to the top of the Core Program card. ---------- */
+.ecover-slot{margin:0 0 20px;padding-top:0}
