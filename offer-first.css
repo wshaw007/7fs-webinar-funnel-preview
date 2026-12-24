@@ -746,3 +746,10 @@ body[data-page="offer"]:not([data-theme="light"]) .bonus-card{background:linear-
 @media (max-width:900px){
   .bonus-card > h3{margin-bottom:20px}
 }
+
+/* ---------- Dec 24 2026, 7:13 PM: values added to the 6 extra Core Program items. On phones the longer rows no longer fit
+   on one line beside their value, so let the item text wrap instead of pushing the value off the card. ---------- */
+@media (max-width:480px){
+  .stack-card .stack-list li > span:first-child{white-space:normal}
+  .stack-card .stack-list li > span:last-child{flex:0 0 auto}
+}
