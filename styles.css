@@ -1686,3 +1686,54 @@ body[data-page="replay"] .slide-stage{justify-content:flex-start;padding-top:5%}
   body[data-page="replay"] .slide-stage .slide-title{font-size:20px}
   body[data-page="replay"] .slide-stage .slide-sub{margin-top:2px;font-size:12px}
 }
+/* ---------- Dec 24 2026: WebinarJam-style "Live sale announcement" entries in the webinar room chat (after the 54:00 reveal) ---------- */
+body[data-page="room"] .msg.sale-announce{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:1px solid #BFE8CF;border-left:4px solid #22A35A;background:linear-gradient(90deg,#EAF8EF 0%,#F6FCF8 100%)}
+body[data-page="room"] .sale-announce .sale-ico{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#D3F1DE;color:#16A34A}
+body[data-page="room"] .sale-announce .sale-ico svg{display:block}
+body[data-page="room"] .sale-announce .sale-body{flex:1;min-width:0}
+body[data-page="room"] .sale-announce .sale-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+body[data-page="room"] .sale-announce .sale-title{font-size:14px;font-weight:700;color:#3F5F96;line-height:1.3}
+body[data-page="room"] .sale-announce .sale-head time{flex:none;color:#62748E;font-size:11.5px;font-variant-numeric:tabular-nums}
+body[data-page="room"] .sale-announce .sale-who{font-size:13.5px;color:#5B6B82;line-height:1.35;overflow-wrap:anywhere}
+body[data-page="room"] .sale-announce .sale-who b{font-weight:700;color:#334155}
+body[data-page="room"][data-theme="dark"] .msg.sale-announce{background:linear-gradient(90deg,#12301F 0%,#11251B 100%);border-color:#245C3A;border-left-color:#34C46E}
+body[data-page="room"][data-theme="dark"] .sale-announce .sale-ico{background:#1B4630;color:#4ADE80}
+body[data-page="room"][data-theme="dark"] .sale-announce .sale-title{color:#93B4F0}
+body[data-page="room"][data-theme="dark"] .sale-announce .sale-head time{color:#8FA3BF}
+body[data-page="room"][data-theme="dark"] .sale-announce .sale-who{color:#B6C2D3}
+body[data-page="room"][data-theme="dark"] .sale-announce .sale-who b{color:#F1F5F9}
+@media (max-width:640px){
+  body[data-page="room"] .msg.sale-announce{gap:10px;padding:9px 10px}
+  body[data-page="room"] .sale-announce .sale-ico{width:34px;height:34px}
+  body[data-page="room"] .sale-announce .sale-title{font-size:13.5px}
+  body[data-page="room"] .sale-announce .sale-who{font-size:13px}
+}
+
+/* ---------- Dec 24 2026, 6:46 PM: revealed pitch card pinned at the bottom of the chat, above the input; new messages scroll above it (Warren) ---------- */
+body[data-page="room"] .chat-pitch-dock{flex:none;padding:10px 12px;border-top:1px solid #E5E7EB;background:#FFFFFF;box-shadow:0 -8px 18px -14px rgba(15,23,42,.35)}
+body[data-page="room"] .chat-pitch-dock[hidden]{display:none!important}
+body[data-page="room"] .chat-pitch-dock .pitch-card{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:12px;padding:14px 14px 14px;text-align:center;box-shadow:0 6px 18px -14px rgba(15,23,42,.45)}
+body[data-page="room"] .chat-pitch-dock .pitch-title{margin:0 0 8px;font-size:16px;line-height:1.25;font-weight:700;color:#A3A9B3}
+body[data-page="room"] .chat-pitch-dock .pitch-ecover{display:block;margin:0 0 8px}
+body[data-page="room"] .chat-pitch-dock .pitch-ecover img{display:block;width:auto;max-width:100%;height:auto;max-height:clamp(70px,calc(100vh - 640px),170px);margin:0 auto;border-radius:6px}
+body[data-page="room"] .chat-pitch-dock .pitch-note{margin:0 0 10px;font-size:15px;font-weight:700;color:#A3A9B3}
+body[data-page="room"] .chat-pitch-dock .pitch-btn{display:block;padding:11px 10px;border-radius:7px;background:#62CE9B;color:#1F2937!important;font-size:15.5px;font-weight:800;text-decoration:none!important;line-height:1.25}
+body[data-page="room"][data-theme="dark"] .chat-pitch-dock{background:#0D1322;border-top-color:rgba(255,255,255,.1);box-shadow:0 -8px 18px -14px rgba(0,0,0,.8)}
+@media (max-width:900px){
+  body[data-page="room"] .chat-pitch-dock{padding:8px 10px}
+  body[data-page="room"] .chat-pitch-dock .pitch-card{padding:8px 10px 9px}
+  body[data-page="room"] .chat-pitch-dock .pitch-title{margin-bottom:5px;font-size:14px}
+  body[data-page="room"] .chat-pitch-dock .pitch-ecover{margin-bottom:5px}
+  body[data-page="room"] .chat-pitch-dock .pitch-ecover img{max-height:64px}
+  body[data-page="room"] .chat-pitch-dock .pitch-note{margin-bottom:6px;font-size:13.5px}
+  body[data-page="room"] .chat-pitch-dock .pitch-btn{padding:9px 8px;font-size:14.5px}
+}
+
+/* ---------- Dec 24 2026, 6:48 PM: redesigned chat pitch card (Warren): strong navy title with "FOR You" in orange, clearer "Enrollment is limited", orange CTA button matching the funnel's .btn-gold ---------- */
+body[data-page="room"] .chat-pitch-dock .pitch-card{border-color:#F3E3C3;box-shadow:0 8px 22px -16px rgba(15,23,42,.5)}
+body[data-page="room"] .chat-pitch-dock .pitch-title{color:#0F172B;font-weight:900;letter-spacing:-.005em}
+body[data-page="room"] .chat-pitch-dock .pitch-title .pitch-for{color:#E17100}
+body[data-page="room"] .chat-pitch-dock .pitch-note{color:#B45309;font-weight:800}
+body[data-page="room"] .chat-pitch-dock .pitch-btn{border-radius:16px;background:var(--cta-grad,linear-gradient(180deg,#F59E0B 0%,#D97706 100%));color:#FFFFFF!important;font-weight:800;letter-spacing:.02em;box-shadow:var(--gold-glow,0 12px 32px -10px rgba(217,119,6,.55)),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+body[data-page="room"] .chat-pitch-dock .pitch-btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+body[data-page="room"] .chat-pitch-dock .pitch-btn:active{transform:translateY(1px) scale(.995)}

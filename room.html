@@ -80,7 +80,8 @@
           </div>
         </div>
         <div class="offer-cta-actions">
-          <button class="btn btn-gold" type="button" id="open-drawer" aria-haspopup="dialog" aria-controls="offer-drawer">Claim My 7 Figure Society Spot <span class="arrow" aria-hidden="true">→</span></button>
+          <!-- Dec 24 2026, 6:49 PM: offer drawer removed (Warren); the claim buttons go straight to the offer page -->
+          <a class="btn btn-gold" id="open-drawer" href="offer.html" data-chat-offer>Claim My 7 Figure Society Spot <span class="arrow" aria-hidden="true">→</span></a>
           <a class="rescue-link" id="rescue-link" href="#" data-support data-track="Schedule" hidden>Payment trouble? <b>Book a 5-min call →</b></a>
         </div>
       </div>
@@ -92,6 +93,8 @@
         <span class="count"><span class="dot"></span><span id="chat-count">562</span> online</span>
       </div>
       <div class="chat-list" id="chat-list" aria-live="polite"></div>
+      <!-- Dec 24 2026, 6:46 PM: after the 54:00 reveal the pitch card is pinned here, at the bottom of the chat above the input; later messages scroll above it -->
+      <div class="chat-pitch-dock" id="chat-pitch-dock" hidden></div>
       <form class="chat-foot" id="chat-form" autocomplete="off">
         <label class="sr-only" for="chat-input">Type a message</label>
         <input id="chat-input" type="text" placeholder="Say something…" maxlength="240">
@@ -103,70 +106,9 @@
 
 <!-- Mobile sticky offer bar -->
 <div class="mobile-sticky" id="mobile-sticky" aria-label="Offer">
-  <button class="btn btn-gold" type="button" id="mobile-open-drawer">Claim My 7 Figure Society Spot →</button>
+  <a class="btn btn-gold" id="mobile-open-drawer" href="offer.html" data-chat-offer>Claim My 7 Figure Society Spot →</a>
   <a class="rescue-mini" href="#" data-support data-track="Schedule" aria-label="Card declined or split-pay question? Book a 5-minute Enrollment Desk call" title="Book a 5-Min Enrollment Desk Call">💳</a>
 </div>
-
-<!-- Offer drawer -->
-<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-<aside class="drawer" id="offer-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
-  <div class="drawer-head">
-    <h3 id="drawer-title">Join 7 Figure Society Today</h3>
-    <button class="icon-btn" type="button" id="close-drawer" aria-label="Close offer">×</button>
-  </div>
-  <div class="drawer-body">
-    <span class="pill">SESSION ATTENDEE OFFER — ALL 8 BONUSES INCLUDED</span>
-    <p class="drawer-sub">Everything you need to pick a high-demand micro-app niche, build your first iOS app with AI in plain English, and launch on the Apple App Store — backed by our <b>365-Day Profit Guarantee (100% Refund + $500)</b>.</p>
-    <ul class="stack-list">
-      <li><span><span class="check">✓</span>Full <b>7 Figure Society</b> AI App Publishing Curriculum</span><span>$3,000 Value</span></li>
-      <li><span><span class="check">✓</span>12-Month Access to <b>Society App Engine</b> AI Builder</span><span>$5,000 Value</span></li>
-      <li><span><span class="check">✓</span><b>1-on-1 Niche &amp; App Blueprint Selection Call</b></span><span>Priceless</span></li>
-      <li><span><span class="check">✓</span>All <b>8 Session Bonuses</b> Including the <b>$500 Fast Start Rebate</b></span><span>$11,785 Value</span></li>
-      <li><span><span class="check">✓</span><b>365-Day Profit Guarantee — 100% Refund + $500</b> Out of Our Pocket</span><span>🛡️</span></li>
-      <li class="total"><span>Combined Total Value</span><span>$23,285</span></li>
-    </ul>
-    <div class="drawer-price">
-      <div class="opt best">
-        <div class="amt">$997</div>
-        <small>Option 1 · Do-It-Yourself · Best Value — Save $194</small>
-        <a class="btn btn-gold btn-sm btn-block" href="#" data-checkout="full" data-track="InitiateCheckout" data-plan="full_997" data-value="997">Enroll Full Pay — $997 One-Time →</a>
-      </div>
-      <div class="opt">
-        <div class="amt">3 × $397</div>
-        <small>Option 2 · Flexible Financing · ($1,191 total)</small>
-        <a class="btn btn-outline-gold btn-sm btn-block" href="#" data-checkout="split" data-track="InitiateCheckout" data-plan="split_3x397" data-value="397">Start With Split-Pay — 3 × $397/mo →</a>
-      </div>
-    </div>
-    <div class="offer-locked" style="border-color:rgba(16,185,129,.4)">
-      <span aria-hidden="true">🛡️</span>
-      <span>Protected by our written 365-Day Profit Guarantee (100% Refund + $500). <a href="guarantee.html">[Read Full 1-Page Guarantee]</a></span>
-    </div>
-    <div class="rescue-card" id="drawer-rescue" hidden>
-      <h4>Hit a Bank Block, Card Limit, or Have a Quick Split-Pay Question?</h4>
-      <p>High-ticket checkouts occasionally trigger automated bank fraud filters — or maybe you want to walk through the split-pay option, confirm how the $500 Fast Start Rebate works, or ask a quick question before locking in your spot. Zero pressure, zero hard sell: grab a quick 5-minute slot with Adrian's Enrollment Desk and we will hold your session bonuses while we get you squared away.</p>
-      <a class="btn btn-emerald btn-block btn-sm" href="#" data-support data-track="Schedule">Book a 5-Minute Enrollment Support Call →</a>
-    </div>
-    <a class="btn btn-emerald btn-block" style="margin-top:16px" href="offer.html" data-track="ViewContent">See Full Offer &amp; All 8 Session Bonuses <span class="arrow" aria-hidden="true">→</span></a>
-    <!-- Dec 24 2026, 5:15 PM: real brand logo cards (Warren: "add the correct logo cards") -->
-    <div class="pay-methods">
-      <p class="pay-methods-title">Accepted Payment Methods</p>
-      <ul class="pay-cards" aria-label="Accepted payment methods">
-        <li class="pay-card"><img src="img/pay/visa.svg" alt="Visa" width="1000" height="324" loading="lazy"></li>
-        <li class="pay-card"><img src="img/pay/mastercard.svg" alt="Mastercard" width="1000" height="618" loading="lazy"></li>
-        <li class="pay-card pay-card-amex"><img src="img/pay/amex.svg" alt="American Express" width="1000" height="998" loading="lazy"></li>
-        <li class="pay-card"><img src="img/pay/discover.svg" alt="Discover" width="221" height="37" loading="lazy"></li>
-        <li class="pay-card"><img src="img/pay/paypal.svg" alt="PayPal" width="124" height="33" loading="lazy"></li>
-        <li class="pay-card pay-card-apple"><img src="img/pay/apple-pay.svg" alt="Apple Pay" width="512" height="210" loading="lazy"></li>
-        <li class="pay-card"><img src="img/pay/google-pay.svg" alt="Google Pay" width="64" height="24" loading="lazy"></li>
-      </ul>
-      <ul class="pay-trust" aria-label="Checkout security">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>SSL Secure</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 5.6v6c0 5-3.4 8.4-8 9.6-4.6-1.2-8-4.6-8-9.6v-6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>256-bit Encrypted</li>
-        <li><svg viewBox="0 0 24 24" fill="#FACC15" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Instant Access</li>
-      </ul>
-    </div>
-  </div>
-</aside>
 
 <!-- Payment support modal -->
 <div class="modal-backdrop" id="support-modal" hidden>
@@ -231,6 +173,40 @@
     {"t": 5040, "sender": "Adrian Faris", "role": "Host", "text": "Want our senior team to build & submit App #1 for you? The Done-For-You Launch Tier is only for the first 10 buyers — check it out on the enrollment page right now: {{CHECKOUT_URL}}", "pinned": false, "link": "offer"},
     {"t": 5385, "sender": "Adrian Faris", "role": "Host", "text": "LAST CALL — Session closing in moments! Only a few of those 33 partner spots are left. Lock in your 7 Figure Society spot, all 8 bonuses ($23,285 value), $500 Fast Start Rebate & 365-Day Profit Guarantee now: {{CHECKOUT_URL}}", "pinned": true, "link": "offer"}
   ];
+
+  /* ---------- Dec 24 2026, 6:50 PM: WebinarJam-style "Live sale announcement" messages in the live chat (Warren).
+     Only after the 54:00 offer reveal, spread at irregular intervals (fixed schedule generated once with a seed, so every
+     viewer and every reload sees the same announcements at the same points) until the end of the 90:00 webinar. ---------- */
+  var SALE_ANNOUNCEMENTS = [
+    [3282, "Chloé Dubois"],
+    [3401, "Thomas Becker"],
+    [3426, "Isabella Romano"],
+    [3475, "Rajesh Patel"],
+    [3525, "Sofia Martínez"],
+    [3563, "Liam O'Connor"],
+    [3604, "Amina Hassan"],
+    [3674, "Kenji Nakamura"],
+    [3719, "Emma Lindqvist"],
+    [3837, "Diego Fernández"],
+    [3945, "Fatima Al-Sayed"],
+    [4030, "Lukas Novák"],
+    [4187, "Priyanka Sharma"],
+    [4230, "Samuel Okafor"],
+    [4333, "Hannah Schneider"],
+    [4364, "Mateo Rossi"],
+    [4530, "Yuki Tanaka"],
+    [4654, "Zainab Ahmed"],
+    [4826, "Oliver Whitfield"],
+    [4926, "Camila Herrera"],
+    [4949, "Andrei Popescu"],
+    [4987, "Mei-Ling Chen"],
+    [5024, "Kwabena Asante"],
+    [5125, "Ingrid Sørensen"],
+    [5230, "Hassan Karimi"],
+    [5287, "Beatriz Oliveira"],
+    [5333, "Nathaniel Brooks"]
+  ];
+  var SALE_PRODUCT = "The 7 Figure Society";
 
   /* ---------- simulated attendee chat (atmosphere) ---------- */
   /* simulated attendee chat (atmosphere) — Dec 24 3:34 PM: Warren asked for more messages from random people, from start to finish */
@@ -380,8 +356,8 @@
   var els = {
     gate: $("join-gate"), time: $("player-time"), prog: $("player-progress"), viewers: $("viewer-count"), chatCount: $("chat-count"),
     kicker: $("slide-kicker"), title: $("slide-title"), sub: $("slide-sub"),
-    cta: $("offer-cta"), locked: $("offer-locked"), sticky: $("mobile-sticky"), chat: $("chat-list"),
-    drawer: $("offer-drawer"), backdrop: $("drawer-backdrop"), stage: $("slide-stage")
+    cta: $("offer-cta"), locked: $("offer-locked"), sticky: $("mobile-sticky"), chat: $("chat-list"), pitchDock: $("chat-pitch-dock"),
+    stage: $("slide-stage")
   };
 
   function fmt(s) { s = Math.max(0, Math.floor(s)); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; var mm = (h ? String(m).padStart(2, "0") : String(m).padStart(2, "0")); return (h ? h + ":" : "") + mm + ":" + String(x).padStart(2, "0"); }
@@ -405,6 +381,7 @@
     ATTENDEES.forEach(function (a) { list.push({ t: a[0], name: a[1], text: a[2] }); });
     HOST_DROPS.forEach(function (h, i) { list.push({ t: h.t, host: true, name: h.sender, role: h.role, text: h.text, link: h.link, cta: h.cta, pinned: h.pinned, idx: i + 1 }); });
     list.push({ t: OFFER_AT, pitch: true });   // Dec 24 5:45 PM: pitch card appears in chat when the offer is revealed (54:00)
+    SALE_ANNOUNCEMENTS.forEach(function (a) { if (a[0] > OFFER_AT) list.push({ t: a[0], sale: true, name: a[1] }); });   // never before the reveal
     list.sort(function (a, b) { return a.t - b.t; });
     // pitch card goes right after the host "ENROLLMENT IS LIVE" drop at the same time (54:00)
     var pi = list.findIndex(function (m) { return m.pitch; });
@@ -428,11 +405,22 @@
       /* Dec 24 2026, 5:45 PM: pitch card in the chat when the pitch is revealed (Warren's reference design) */
       div.className = "msg chat-pitch";
       div.innerHTML = '<div class="pitch-card">' +
-        '<p class="pitch-title">Partner With Me — I\'ll Build Your Business FOR You</p>' +
+        '<p class="pitch-title">Partner With Me — I\'ll Build Your Business <span class="pitch-for">FOR You</span></p>' +
         '<a class="pitch-ecover" href="offer.html" data-chat-offer aria-label="See the 7 Figure Society offer"><picture><source srcset="img/7fs-ecover.webp" type="image/webp"><img src="img/7fs-ecover.jpg" alt="7 Figure Society" width="1536" height="1024"></picture></a>' +
         '<p class="pitch-note"><span aria-hidden="true">⚠️</span> Enrollment is limited</p>' +
         '<a class="pitch-btn" href="offer.html" data-chat-offer data-track="ViewContent">Yes Adrian - Build My Business &gt;&gt;</a>' +
         '</div>';
+      return div;
+    }
+    if (m.sale) {
+      /* Dec 24 2026: WebinarJam-style sale announcement (attendee-facing look: megaphone, heading, "Name: product") */
+      div.className = "msg sale-announce";
+      div.dataset.saleAt = m.t;
+      div.innerHTML = '<div class="sale-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false">' +
+        '<path fill="currentColor" d="M3 9.5v5c0 .8.7 1.5 1.5 1.5H6l1.2 4.2c.2.7.8 1.1 1.5 1.1h.6c.9 0 1.5-.8 1.3-1.7L9.4 16H10l8 4V4l-8 4H4.5C3.7 8 3 8.7 3 9.5z"/>' +
+        '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20.5 8.5c.9 1 1.4 2.2 1.4 3.5s-.5 2.5-1.4 3.5"/></svg></div>' +
+        '<div class="sale-body"><div class="sale-head"><b class="sale-title">Live sale announcement</b><time data-t="' + m.t + '">' + clockTime(m.t) + '</time></div>' +
+        '<div class="sale-who"><b>' + esc(m.name) + '</b>: ' + esc(SALE_PRODUCT) + '</div></div>';
       return div;
     }
     if (m.system) {
@@ -457,9 +445,11 @@
     if (rebuild) { els.chat.innerHTML = ""; rendered.clear(); }
     var added = false;
     MESSAGES.forEach(function (m, i) {
-      if (m.t <= t && !rendered.has(i)) { els.chat.appendChild(msgNode(m)); rendered.add(i); added = true; }
+      if (m.pitch) rendered.add(i);   // Dec 24 6:46 PM: the pitch card lives in the sticky dock, not in the scrolling list
+      else if (m.t <= t && !rendered.has(i)) { els.chat.appendChild(msgNode(m)); rendered.add(i); added = true; }
     });
     updateTyping(rebuild);
+    updatePitchDock();
     if (added || rebuild) {
       window.SFS.decorateAll(els.chat);
       setChatScroll(els.chat.scrollHeight);
@@ -513,7 +503,7 @@
     var next = -1;
     for (var i = 0; i < MESSAGES.length; i++) {
       var m = MESSAGES[i];
-      if (m.t > t && !m.host && !m.system && m.t - t <= TYPING_LEAD) { next = i; break; }
+      if (m.t > t && !m.host && !m.system && !m.sale && !m.pitch && m.t - t <= TYPING_LEAD) { next = i; break; }
     }
     if (next === typingFor && (!typingEl || typingEl.parentNode === els.chat)) {
       if (typingEl && typingEl.nextSibling) { els.chat.appendChild(typingEl); setChatScroll(els.chat.scrollHeight); keepPitchVisible(); }
@@ -527,6 +517,34 @@
       setChatScroll(els.chat.scrollHeight);
       keepPitchVisible();
       if (next >= 0) schedulePitchVisible();
+    }
+  }
+
+  /* ---------- Dec 24 2026, 6:46 PM: Warren asked for the revealed pitch card to be sticky at the bottom of the chat,
+     with new messages (including live sale announcements and co-host messages) appearing above it. ---------- */
+  var pitchDockOn = false;
+  function updatePitchDock() {
+    var dock = els.pitchDock;
+    if (!dock) return;
+    var on = t >= OFFER_AT || previewReveal;
+    if (on && !pitchDockOn) {
+      var node = msgNode({ pitch: true });
+      dock.innerHTML = "";
+      dock.appendChild(node.firstElementChild);   // the .pitch-card itself
+      dock.hidden = false;
+      pitchDockOn = true;
+      // the dock takes space from the list, so re-pin the newest messages to the bottom (now and once the ecover image has loaded)
+      var dockToBottom = function () { setChatScroll(els.chat.scrollHeight); };
+      dockToBottom();
+      [60, 250, 700, 1500].forEach(function (ms) { setTimeout(dockToBottom, ms); });
+      var dimg = dock.querySelector("img");
+      if (dimg && !dimg.complete) dimg.addEventListener("load", dockToBottom, { once: true });
+      window.SFS.decorateAll(dock);
+      setChatScroll(els.chat.scrollHeight);
+    } else if (!on && pitchDockOn) {
+      dock.hidden = true;
+      dock.innerHTML = "";
+      pitchDockOn = false;
     }
   }
 
@@ -556,7 +574,6 @@
     var rescueOn = t >= RESCUE_AT;
     if ($("rescue-link")) $("rescue-link").hidden = !offerOn;
     var rm = document.querySelector("#mobile-sticky .rescue-mini"); if (rm) rm.hidden = !offerOn;
-    if ($("drawer-rescue")) $("drawer-rescue").hidden = !rescueOn;
     document.body.classList.toggle("room-has-sticky", offerOn);
 
     if (!sawPitchSent && t >= PITCH_AT) { sawPitchSent = true; window.SFS.track("SawPitch", { watch_seconds: Math.floor(t) }); try { localStorage.setItem("sfs_saw_pitch", "1"); } catch (e) {} }
@@ -596,26 +613,7 @@
     else if (hostCfg.embedUrl) { f.src = hostCfg.embedUrl; f.hidden = false; ph.hidden = true; slot.classList.add("has-video"); }
   })();
 
-  /* drawer */
-  var lastFocus = null;
-  function openDrawer() {
-    lastFocus = document.activeElement;
-    els.backdrop.hidden = false; els.drawer.hidden = false;
-    requestAnimationFrame(function () { els.backdrop.classList.add("open"); els.drawer.classList.add("open"); });
-    $("close-drawer").focus();
-    document.body.style.overflow = "hidden";
-    window.SFS.track("ViewContent", { content_category: "offer_drawer_open" });
-  }
-  function closeDrawer() {
-    els.backdrop.classList.remove("open"); els.drawer.classList.remove("open");
-    setTimeout(function () { els.backdrop.hidden = true; els.drawer.hidden = true; }, 300);
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
-  }
-  $("open-drawer").addEventListener("click", openDrawer);
-  $("mobile-open-drawer").addEventListener("click", openDrawer);
-  $("close-drawer").addEventListener("click", closeDrawer);
-  els.backdrop.addEventListener("click", closeDrawer);
+  /* Dec 24 2026, 6:49 PM: the offer drawer and its open/close logic were removed; the claim buttons are links to offer.html. */
 
   /* support modal + checkout links */
   var modal = $("support-modal");
@@ -636,7 +634,6 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (!modal.hidden) closeSupport();
-    else if (!els.drawer.hidden) closeDrawer();
   });
   $("support-calendly").setAttribute("href", CFG.calendlySupport);
 
@@ -652,15 +649,13 @@
     input.value = "";
   });
 
-  /* checkout links inside drawer */
-  document.querySelectorAll("#offer-drawer [data-checkout]").forEach(function (a) { a.setAttribute("href", CFG.checkout[a.dataset.checkout]); });
   window.SFS.decorateAll();
   $("support-calendly").setAttribute("href", window.SFS.decorate(CFG.calendlySupport));
 
   /* URL preview helpers: room.html?t=2520&join=1 */
   if (params.get("join") === "1" || params.get("t") || previewReveal) joinStream();
   /* Dec 24 2026, 6:27 PM: preview of the delayed content. room.html?reveal=1 joins the room and jumps to the 54:00 offer drop,
-     so the offer CTA, mobile sticky bar, pitch card in chat and the offer drawer behave exactly as they do after the drop. */
+     so the offer CTA, mobile sticky bar, pitch card in chat behave exactly as they do after the drop. */
   if (previewReveal && !params.get("t")) seek(OFFER_AT);
   if (params.get("t")) seek(Number(params.get("t")) || 0);
   render();
@@ -670,7 +665,7 @@
   schedulePitchVisible();
   window.addEventListener("resize", schedulePitchVisible);
 
-  window.SFS_ROOM = { get tz() { return chatTZ; }, get tzSource() { return tzSource; }, get sessionStart() { return SESSION_START_MS; }, seek: seek, join: joinStream, get time() { return t; }, hostDrops: HOST_DROPS.length, openDrawer: openDrawer };
+  window.SFS_ROOM = { get tz() { return chatTZ; }, get tzSource() { return tzSource; }, get sessionStart() { return SESSION_START_MS; }, seek: seek, join: joinStream, get time() { return t; }, hostDrops: HOST_DROPS.length };
 })();
 </script>
 <script>
