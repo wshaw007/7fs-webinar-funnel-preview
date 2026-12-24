@@ -1770,7 +1770,7 @@ body[data-page="replay"] .replay-play button svg{width:54px;height:54px;margin-l
 body[data-page="replay"] .replay-pay{padding-top:22px;padding-bottom:0}
 body[data-page="replay"] .replay-pay .pay-methods{margin-top:0}
 /* Replay: guarantee box was too light — stronger green */
-body[data-page="replay"] .guarantee-band{border-color:#059669;background:radial-gradient(600px 300px at 0% 0%,rgba(4,120,87,.30),transparent 60%),linear-gradient(180deg,#6EE7B7,#A7F3D0)}
+/* Replay: guarantee box reverted to the original lighter green (Warren, 7:32 PM) */
 /* Replay mobile: keep the slide text above the larger centred play button */
 @media (max-width:640px){
   body[data-page="replay"] .slide-stage{justify-content:flex-start;padding-top:3%}
