@@ -1469,3 +1469,44 @@ body[data-page="room"] .room-header .container{max-width:1480px}
 @media (max-width:900px){
   body[data-page="room"] .room-header .container{padding-left:0}
 }
+
+/* ---------- ROOM LIGHT/DARK TOGGLE (Dec 24 2026, 3:34 PM): Warren asked for a dark and light mode toggle, light by default. Dark mode keeps the current dark room; light mode restyles the page chrome. ---------- */
+body[data-page="room"] .theme-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1;transition:background .15s,border-color .15s}
+body[data-page="room"][data-theme="dark"] .theme-toggle{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#F8FAFC}
+body[data-page="room"][data-theme="dark"] .theme-toggle:hover{background:rgba(255,255,255,.12)}
+body[data-page="room"][data-theme="light"] .theme-toggle{background:#FFFFFF;border:1px solid #E2E8F0;color:#0F172B;box-shadow:0 2px 8px -4px rgba(15,23,42,.2)}
+body[data-page="room"][data-theme="light"] .theme-toggle:hover{border-color:#F59E0B}
+body[data-page="room"] .theme-toggle .tt-ico{font-size:14px}
+
+body[data-page="room"][data-theme="light"].room-body{background:#F6F8FB;color:#0F172B}
+html:has(body[data-page="room"][data-theme="light"]){background:#F6F8FB}
+body[data-page="room"][data-theme="light"]::before{background:#F6F8FB}
+body[data-page="room"][data-theme="light"] .site-header.room-header{background:#FFFFFF;border-bottom:1px solid #E2E8F0}
+body[data-page="room"][data-theme="light"] .room-header .brand{color:#0F172B}
+body[data-page="room"][data-theme="light"] .room-header .brand small{color:#62748E}
+body[data-page="room"][data-theme="light"] .player-shell{border-color:#E2E8F0;box-shadow:0 24px 60px -30px rgba(15,23,42,.35)}
+body[data-page="room"][data-theme="light"] .chat{background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 10px 30px -22px rgba(15,23,42,.3)}
+body[data-page="room"][data-theme="light"] .chat-head{color:#0F172B;border-bottom:1px solid #EEF2F6}
+body[data-page="room"][data-theme="light"] .chat-head .count{color:#62748E}
+body[data-page="room"][data-theme="light"] .msg-avatar{background:#F1F5F9;color:#475569}
+body[data-page="room"][data-theme="light"] .msg-meta b{color:#0F172B}
+body[data-page="room"][data-theme="light"] .msg-meta time{color:#94A3B8}
+body[data-page="room"][data-theme="light"] .msg-text{background:#F8FAFC;border:1px solid #E2E8F0;color:#1E293B}
+body[data-page="room"][data-theme="light"] .msg.host .msg-text{background:#FFFBEB;border-color:#FCD34D;color:#1E293B}
+body[data-page="room"][data-theme="light"] .msg.host .msg-text a{color:#B45309}
+body[data-page="room"][data-theme="light"] .msg.host .msg-meta b{color:#B45309}
+body[data-page="room"][data-theme="light"] .msg.system .msg-text{color:#62748E;border-color:#E2E8F0;background:#FFFFFF}
+body[data-page="room"][data-theme="light"] .msg.pinned .msg-body,body[data-page="room"][data-theme="light"] .msg.pinned .msg-text{border-color:#F59E0B}
+body[data-page="room"][data-theme="light"] .chat-foot{border-top:1px solid #EEF2F6}
+body[data-page="room"][data-theme="light"] .chat-foot input{background:#FFFFFF;border:1px solid #CBD5E1;color:#0F172B}
+body[data-page="room"][data-theme="light"] .chat-foot input::placeholder{color:#94A3B8}
+body[data-page="room"][data-theme="light"] .chat-foot .btn{background:#F59E0B;border:1px solid #F59E0B;color:#FFFFFF}
+body[data-page="room"][data-theme="light"] .offer-cta{background:#FFFFFF;border:1px solid #FCD34D;box-shadow:0 20px 50px -30px rgba(15,23,42,.35)}
+body[data-page="room"][data-theme="light"] .offer-cta h3{color:#0F172B}
+body[data-page="room"][data-theme="light"] .offer-cta p{color:#475569}
+body[data-page="room"][data-theme="light"] .offer-cta p .gold,body[data-page="room"][data-theme="light"] .offer-cta p b{color:#B45309}
+body[data-page="room"][data-theme="light"] .rescue-link{color:#62748E}
+body[data-page="room"][data-theme="light"] .rescue-link b{color:#0F172B}
+body[data-page="room"][data-theme="light"] .mobile-sticky{background:rgba(255,255,255,.97);border-top:1px solid #FCD34D;box-shadow:0 -10px 30px -18px rgba(15,23,42,.3)}
+body[data-page="room"][data-theme="light"] .mobile-sticky .rescue-mini{background:#F8FAFC;border:1px solid #E2E8F0;color:#0F172B}
+@media (max-width:480px){body[data-page="room"] .theme-toggle{padding:6px 10px;font-size:12px}}

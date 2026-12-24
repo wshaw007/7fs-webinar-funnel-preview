@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="styles.css">
 <script src="tracking.js"></script>
 </head>
-<body data-page="room" class="room-body">
+<body data-page="room" class="room-body" data-theme="light">
+<script>(function(){try{var t=localStorage.getItem("sfs_room_theme");if(t==="dark")document.body.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <header class="site-header room-header">
   <div class="container">
     <a class="brand" href="index.html" aria-label="7 Figure Society home">
@@ -21,6 +22,7 @@
       <span>7 FIGURE SOCIETY<small>AI App Publishing Private Training</small></span>
     </a>
     <div class="room-session-title hide-md"><em>Live Build &amp; Blueprint: Collecting Recurring Monthly Payouts From The Apple App Store</em></div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="tt-ico" aria-hidden="true">🌙</span><span class="tt-label">Dark</span></button>
     <div class="header-meta">
       <span class="pill pill-live"><span class="dot dot-pulse"></span>LIVE BROADCAST</span>
       <span class="hide-sm">Host: Adrian Faris</span>
@@ -215,18 +217,74 @@
   ];
 
   /* ---------- simulated attendee chat (atmosphere) ---------- */
+  /* simulated attendee chat (atmosphere) — Dec 24 3:34 PM: Warren asked for more messages from random people, from start to finish */
   var ATTENDEES = [
-    [20, "Marcus T", "Just joined from Texas 👋"], [95, "Priya S", "Excited for this!"],
-    [180, "Danielle R", "Hello everyone!"], [330, "Kevin O", "Can you hear Adrian ok? Audio is great here"],
-    [520, "Sofia M", "Love this already"], [760, "James L", "Never thought about apps this way"],
-    [1010, "Hannah B", "Taking notes 📝"], [1240, "Omar A", "This makes so much sense"],
-    [1530, "Lucy W", "Can't wait to see the live build!"], [1780, "Daniel K", "Watching from the UK 🇬🇧"],
-    [2050, "Nina P", "So AI does the coding part?"], [2300, "Chris D", "Mind blown 🤯"],
-    [2560, "Rachel G", "Where do we join?"], [2700, "Tom H", "Just signed up! 🙌"],
-    [3050, "Aisha N", "The guarantee is amazing"], [3400, "Ben C", "Split payments worked for me ✅"],
-    [3700, "Maria V", "Is this beginner friendly?"], [4100, "Leo F", "I'm in!"],
-    [4500, "Grace E", "This is the best training I've watched"], [5000, "Sam J", "How much time per week?"],
-    [5400, "Olivia T", "Thank you Adrian!"], [5800, "Noah R", "Just joined, let's go 🚀"]
+    [8, "Noah S", "Greetings from Edinburgh"], [20, "Marcus T", "Just joined from Texas 👋"], [35, "Isaac B", "Hi from Atlanta!"],
+    [51, "Marco C", "Here from Colorado, let's do this"], [82, "Mason K", "Hello hello 😊"], [95, "Priya S", "Excited for this!"],
+    [108, "Zoe C", "Tuning in from Dubai 🙌"], [138, "Callum M", "Ready to learn"], [155, "Casey E", "Excited for this one"],
+    [180, "Danielle R", "Hello everyone!"], [181, "Carlos C", "Here and ready"], [212, "Zoe P", "Video looks sharp"],
+    [228, "Pavel A", "Finally made it"], [263, "Hugo N", "That resonated with me"], [291, "Hamish A", "Wow didn't know that"],
+    [326, "Zoe C", "Respect for pushing through that"], [330, "Kevin O", "Can you hear Adrian ok? Audio is great here"], [344, "Marco D", "Never thought about the App Store this way"],
+    [368, "Malik L", "This is eye opening"], [396, "Casey R", "This is refreshing"], [426, "Arjun W", "Good point"],
+    [444, "Elena T", "Had no idea Apple paid out like that"], [460, "Isaac C", "Writing that down"], [491, "Noah H", "Recurring is the key 🔑"],
+    [510, "Pavel S", "Great story Adrian"], [520, "Sofia M", "Love this already"], [534, "Emma M", "Following along"],
+    [559, "Amelia G", "Didn't expect that twist"], [591, "Ryan L", "Love how simple he explains it"], [621, "Pavel H", "Never heard of this model"],
+    [647, "Andre J", "Taking notes already 📝"], [669, "Marco P", "Okay I'm listening 👀"], [691, "Caleb N", "Really clear so far"],
+    [714, "Hamish L", "Interesting so far"], [736, "Leo E", "I've been burned by ads too"], [760, "James L", "Never thought about apps this way"],
+    [767, "Aaliyah B", "So he lost money first? Wow"], [785, "Elliot F", "Makes sense"], [804, "Wei S", "This is different from dropshipping"],
+    [828, "Caleb P", "Subs really add up monthly"], [856, "Giulia T", "Okay now I get why apps"], [887, "Ama L", "How many apps do members usually build?"],
+    [922, "Wei L", "How long does one app take?"], [940, "Ethan J", "I'm a total beginner, hope that's ok"], [975, "Mia J", "Pausing to take a screenshot 📸"],
+    [1009, "Carlos K", "Zero ads is a big plus for me"], [1010, "Hannah B", "Taking notes 📝"], [1045, "Ben A", "Is an Apple developer account expensive?"],
+    [1081, "Leo N", "This is so helpful"], [1111, "Layla A", "No coding? Love that"], [1135, "Aaron E", "That's clever"],
+    [1152, "Giulia D", "Compounding apps sounds smart"], [1182, "Chloe W", "Watching closely"], [1218, "Marco M", "Loving this"],
+    [1236, "Tariq G", "So people find the app by searching?"], [1240, "Omar A", "This makes so much sense"], [1258, "Anika J", "Okay this is getting good"],
+    [1279, "Jamie A", "Can't wait for the live build"], [1310, "Aoife B", "Organic search is huge"], [1331, "Dylan J", "So the AI writes the code?"],
+    [1358, "Callum T", "Three pillars, got it ✅"], [1390, "Freja F", "This part is gold"], [1418, "Ben H", "Do we need a Mac for this?"],
+    [1436, "Jade N", "Following every step"], [1456, "Wei R", "Can you do this part time?"], [1478, "Giulia A", "Explained really well"],
+    [1506, "Erin T", "The 3 pillars make sense"], [1530, "Lucy W", "Can't wait to see the live build!"], [1532, "Arjun L", "Which AI tools does he use?"],
+    [1568, "Nora D", "Makes it feel doable"], [1604, "Jamie D", "Makes sense so far 👌"], [1626, "Freya N", "Never coded in my life so this is good news"],
+    [1780, "Daniel K", "Watching from the UK 🇬🇧"], [2044, "Isaac W", "Looks like a real app from the store"], [2050, "Nina P", "So AI does the coding part?"],
+    [2070, "Paige A", "I want to build one like that"], [2097, "Katya C", "Incredible"], [2114, "Hana L", "Subscription screen looks slick"],
+    [2147, "Malik J", "So smooth"], [2178, "Ava G", "That was fast"], [2196, "Imani B", "That's so clean"],
+    [2217, "Aoife L", "Love the pet niche"], [2237, "Anika E", "Clean UI 👌"], [2269, "Taylor T", "PawPulse looks amazing 😍"],
+    [2299, "Pavel C", "Seeing it live makes it click"], [2300, "Chris D", "Mind blown 🤯"], [2322, "Hana T", "Wow wow wow"],
+    [2355, "Connor W", "Wow it actually works!"], [2391, "Ryan T", "Okay I'm impressed"], [2423, "Declan J", "The design looks professional"],
+    [2448, "Kwame N", "This is real"], [2483, "Nora K", "Good structure"], [2503, "Callum T", "The bonuses sound useful"],
+    [2527, "Fraser S", "Like that there's support"], [2549, "Jade W", "Very clear walkthrough"], [2560, "Rachel G", "Where do we join?"],
+    [2568, "Katya A", "This is what I needed"], [2603, "Camila A", "Love the bonuses"], [2636, "Mia T", "Love that it's laid out in order"],
+    [2664, "Callum D", "The system looks solid"], [2695, "Ella F", "Okay I'm sold on the idea"], [2700, "Tom H", "Just signed up! 🙌"],
+    [2713, "Aoife R", "Great breakdown"], [2742, "Grace N", "Nice 👍"], [2766, "Freya S", "What's inside the program exactly?"],
+    [2797, "Harry L", "Structured nicely"], [2826, "Anika T", "Step by step, love it"], [2852, "Chloe G", "Okay I'm interested"],
+    [2881, "Luca A", "Clear and simple"], [2905, "Harry A", "Waiting for the offer"], [2922, "Layla E", "Let's see the options"],
+    [2945, "Emma K", "How much is it?"], [2971, "Taylor M", "What's the price?"], [2994, "Luca S", "Okay show us!"],
+    [3013, "Pavel D", "Hope it's affordable"], [3045, "Luca J", "Fingers crossed it's reasonable"], [3050, "Aisha N", "The guarantee is amazing"],
+    [3067, "Sam T", "Let's see it"], [3096, "Noah N", "Is there a payment plan?"], [3132, "Jade T", "Been waiting for this part"],
+    [3167, "Sophie W", "Here comes the pricing"], [3189, "Giulia W", "Ready 🙌"], [3225, "Caleb T", "Split pay would help"],
+    [3247, "Callum E", "Just clicked the link below"], [3268, "Casey M", "In! 🎉"], [3287, "Talia L", "Welcome to the new members!"],
+    [3307, "Caleb G", "Just secured my spot"], [3324, "Leo H", "Payment went through ✅"], [3342, "Morgan C", "Where's the link?"],
+    [3364, "Mateo D", "Just got the DIY option"], [3391, "Malik W", "See you all inside 🚀"], [3400, "Ben C", "Split payments worked for me ✅"],
+    [3409, "Adam N", "Just joined the program"], [3423, "Jack G", "Count me in"], [3448, "Lucia D", "Joined ✅"],
+    [3478, "Marco L", "Just grabbed my spot"], [3508, "Tariq G", "Feeling confident now"], [3524, "Rahul D", "Great guarantee"],
+    [3538, "Ethan W", "Love the guarantee"], [3568, "Niamh S", "Enrolled ✅"], [3586, "Layla F", "That guarantee is reassuring"],
+    [3603, "Nora F", "That's a fair guarantee"], [3622, "Sienna D", "Less risk with that guarantee"], [3637, "Leo R", "The guarantee sold me"],
+    [3653, "Omar D", "100% + $500 is generous"], [3677, "Valentina R", "Good peace of mind"], [3700, "Maria V", "Is this beginner friendly?"],
+    [3704, "Tomas M", "Good to know it's protected"], [3731, "Nora M", "Just signed up"], [3745, "Marco B", "Nice that they put it in writing"],
+    [3990, "Nathan P", "Really motivating"], [4018, "Lucia M", "Love this story"], [4044, "Layla F", "Awesome"],
+    [4061, "Tomas A", "So relatable"], [4085, "Logan N", "Good questions from the chat"], [4100, "Leo F", "I'm in!"],
+    [4105, "Katya L", "Great questions"], [4127, "Elliot D", "Inspiring"], [4146, "Andre E", "Just enrolled 🙌"],
+    [4170, "Aoife M", "Great interview"], [4197, "Omar F", "Love hearing real members"], [4223, "Nora F", "Love seeing real journeys"],
+    [4239, "Grace L", "Thanks for sharing Marcus"], [4262, "Anika D", "Motivating to hear"], [4276, "Carlos B", "Marcus is proof it works"],
+    [4422, "Megan K", "Thanks Adrian"], [4446, "Caleb N", "Thanks for covering that"], [4465, "Aoife C", "Good question"],
+    [4491, "Tomas S", "Great answer"], [4500, "Grace E", "This is the best training I've watched"], [4511, "Sam D", "Great explanation"],
+    [4537, "Fraser A", "Just signed up ✅"], [4554, "Freja D", "Clear answer 👍"], [4575, "Tyler R", "Love the Q&A"],
+    [4601, "Katya B", "I had the same question"], [4621, "Pierre N", "Good to know"], [4635, "Jack J", "Helpful Q&A"],
+    [4657, "Elliot L", "Answered my question too"], [4687, "Malik T", "That helped a lot"], [4854, "Marco R", "Thank you both 🙏"],
+    [4870, "Erin B", "Best training I've watched"], [4896, "Sophie N", "So glad I joined today"], [4925, "Ryan S", "This was amazing"],
+    [4940, "Imani S", "Thank you Maya"], [4967, "Sienna T", "Signed up just now 🙌"], [4993, "Ingrid K", "Learned a lot today"],
+    [5000, "Sam J", "How much time per week?"], [5018, "Sean K", "See you inside!"], [5047, "Camille J", "Last chance, just enrolled"],
+    [5070, "Hugo K", "Just got in before it closes"], [5084, "Emma H", "Thanks everyone"], [5099, "Marco F", "Great training"],
+    [5126, "Priya N", "Great session 👏"], [5141, "Talia N", "Appreciate the free training"], [5400, "Olivia T", "Thank you Adrian!"],
+    [5800, "Noah R", "Just joined, let's go 🚀"]
   ];
 
   var WELCOME = { t: 0, system: true, text: "Welcome to the live training! Chat is moderated. Please be respectful." };
@@ -442,6 +500,27 @@
   requestAnimationFrame(loop);
 
   window.SFS_ROOM = { seek: seek, join: joinStream, get time() { return t; }, hostDrops: HOST_DROPS.length, openDrawer: openDrawer };
+})();
+</script>
+<script>
+/* Light/dark toggle for the webinar room (Dec 24 3:34 PM). Light is the default; the choice is remembered. */
+(function () {
+  var btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+  function apply(theme) {
+    document.body.setAttribute("data-theme", theme);
+    var dark = theme === "dark";
+    btn.querySelector(".tt-ico").textContent = dark ? "☀️" : "🌙";
+    btn.querySelector(".tt-label").textContent = dark ? "Light" : "Dark";
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    btn.title = btn.getAttribute("aria-label");
+  }
+  apply(document.body.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  btn.addEventListener("click", function () {
+    var next = document.body.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem("sfs_room_theme", next); } catch (e) {}
+  });
 })();
 </script>
 </body>
