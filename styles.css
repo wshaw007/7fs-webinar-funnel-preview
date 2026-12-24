@@ -1462,3 +1462,10 @@ body[data-page="register"] .reg-hero{align-items:flex-start;padding:44px 0 48px}
   .join-overlay .join-box{margin-top:46vh}
 }
 .join-overlay::before{background:radial-gradient(ellipse at center,rgba(3,5,10,0) 0%,rgba(3,5,10,.08) 55%,rgba(3,5,10,.3) 100%)}
+
+/* ---------- ROOM EDITS (Dec 24 2026, 3:32 PM): Warren asked to remove the "Watching Live: Stay through the live PawPulse…" text and move the header logo left to line up with the left edge of the video player. ---------- */
+body[data-page="room"] #offer-locked{display:none!important}
+body[data-page="room"] .room-header .container{max-width:1480px}
+@media (max-width:900px){
+  body[data-page="room"] .room-header .container{padding-left:0}
+}
