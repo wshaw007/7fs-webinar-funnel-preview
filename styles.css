@@ -1757,3 +1757,46 @@ body[data-page="room"] .chat-pitch-dock .pitch-btn::after{content:"";position:ab
   body[data-page="room"] #mobile-open-drawer::after,
   body[data-page="room"] .chat-pitch-dock .pitch-btn::after{animation:none;opacity:0}
 }
+
+/* ===================== Dec 24 2026, 7:18-7:19 PM round (Warren) ===================== */
+/* Replay: larger centred play button */
+body[data-page="replay"] .replay-play button{width:104px;height:104px}
+body[data-page="replay"] .replay-play button svg{width:54px;height:54px;margin-left:5px}
+@media (max-width:640px){
+  body[data-page="replay"] .replay-play button{width:80px;height:80px}
+  body[data-page="replay"] .replay-play button svg{width:42px;height:42px;margin-left:4px}
+}
+/* Replay: accepted payment methods now sit directly under the enroll buttons */
+body[data-page="replay"] .replay-pay{padding-top:22px;padding-bottom:0}
+body[data-page="replay"] .replay-pay .pay-methods{margin-top:0}
+/* Replay: guarantee box was too light — stronger green */
+body[data-page="replay"] .guarantee-band{border-color:#059669;background:radial-gradient(600px 300px at 0% 0%,rgba(4,120,87,.30),transparent 60%),linear-gradient(180deg,#6EE7B7,#A7F3D0)}
+/* Replay mobile: keep the slide text above the larger centred play button */
+@media (max-width:640px){
+  body[data-page="replay"] .slide-stage{justify-content:flex-start;padding-top:3%}
+  body[data-page="replay"] .slide-stage .slide-sub{margin-top:2px}
+}
+/* Replay phones: the larger centred play button would cover "with Adrian Faris", so show that line under the button instead (still centred) */
+@media (max-width:640px){
+  body[data-page="replay"] .slide-stage .slide-sub{position:absolute;left:0;right:0;top:calc(50% + 46px);margin:0 auto;text-align:center}
+}
+/* Replay phones: compact slide heading at the top so the larger centred play button never covers it */
+@media (max-width:640px){
+  body[data-page="replay"] .slide-stage{padding-top:5px;padding-bottom:0}
+  body[data-page="replay"] .slide-stage .slide-kicker{font-size:8px;line-height:1.2;margin-bottom:1px;letter-spacing:.14em;max-width:56%}
+  body[data-page="replay"] .slide-stage .slide-title{font-size:15px;line-height:1.08;max-width:94%}
+  body[data-page="replay"] .replay-play button{width:68px;height:68px}
+  body[data-page="replay"] .replay-play button svg{width:36px;height:36px;margin-left:3px}
+  body[data-page="replay"] .slide-stage .slide-sub{top:calc(50% + 40px);font-size:11px}
+}
+/* Replay phones: keep the top heading clear of the host-video box by centring it in the space to the left of that box */
+@media (max-width:640px){
+  body[data-page="replay"] .slide-stage .slide-kicker,
+  body[data-page="replay"] .slide-stage .slide-title{align-self:stretch;max-width:none;margin-left:0;margin-right:27%}
+  body[data-page="replay"] .slide-stage .slide-title{font-size:14px}
+}
+/* Replay tablets: keep the top heading clear of the host-video box */
+@media (min-width:641px) and (max-width:900px){
+  body[data-page="replay"] .slide-stage .slide-kicker,
+  body[data-page="replay"] .slide-stage .slide-title{align-self:stretch;max-width:none;margin-left:0;margin-right:24%}
+}
