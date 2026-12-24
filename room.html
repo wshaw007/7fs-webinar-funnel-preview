@@ -18,7 +18,7 @@
 <header class="site-header room-header">
   <div class="container">
     <a class="brand" href="index.html" aria-label="7 Figure Society home">
-      <img class="brand-logo logo-on-light" src="img/7fs-logo.png" alt="7 Figure Society" width="386" height="84"><img class="brand-logo logo-on-dark" src="img/7fs-logo-dark.png" alt="7 Figure Society" width="386" height="84">
+      <img class="brand-logo logo-on-light" src="img/7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320"><img class="brand-logo logo-on-dark" src="img/7fs-logo-dark-hires.png" alt="7 Figure Society" width="1600" height="320">
     </a>
     <div class="room-session-title hide-md"><em>Live Build &amp; Blueprint: Collecting Recurring Monthly Payouts From The Apple App Store</em></div>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="tt-ico" aria-hidden="true">🌙</span><span class="tt-label">Dark</span></button>
@@ -363,8 +363,42 @@
     MESSAGES.forEach(function (m, i) {
       if (m.t <= t && !rendered.has(i)) { els.chat.appendChild(msgNode(m)); rendered.add(i); added = true; }
     });
+    updateTyping(rebuild);
     if (added || rebuild) {
       window.SFS.decorateAll(els.chat);
+      els.chat.scrollTop = els.chat.scrollHeight;
+    }
+  }
+
+  /* ---------- Dec 24 2026, 4:21 PM: Warren asked for a bubble effect when people are typing. ----------
+     Shortly before each simulated attendee message lands, show that person's name with an animated
+     three-dot bubble at the bottom of the chat; it disappears when their message appears. */
+  var TYPING_LEAD = 3;
+  var typingEl = null, typingFor = -1;
+  function typingNode(m) {
+    var div = document.createElement("div");
+    div.className = "msg typing";
+    div.setAttribute("aria-hidden", "true");
+    var initials = m.name.split(" ").map(function (p) { return p[0]; }).join("").slice(0, 2);
+    div.innerHTML = '<div class="msg-avatar">' + esc(initials) + '</div><div class="msg-body"><div class="msg-meta"><b>' + esc(m.name) + '</b><span class="typing-label">is typing</span></div><div class="msg-text typing-bubble"><span></span><span></span><span></span></div></div>';
+    return div;
+  }
+  function updateTyping(rebuild) {
+    if (rebuild && typingEl) { typingEl.remove(); typingEl = null; typingFor = -1; }
+    var next = -1;
+    for (var i = 0; i < MESSAGES.length; i++) {
+      var m = MESSAGES[i];
+      if (m.t > t && !m.host && !m.system && m.t - t <= TYPING_LEAD) { next = i; break; }
+    }
+    if (next === typingFor && (!typingEl || typingEl.parentNode === els.chat)) {
+      if (typingEl && typingEl.nextSibling) { els.chat.appendChild(typingEl); els.chat.scrollTop = els.chat.scrollHeight; }
+      return;
+    }
+    if (typingEl) { typingEl.remove(); typingEl = null; }
+    typingFor = next;
+    if (next >= 0) {
+      typingEl = typingNode(MESSAGES[next]);
+      els.chat.appendChild(typingEl);
       els.chat.scrollTop = els.chat.scrollHeight;
     }
   }
