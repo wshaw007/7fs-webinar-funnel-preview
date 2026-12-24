@@ -86,7 +86,24 @@
         <span>💳 Split Pay Available</span>
         <span>⚡ Instant Access</span>
       </div>
-      <div class="pay-logos"><span class="pay-logo">VISA</span><span class="pay-logo">Mastercard</span><span class="pay-logo">Amex</span><span class="pay-logo">Apple Pay</span><span class="pay-logo">Google Pay</span><span class="pay-logo">Stripe</span><span class="pay-logo">Whop</span></div>
+      <!-- Dec 24 2026, 5:15 PM: real brand logo cards (Warren: "add the correct logo cards") -->
+      <div class="pay-methods">
+        <p class="pay-methods-title">Accepted Payment Methods</p>
+        <ul class="pay-cards" aria-label="Accepted payment methods">
+          <li class="pay-card"><img src="img/pay/visa.svg" alt="Visa" width="1000" height="324" loading="lazy"></li>
+          <li class="pay-card"><img src="img/pay/mastercard.svg" alt="Mastercard" width="1000" height="618" loading="lazy"></li>
+          <li class="pay-card pay-card-amex"><img src="img/pay/amex.svg" alt="American Express" width="1000" height="998" loading="lazy"></li>
+          <li class="pay-card"><img src="img/pay/discover.svg" alt="Discover" width="221" height="37" loading="lazy"></li>
+          <li class="pay-card"><img src="img/pay/paypal.svg" alt="PayPal" width="124" height="33" loading="lazy"></li>
+          <li class="pay-card pay-card-apple"><img src="img/pay/apple-pay.svg" alt="Apple Pay" width="512" height="210" loading="lazy"></li>
+          <li class="pay-card"><img src="img/pay/google-pay.svg" alt="Google Pay" width="64" height="24" loading="lazy"></li>
+        </ul>
+        <ul class="pay-trust" aria-label="Checkout security">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>SSL Secure</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 5.6v6c0 5-3.4 8.4-8 9.6-4.6-1.2-8-4.6-8-9.6v-6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>256-bit Encrypted</li>
+          <li><svg viewBox="0 0 24 24" fill="#FACC15" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Instant Access</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -96,7 +113,7 @@
       <span class="eyebrow">Everything You Get</span>
       <h2 class="section-title">The Complete 7 Figure Society Stack</h2>
       <p class="section-sub">Everything below is included whether you pay in full or split your payments.</p>
-      <div class="stack-grid">
+      <div class="stack-grid stack-grid-plus">
         <div class="card stack-card">
           <figure class="ecover-slot">
             <picture><source srcset="img/7fs-ecover.webp" type="image/webp"><img src="img/7fs-ecover.jpg" alt="7 Figure Society ecover placeholder" width="1536" height="1024" loading="lazy"></picture>
@@ -116,6 +133,7 @@
             <li><span><span class="check">✓</span>3 × $797 Split Monthly Payments</span><span>$2,391 total</span></li>
           </ul>
         </div>
+        <div class="stack-plus" aria-hidden="true"><span>+</span></div>
         <div class="card bonus-card">
           <h3>🎁 8 Fast-Start Bonuses</h3>
           <ol class="bonus-list">
@@ -128,6 +146,7 @@
             <li><span class="bonus-num">7</span><span><b>Done-For-You Tax Savings Session</b><small>1:1 session with a tax strategist.</small></span><span class="bonus-val">$1,000</span></li>
             <li><span class="bonus-num">8</span><span><b>Bring-A-Partner Pass</b><small>Share the program with a friend or spouse.</small></span><span class="bonus-val">$1,997</span></li>
           </ol>
+          <div class="bonus-total"><span>Total Bonus Value</span><span>$8,985</span></div>
         </div>
       </div>
     </div>
@@ -169,26 +188,44 @@
   <section class="section-sm">
     <div class="container">
       <span class="eyebrow">Member Stories</span>
-      <h2 class="section-title">Proof Slots — Ready For Real Member Results</h2>
-      <p class="section-sub">Real member results will appear here.</p>
-      <div class="proof-grid">
-        <div class="card proof-card">
-          <div class="placeholder-proof">Member result screenshot coming soon</div>
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <p>“Member story coming soon.”</p>
-          <div class="who"><span class="msg-avatar">M1</span><span>Member Story #1<small>Coming soon</small></span></div>
+      <h2 class="section-title">Messages From Adrian's Students</h2>
+      <p class="section-sub">Real conversations between Adrian and members — just a few of the wins that land in his inbox every single day.</p>
+      <div class="proof-grid proof-grid-messages">
+        <div class="card proof-card proof-message">
+          <div class="who"><span class="msg-avatar">JM</span><span>Jessica M.<small>Message to Adrian</small></span></div>
+          <div class="proof-thread"><p class="proof-msg">just made my first $740 this week 😭🙏</p><p class="proof-msg">i honestly can't believe it actually worked lol</p></div>
         </div>
-        <div class="card proof-card">
-          <div class="placeholder-proof">Member result screenshot coming soon</div>
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <p>“Member story coming soon.”</p>
-          <div class="who"><span class="msg-avatar">M2</span><span>Member Story #2<small>Coming soon</small></span></div>
+        <div class="card proof-card proof-message">
+          <div class="who"><span class="msg-avatar">D</span><span>dana.builds<small>Message to Adrian</small></span></div>
+          <div class="proof-thread"><p class="proof-msg">your AI training literally changed my life 🥹</p><p class="proof-msg">$3,400 this month and it's only the 12th 🤑</p></div>
         </div>
-        <div class="card proof-card">
-          <div class="placeholder-proof">Member result screenshot coming soon</div>
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <p>“Member story coming soon.”</p>
-          <div class="who"><span class="msg-avatar">M3</span><span>Member Story #3<small>Coming soon</small></span></div>
+        <div class="card proof-card proof-message">
+          <div class="who"><span class="msg-avatar has-photo"><img src="img/member-priya.jpg" alt="" width="128" height="128" loading="lazy"></span><span>Priya<small>Message to Adrian</small></span></div>
+          <div class="proof-thread"><p class="proof-msg">just hit my first $1k week with your system 🙌</p><p class="proof-msg">like 3 weeks of 20 mins a day 🤯</p></div>
+        </div>
+        <div class="card proof-card proof-message">
+          <div class="who"><span class="msg-avatar has-photo"><img src="img/member-marcus.jpg" alt="" width="128" height="128" loading="lazy"></span><span>Marcus 🚀<small>Message to Adrian</small></span></div>
+          <div class="proof-thread"><p class="proof-msg">the training was insane, set it all up same night</p><p class="proof-msg">$1,200 yesterday alone 😳</p></div>
+        </div>
+        <div class="card proof-card proof-message">
+          <div class="who"><span class="msg-avatar has-photo"><img src="img/member-chris.jpg" alt="" width="128" height="128" loading="lazy"></span><span>Chris<small>Message to Adrian</small></span></div>
+          <div class="proof-thread"><p class="proof-msg">i can't thank you enough for the training 🙏</p><p class="proof-msg">$2,100 last week with the AI system</p><p class="proof-msg">best decision i ever made fr</p></div>
+        </div>
+        <div class="card proof-card proof-message">
+          <div class="who"><span class="msg-avatar has-photo"><img src="img/member-sarah.jpg" alt="" width="128" height="128" loading="lazy"></span><span>the.sarah.k<small>Message to Adrian</small></span></div>
+          <div class="proof-thread"><p class="proof-msg">i quit my serving job because of your training 🥹</p><p class="proof-msg">all from like 20 mins a day i swear 🙏</p></div>
+        </div>
+        <div class="card proof-card proof-message">
+          <div class="who"><span class="msg-avatar has-photo"><img src="img/member-deshawn.jpg" alt="" width="128" height="128" loading="lazy"></span><span>DeShawn<small>Message to Adrian</small></span></div>
+          <div class="proof-thread"><p class="proof-msg">the system is actually paying off lol</p><p class="proof-msg">$890 last week. about to quit my 9-5 😮‍💨</p></div>
+        </div>
+        <div class="card proof-card proof-message">
+          <div class="who"><span class="msg-avatar">T</span><span>Tyler<small>Message to Adrian</small></span></div>
+          <div class="proof-thread"><p class="proof-msg">made my first $500 today 😭 thank you Adrian</p><p class="proof-msg">i'm telling everyone about this lol</p></div>
+        </div>
+        <div class="card proof-card proof-message">
+          <div class="who"><span class="msg-avatar has-photo"><img src="img/member-jess.jpg" alt="" width="128" height="128" loading="lazy"></span><span>Jess 🌸<small>Message to Adrian</small></span></div>
+          <div class="proof-thread"><p class="proof-msg">honestly didn't think this would work</p><p class="proof-msg">made $1,500 this month from the training 🤯</p></div>
         </div>
       </div>
     </div>

@@ -514,3 +514,70 @@ body[data-page="offer"] .ticker{display:none!important}
 
 /* ---------- Dec 24 2026, 4:19 PM: Warren said the ecover should be above, not under. Moved to the top of the Core Program card. ---------- */
 .ecover-slot{margin:0 0 20px;padding-top:0}
+
+/* ===================== Dec 24 2026, 5:14-5:15 PM round (Warren) ===================== */
+/* Payment logo cards: real brand SVGs in rounded cards + trust row, matching Warren's 5:15 PM screenshot. */
+.pay-methods{margin:18px auto 0;text-align:center;max-width:760px}
+.pay-methods-title{margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A9BB5}
+.pay-cards{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.pay-card{width:74px;height:48px;border-radius:14px;background:#FFFFFF;border:1px solid #E3EAF3;box-shadow:0 2px 6px -2px rgba(15,23,43,.10);display:flex;align-items:center;justify-content:center;padding:0 10px;box-sizing:border-box;overflow:hidden}
+.pay-card img{display:block;max-width:100%;max-height:24px;width:auto;height:auto;object-fit:contain}
+.pay-card img[src*="mastercard"]{max-height:28px}
+.pay-card img[src*="discover"]{max-height:14px}
+.pay-card-amex{background:#016FD0;border-color:#016FD0;padding:0}
+.pay-card-amex img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:13px}
+.pay-card-apple{background:#000000;border-color:#000000}
+.pay-card-apple img{filter:brightness(0) invert(1);max-height:22px}
+.pay-trust{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px}
+.pay-trust li{display:inline-flex;align-items:center;gap:9px;font-size:16px;font-weight:500;color:#7C8DA6}
+.pay-trust svg{width:22px;height:22px;flex:none}
+@media (max-width:640px){
+  .pay-methods{margin-top:14px}
+  .pay-methods-title{font-size:11.5px;margin-bottom:12px}
+  .pay-cards{gap:8px}
+  .pay-card{width:64px;height:42px;border-radius:12px;padding:0 8px}
+  .pay-card img{max-height:20px}
+  .pay-card img[src*="mastercard"]{max-height:24px}
+  .pay-card img[src*="discover"]{max-height:12px}
+  .pay-card-apple img{max-height:18px}
+  .pay-trust{gap:10px 18px;margin-top:14px}
+  .pay-trust li{font-size:13.5px;gap:6px}
+  .pay-trust svg{width:18px;height:18px}
+}
+
+/* ---------- Offer pages (dark + light): plus sign between Core Program and bonuses, bonus total, darker bonus box, proof messages, first open FAQ light orange (Warren, 5:14 PM) ---------- */
+.stack-grid.stack-grid-plus{grid-template-columns:minmax(0,1.1fr) auto minmax(0,.9fr);align-items:stretch}
+.stack-plus{display:flex;align-items:center;justify-content:center;align-self:center}
+.stack-plus span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:900;line-height:1;color:#1A1204;background:linear-gradient(180deg,#FBBF24,#F59E0B);box-shadow:0 10px 26px -10px rgba(245,158,11,.8);border:3px solid rgba(255,255,255,.85)}
+@media (max-width:900px){
+  .stack-grid.stack-grid-plus{grid-template-columns:1fr}
+  .stack-plus{margin:-4px 0}
+  .stack-plus span{width:48px;height:48px;font-size:32px}
+}
+.bonus-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:900;font-size:17px}
+.bonus-total span:last-child{font-size:22px;white-space:nowrap}
+/* proof messages */
+.proof-grid.proof-grid-messages{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:960px){.proof-grid.proof-grid-messages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.proof-grid.proof-grid-messages{grid-template-columns:1fr}}
+.proof-card.proof-message{display:flex;flex-direction:column;gap:12px}
+.proof-card.proof-message .who{margin:0}
+.proof-card .who .msg-avatar.has-photo{padding:0;overflow:hidden;background:#E2E8F0}
+.proof-card .who .msg-avatar.has-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.proof-thread{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.proof-card .proof-thread .proof-msg{margin:0;padding:9px 13px;border-radius:6px 16px 16px 16px;font-size:15px;line-height:1.4;max-width:100%}
+
+/* Dark offer */
+body[data-page="offer"]:not([data-theme="light"]) .bonus-card{background:linear-gradient(180deg,#0B1120,#060A14);border-color:rgba(250,204,21,.38)}
+body[data-page="offer"]:not([data-theme="light"]) .bonus-list li{background:rgba(255,255,255,.035)}
+body[data-page="offer"]:not([data-theme="light"]) .bonus-total{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);color:#FFF7E0}
+body[data-page="offer"]:not([data-theme="light"]) .bonus-total span:last-child{color:#FBBF24}
+body[data-page="offer"]:not([data-theme="light"]) .proof-card .proof-thread .proof-msg{background:#1E293B;color:#F1F5F9}
+body[data-page="offer"]:not([data-theme="light"]) .faq details:first-child[open]{background:#FFF7ED;border-color:#FDBA74}
+body[data-page="offer"]:not([data-theme="light"]) .faq details:first-child[open] summary{color:#1A1204}
+body[data-page="offer"]:not([data-theme="light"]) .faq details:first-child[open] .faq-a{color:#44403C}
+/* Dark offer: darker greens */
+body[data-page="offer"]:not([data-theme="light"]){--emerald:#047857;--emerald-2:#059669;--emerald-soft:rgba(4,120,87,.22)}
+body[data-page="offer"]:not([data-theme="light"]) .pill-emerald{border-color:rgba(5,150,105,.55)}
+body[data-page="offer"]:not([data-theme="light"]) .btn-emerald{background:linear-gradient(180deg,#047857,#065F46);color:#FFFFFF;box-shadow:0 10px 34px -10px rgba(4,120,87,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+body[data-page="offer"]:not([data-theme="light"]) .save-tag{border-color:rgba(5,150,105,.5)}

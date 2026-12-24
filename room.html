@@ -49,7 +49,7 @@
           </div>
           <div class="player-badges">
             <span class="badge-live"><span class="dot dot-pulse"></span>Live</span>
-            <span class="badge-viewers"><span aria-hidden="true">👁</span> <span id="viewer-count">124</span> watching</span>
+            <span class="badge-viewers"><span aria-hidden="true">👁</span> <span id="viewer-count">562</span> watching</span>
           </div>
           <div class="join-gate" id="join-gate">
             <button class="btn btn-gold btn-lg" id="join-stream" type="button">▶ Join Live Stream…</button>
@@ -89,7 +89,7 @@
     <aside class="chat" aria-label="Live chat">
       <div class="chat-head">
         <span>Live Chat</span>
-        <span class="count"><span class="dot"></span><span id="chat-count">124</span> online</span>
+        <span class="count"><span class="dot"></span><span id="chat-count">562</span> online</span>
       </div>
       <div class="chat-list" id="chat-list" aria-live="polite"></div>
       <form class="chat-foot" id="chat-form" autocomplete="off">
@@ -147,7 +147,24 @@
       <a class="btn btn-emerald btn-block btn-sm" href="#" data-support data-track="Schedule">Book a 5-Minute Enrollment Support Call →</a>
     </div>
     <a class="btn btn-emerald btn-block" style="margin-top:16px" href="offer.html" data-track="ViewContent">See Full Offer &amp; All 8 Session Bonuses <span class="arrow" aria-hidden="true">→</span></a>
-    <div class="pay-logos"><span class="pay-logo">VISA</span><span class="pay-logo">Mastercard</span><span class="pay-logo">Amex</span><span class="pay-logo">Apple Pay</span><span class="pay-logo">Stripe</span><span class="pay-logo">Whop</span></div>
+    <!-- Dec 24 2026, 5:15 PM: real brand logo cards (Warren: "add the correct logo cards") -->
+    <div class="pay-methods">
+      <p class="pay-methods-title">Accepted Payment Methods</p>
+      <ul class="pay-cards" aria-label="Accepted payment methods">
+        <li class="pay-card"><img src="img/pay/visa.svg" alt="Visa" width="1000" height="324" loading="lazy"></li>
+        <li class="pay-card"><img src="img/pay/mastercard.svg" alt="Mastercard" width="1000" height="618" loading="lazy"></li>
+        <li class="pay-card pay-card-amex"><img src="img/pay/amex.svg" alt="American Express" width="1000" height="998" loading="lazy"></li>
+        <li class="pay-card"><img src="img/pay/discover.svg" alt="Discover" width="221" height="37" loading="lazy"></li>
+        <li class="pay-card"><img src="img/pay/paypal.svg" alt="PayPal" width="124" height="33" loading="lazy"></li>
+        <li class="pay-card pay-card-apple"><img src="img/pay/apple-pay.svg" alt="Apple Pay" width="512" height="210" loading="lazy"></li>
+        <li class="pay-card"><img src="img/pay/google-pay.svg" alt="Google Pay" width="64" height="24" loading="lazy"></li>
+      </ul>
+      <ul class="pay-trust" aria-label="Checkout security">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>SSL Secure</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 5.6v6c0 5-3.4 8.4-8 9.6-4.6-1.2-8-4.6-8-9.6v-6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>256-bit Encrypted</li>
+        <li><svg viewBox="0 0 24 24" fill="#FACC15" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Instant Access</li>
+      </ul>
+    </div>
   </div>
 </aside>
 
@@ -307,15 +324,15 @@
 
   function fmt(s) { s = Math.max(0, Math.floor(s)); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; var mm = (h ? String(m).padStart(2, "0") : String(m).padStart(2, "0")); return (h ? h + ":" : "") + mm + ":" + String(x).padStart(2, "0"); }
 
-  /* Viewer curve mirroring the reference JIT room: 124 → 150 @2m → 280 peak @15m → ~300 at end, with small jitter */
+  /* Dec 24 2026, 5:14 PM: Warren asked the room to start with at least 562 people online and go up in increments.
+     Starts at 562 and rises in small steps (+1 to +4) as the session plays, never dropping (tracked by the furthest point reached). */
+  var VIEWERS_START = 562;
   function viewers(sec) {
-    var m = sec / 60, v;
-    if (m < 2) v = 124 + (150 - 124) * (m / 2);
-    else if (m < 15) v = 150 + (280 - 150) * ((m - 2) / 13);
-    else v = 280 + (300 - 280) * Math.min(1, (m - 15) / 85);
-    v += Math.round(Math.sin(sec / 37) * 2 + Math.sin(sec / 11));
-    return Math.round(v);
+    var steps = Math.floor(Math.max(0, sec) / 12), v = VIEWERS_START;
+    for (var i = 0; i < steps; i++) v += 1 + ((i * 7 + 3) % 4);
+    return v;
   }
+  var viewersMax = VIEWERS_START;
 
   function currentSlide(sec) { var s = SLIDES[0]; for (var i = 0; i < SLIDES.length; i++) if (SLIDES[i].t <= sec) s = SLIDES[i]; return s; }
 
@@ -406,7 +423,7 @@
   function render() {
     els.time.textContent = fmt(t);
     els.prog.style.width = (t / DURATION * 100).toFixed(2) + "%";
-    var v = viewers(t);
+    var v = Math.max(viewersMax, viewers(t)); viewersMax = v;
     els.viewers.textContent = v;
     els.chatCount.textContent = v;
 

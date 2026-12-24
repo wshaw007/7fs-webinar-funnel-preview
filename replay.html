@@ -23,7 +23,6 @@
   </div>
 </header>
 
-<div class="replay-expiry-bar" id="expiry-bar">⏳ <b>PRIVATE REPLAY EXPIRES IN <span id="expiry-clock">48:00:00</span></b> — Session Bonuses &amp; $500 Fast Start Rebate Close When Timer Hits Zero</div>
 
 <main class="container">
   <section class="replay-hero">
@@ -73,7 +72,8 @@
     </aside>
   </div>
 
-<section class="section-sm" aria-label="Offer">
+<div class="replay-delayed" id="replay-delayed" hidden>
+  <section class="section-sm" aria-label="Offer">
     <div class="replay-cta-stack">
       <a class="btn btn-gold btn-lg btn-block" href="#" data-checkout="full" data-track="InitiateCheckout" data-plan="full_997" data-value="997">Enroll Full Pay — $997 (Save $194 + $500 Fast Start Rebate) →</a>
       <a class="btn btn-slate btn-lg btn-block" href="#" data-checkout="split" data-track="InitiateCheckout" data-plan="split_3x397" data-value="397">Start With Split-Pay — 3 × $397/mo ($1,191 Total) →</a>
@@ -81,6 +81,77 @@
     </div>
     <p class="center" style="margin-top:18px"><a href="offer.html">See the full offer, all 8 session bonuses &amp; FAQ →</a> · <a href="guarantee.html">365-Day Profit Guarantee (100% Refund + $500 · covers Do-It-Yourself &amp; Done-For-You)</a></p>
   </section>
+
+  <section class="section-sm replay-guarantee" id="guarantee">
+    <div class="container">
+      <div class="guarantee-band">
+        <svg class="shield" viewBox="0 0 170 190" role="img" aria-label="365-Day Profit Guarantee shield">
+  <defs>
+    <linearGradient id="rg-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#064E3B"/></linearGradient>
+    <linearGradient id="rg-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FACC15"/><stop offset="1" stop-color="#D97706"/></linearGradient>
+  </defs>
+  <path d="M85 6 L160 32 V92 C160 136 128 170 85 184 C42 170 10 136 10 92 V32 Z" fill="url(#rg-g)" stroke="url(#rg-r)" stroke-width="6"/>
+  <path d="M85 18 L148 40 V92 C148 128 121 158 85 171 C49 158 22 128 22 92 V40 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+  <text x="85" y="66" text-anchor="middle" font-family="Lato, Arial" font-weight="800" font-size="17" fill="#ECFDF5" letter-spacing="2">365-DAY</text>
+  <text x="85" y="104" text-anchor="middle" font-family="Lato, Arial" font-weight="900" font-size="30" fill="#FFFFFF">PROFIT</text>
+  <text x="85" y="128" text-anchor="middle" font-family="Lato, Arial" font-weight="800" font-size="15" fill="#FDE68A" letter-spacing="2">GUARANTEE</text>
+  <rect x="38" y="140" width="94" height="22" rx="11" fill="url(#rg-r)"/>
+  <text x="85" y="155.5" text-anchor="middle" font-family="Lato, Arial" font-weight="900" font-size="12" fill="#1A1204">100% + $500</text>
+</svg>
+        <div>
+          <span class="pill pill-emerald">Risk-Free For A Full Year</span>
+          <h2 style="margin-top:14px" data-copy="offer.guarantee.title">You're Protected By Our 365-Day Profit Guarantee — <span class="emerald">100% Refund + $500</span></h2>
+          <p data-copy="offer.guarantee.text">Join, complete your onboarding call and follow the basic steps. If within 365 days you're not 100% happy, or you haven't made a profit, we'll refund every penny <b>and pay you an extra $500</b>. Worst case, you walk away $500 ahead.</p>
+          <div class="guarantee-pills">
+            <span class="pill pill-emerald">100% Refund</span>
+            <span class="pill">+ $500 Cash</span>
+            <span class="pill">+ $500 Fast Start Rebate</span>
+          </div>
+          <p style="margin:16px 0 0"><a href="guarantee.html">Read the full 365-Day Profit Guarantee &amp; Refund Policy →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section replay-faq">
+    <div class="container">
+      <span class="eyebrow">Questions</span>
+      <h2 class="section-title" style="margin-bottom:28px">Frequently Asked Questions</h2>
+      <div class="faq">
+        <details open><summary>What's the difference between $997 full pay and 3 × $397?</summary><div class="faq-a">You get exactly the same program, bonuses and guarantee either way. Paying $997 once saves you $194. The split option charges $397 per month for 3 months ($1,191 total) through a dedicated split-pay checkout.</div></details>
+        <details><summary>Do I need any tech or coding experience?</summary><div class="faq-a">No. The system is built for beginners and uses AI tools to handle the technical build. You'll follow simple step-by-step training.</div></details>
+        <details><summary>How does the 365-Day Profit Guarantee work?</summary><div class="faq-a">Complete your onboarding call and the basic steps. If within 365 days you're not satisfied or haven't made a profit, you receive a full refund plus $500. Full terms are on the <a href="guarantee.html">Guarantee &amp; Refund Policy</a> page.</div></details>
+        <details><summary>What if my card is declined?</summary><div class="faq-a">Book a free 5-minute Purchase Support call from the button above. We'll help with bank security blocks, card limits or setting up split payments.</div></details>
+        <details><summary>How quickly do I get access?</summary><div class="faq-a">Immediately after checkout. You'll receive your login details by email and can book your onboarding call right away.</div></details>
+        <details><summary>Is 7 Figure Society affiliated with Apple?</summary><div class="faq-a">No. 7 Figure Society is an independent education company and is not affiliated with, endorsed by or sponsored by Apple Inc.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm replay-pay" aria-label="Accepted payment methods">
+    <div class="container">
+      <!-- Dec 24 2026, 5:15 PM: real brand logo cards (Warren: "add the correct logo cards") -->
+        <div class="pay-methods">
+          <p class="pay-methods-title">Accepted Payment Methods</p>
+          <ul class="pay-cards" aria-label="Accepted payment methods">
+            <li class="pay-card"><img src="img/pay/visa.svg" alt="Visa" width="1000" height="324" loading="lazy"></li>
+            <li class="pay-card"><img src="img/pay/mastercard.svg" alt="Mastercard" width="1000" height="618" loading="lazy"></li>
+            <li class="pay-card pay-card-amex"><img src="img/pay/amex.svg" alt="American Express" width="1000" height="998" loading="lazy"></li>
+            <li class="pay-card"><img src="img/pay/discover.svg" alt="Discover" width="221" height="37" loading="lazy"></li>
+            <li class="pay-card"><img src="img/pay/paypal.svg" alt="PayPal" width="124" height="33" loading="lazy"></li>
+            <li class="pay-card pay-card-apple"><img src="img/pay/apple-pay.svg" alt="Apple Pay" width="512" height="210" loading="lazy"></li>
+            <li class="pay-card"><img src="img/pay/google-pay.svg" alt="Google Pay" width="64" height="24" loading="lazy"></li>
+          </ul>
+          <ul class="pay-trust" aria-label="Checkout security">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>SSL Secure</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 5.6v6c0 5-3.4 8.4-8 9.6-4.6-1.2-8-4.6-8-9.6v-6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>256-bit Encrypted</li>
+            <li><svg viewBox="0 0 24 24" fill="#FACC15" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>Instant Access</li>
+          </ul>
+        </div>
+    </div>
+  </section>
+</div>
+
 </main>
 
 <footer class="site-footer">
@@ -163,6 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!start) { start = Date.now(); localStorage.setItem("sfs_replay_start", String(start)); }
   } catch (e) { start = Date.now(); }
   var q = new URLSearchParams(location.search);
+  var q0 = q;
   if (q.get("reset") === "1") { start = Date.now(); try { localStorage.setItem("sfs_replay_start", String(start)); } catch (e) {} }
   var end = start + CFG.replay.windowHours * 3600e3;
   function pad(n) { return String(n).padStart(2, "0"); }
@@ -211,6 +283,15 @@ document.addEventListener("DOMContentLoaded", function () {
     li.appendChild(b); list.appendChild(li);
   });
   function fmt(s) { s = Math.floor(s); var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return (h ? h + ":" + pad(m) : pad(m)) + ":" + pad(s % 60); }
+  /* Dec 24 2026, 5:14 PM: Warren asked to "set the delay for the price" and include the FAQs and Profit Guarantee with the delay.
+     The price buttons, Profit Guarantee, FAQs and payment cards stay hidden until the replay reaches the 48:15 "Price Reveal" chapter
+     (the same chapter timing used by the replay's chapter list). Once revealed they stay revealed; ?reveal=1 shows them for review. */
+  var PRICE_REVEAL_AT = 2895;   // 48:15 — "Price Reveal" chapter
+  var priceRevealed = q0.get("reveal") === "1";
+  function updateDelayed() {
+    if (!priceRevealed && (t >= PRICE_REVEAL_AT || maxT >= PRICE_REVEAL_AT)) priceRevealed = true;
+    var d = $("replay-delayed"); if (d) d.hidden = !priceRevealed;
+  }
   function render() {
     $("rp-time").textContent = fmt(t);
     $("rp-seek").value = String(Math.floor(t));
@@ -223,6 +304,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var fill = $("chapters-locked-fill"); if (fill) fill.style.width = Math.min(100, maxT / CHAPTER_UNLOCK_AT * 100).toFixed(1) + "%";
     $("rp-kicker").textContent = "7 Figure Society · Replay · " + CHAPTERS[idx][1];
     $("rp-title").textContent = CHAPTERS[idx][1];
+    updateDelayed();
   }
   function seek(sec) { t = Math.max(0, Math.min(DUR, sec)); if (t > maxT) maxT = t; render(); }
   function play() { playing = true; $("rp-play-wrap").hidden = true; $("rp-toggle").textContent = "❚❚"; }
