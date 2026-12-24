@@ -81,7 +81,7 @@
         </div>
         <div class="offer-cta-actions">
           <!-- Dec 24 2026, 6:49 PM: offer drawer removed (Warren); the claim buttons go straight to the offer page -->
-          <a class="btn btn-gold" id="open-drawer" href="offer.html" data-chat-offer>Claim My 7 Figure Society Spot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" id="open-drawer" href="offer-light.html" data-chat-offer>Claim My 7 Figure Society Spot <span class="arrow" aria-hidden="true">→</span></a>
           <a class="rescue-link" id="rescue-link" href="#" data-support data-track="Schedule" hidden>Payment trouble? <b>Book a 5-min call →</b></a>
         </div>
       </div>
@@ -106,7 +106,7 @@
 
 <!-- Mobile sticky offer bar -->
 <div class="mobile-sticky" id="mobile-sticky" aria-label="Offer">
-  <a class="btn btn-gold" id="mobile-open-drawer" href="offer.html" data-chat-offer>Claim My 7 Figure Society Spot →</a>
+  <a class="btn btn-gold" id="mobile-open-drawer" href="offer-light.html" data-chat-offer>Claim My 7 Figure Society Spot →</a>
   <a class="rescue-mini" href="#" data-support data-track="Schedule" aria-label="Card declined or split-pay question? Book a 5-minute Enrollment Desk call" title="Book a 5-Min Enrollment Desk Call">💳</a>
 </div>
 
@@ -394,7 +394,7 @@
     var body = esc(m.text);
     if (!m.host) return body;
     // v2 drops carry {{CHECKOUT_URL}} / {{CALENDLY_SUPPORT_URL}} tokens — render them as inline links
-    body = body.replace(/\{\{CHECKOUT_URL\}\}/g, '<a href="offer.html" data-chat-offer>Open the enrollment page →</a>')
+    body = body.replace(/\{\{CHECKOUT_URL\}\}/g, '<a href="offer-light.html" data-chat-offer>Open the enrollment page →</a>')
                .replace(/\{\{CALENDLY_SUPPORT_URL\}\}/g, '<a href="#" data-support>Book a 5-min call →</a>');
     return body;
   }
@@ -406,9 +406,9 @@
       div.className = "msg chat-pitch";
       div.innerHTML = '<div class="pitch-card">' +
         '<p class="pitch-title">Partner With Me — I\'ll Build Your Business <span class="pitch-for">FOR You</span></p>' +
-        '<a class="pitch-ecover" href="offer.html" data-chat-offer aria-label="See the 7 Figure Society offer"><picture><source srcset="img/7fs-ecover.webp" type="image/webp"><img src="img/7fs-ecover.jpg" alt="7 Figure Society" width="1536" height="1024"></picture></a>' +
+        '<a class="pitch-ecover" href="offer-light.html" data-chat-offer aria-label="See the 7 Figure Society offer"><picture><source srcset="img/7fs-ecover.webp" type="image/webp"><img src="img/7fs-ecover.jpg" alt="7 Figure Society" width="1536" height="1024"></picture></a>' +
         '<p class="pitch-note"><span aria-hidden="true">⚠️</span> Enrollment is limited</p>' +
-        '<a class="pitch-btn" href="offer.html" data-chat-offer data-track="ViewContent">Yes Adrian - Build My Business &gt;&gt;</a>' +
+        '<a class="pitch-btn" href="offer-light.html" data-chat-offer data-track="ViewContent">Yes Adrian - Build My Business &gt;&gt;</a>' +
         '</div>';
       return div;
     }
@@ -431,7 +431,7 @@
     var name = m.host ? (m.name || "Adrian Faris") : m.name;
     var initials = name.split(" ").map(function (p) { return p[0]; }).join("").slice(0, 2);
     var link = "";
-    if (m.host && m.link === "offer") link = ' <a href="offer.html" data-chat-offer>👉 ' + esc(m.cta) + '</a>';
+    if (m.host && m.link === "offer") link = ' <a href="offer-light.html" data-chat-offer>👉 ' + esc(m.cta) + '</a>';
     if (m.host && m.link === "split") link = ' <a href="' + esc(CFG.checkout.split) + '" data-checkout="split">👉 ' + esc(m.cta) + '</a>';
     if (m.host && m.link === "support") link = ' <a href="#" data-support>👉 ' + esc(m.cta) + '</a>';
     div.className = "msg" + (m.host ? " host" : "") + (m.host && m.pinned ? " pinned" : "");
@@ -613,7 +613,7 @@
     else if (hostCfg.embedUrl) { f.src = hostCfg.embedUrl; f.hidden = false; ph.hidden = true; slot.classList.add("has-video"); }
   })();
 
-  /* Dec 24 2026, 6:49 PM: the offer drawer and its open/close logic were removed; the claim buttons are links to offer.html. */
+  /* Dec 24 2026, 6:49 PM: the offer drawer and its open/close logic were removed; the claim buttons are links to offer-light.html (Dec 24 7:07 PM). */
 
   /* support modal + checkout links */
   var modal = $("support-modal");
