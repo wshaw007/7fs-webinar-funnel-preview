@@ -27,7 +27,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; height: 100%; background: #060D1A; font-family: var(--font); overflow: hidden; -webkit-font-smoothing: antialiased; }
     .viewport { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
-    .stage { width: 1280px; height: 720px; position: relative; overflow: hidden; transform-origin: center center; box-shadow: 0 28px 90px rgba(0,0,0,0.55); }
+    .stage { width: 1280px; height: 720px; position: relative; overflow: hidden; transform-origin: center center; box-shadow: 0 28px 90px rgba(0,0,0,0.55); flex-shrink: 0; }
 
     .slide {
       position: absolute; inset: 0; width: 1280px; height: 720px;
@@ -324,6 +324,146 @@
     .gi-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--orange); margin-bottom: 5px; }
     .gi-hl { font-size: 13px; font-weight: 700; line-height: 1.3; }
 
+    /* Dec 27 restyle: light, warm, friendly 7FS look (Warren) */
+    :root {
+      --navy: #10172A;
+      --orange: #F59E0B;
+      --orange-deep: #C2620A;
+      --surface: #FFF9F2;
+      --border: #F1E3D2;
+      --slate: #5B564E;
+      --ink-soft: #6B6259;
+    }
+    html, body { background: #F6EFE6; }
+    .stage { box-shadow: 0 24px 70px rgba(120, 72, 20, 0.16); border-radius: 6px; }
+
+    .slide { padding: 26px 72px 44px 72px; }
+    .theme-white {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.10), transparent 34%),
+        radial-gradient(circle at 0% 100%, rgba(245, 158, 11, 0.06), transparent 30%),
+        #FFFCF8;
+      color: var(--navy);
+    }
+    .theme-navy {
+      background:
+        radial-gradient(circle at 90% 6%, rgba(245, 158, 11, 0.22), transparent 40%),
+        radial-gradient(circle at 4% 100%, rgba(251, 191, 36, 0.16), transparent 38%),
+        linear-gradient(165deg, #FFF8EE 0%, #FFEEDA 100%);
+      color: var(--navy);
+    }
+    .slide::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+      background: linear-gradient(90deg, #F59E0B, #FBBF24 55%, #F59E0B);
+    }
+
+    .slide-chrome { height: 46px; margin-bottom: 6px; }
+    .brand-logo { height: 44px; width: auto; display: block; }
+
+    .theme-navy .on-dark-txt, .theme-navy h1, .theme-navy h2 { color: var(--navy); }
+    .theme-navy .on-dark-sub, .theme-navy .on-dark-disc, .theme-navy .hero-foot { color: #5E564C; opacity: 1; }
+    .theme-navy .kicker { color: var(--orange-deep); }
+
+    .pill { letter-spacing: 0.1em; padding: 8px 18px; box-shadow: 0 6px 16px rgba(245, 158, 11, 0.22); }
+    .pill.orange { background: #F59E0B; color: #FFFFFF; }
+    .kicker { letter-spacing: 0.12em; }
+
+    .hero-checks span {
+      padding: 10px 20px; border-radius: 999px; background: #FFFFFF;
+      border: 1.5px solid #F6D7A8; color: var(--navy); box-shadow: 0 6px 16px rgba(120, 72, 20, 0.06);
+    }
+    .hero-checks span::first-letter { color: var(--orange-deep); }
+
+    .asset-frame { background: #FFFFFF; border-color: #F0B44A; border-radius: 22px; box-shadow: 0 10px 28px rgba(120, 72, 20, 0.05); }
+    .dark-asset { background: #FFFFFF; }
+    .dark-asset .asset-title { color: var(--navy); }
+    .slot-pill-inline { border-radius: 999px; background: #FFF6E8; }
+
+    .col-clean, .step-clean, .flow-row div, .subs-mock, .math-rows div, .ledger-clean, .stack-clean > div, .qa-answer, .dec-row {
+      border-radius: 20px;
+    }
+    .col-clean { background: #FFFFFF; border: 1.5px solid #F1E3D2; box-shadow: 0 12px 28px rgba(120, 72, 20, 0.06); }
+    .col-clean.win-col { border: 2.5px solid #F59E0B; background: #FFFFFF; box-shadow: 0 14px 32px rgba(245, 158, 11, 0.14); }
+    .col-clean.dark-col { background: #FFF8EF; border-color: #F1E3D2; color: var(--navy); }
+    .col-clean.dark-col.win-col { background: #FFFFFF; border: 2.5px solid #F59E0B; }
+    .dark-col .c-tag { color: var(--ink-soft); }
+    .dark-col .c-desc { color: var(--slate); }
+    .muted-col { opacity: 1; }
+
+    .step-clean { background: #FFFFFF; border: 1.5px solid #F1E3D2; border-top: 5px solid #F59E0B; border-radius: 18px; box-shadow: 0 10px 24px rgba(120, 72, 20, 0.05); }
+    .flow-row div, .math-rows div, .subs-mock { background: #FFFFFF; border-color: #F1E3D2; box-shadow: 0 8px 20px rgba(120, 72, 20, 0.04); }
+    .flow-row .win-node, .math-rows .math-win { background: #FFF8EE; border: 2px solid #F59E0B; }
+
+    .hub-top { background: #FFF4E4; color: var(--navy); border: 1.5px solid #F6D7A8; border-bottom: 4px solid #F59E0B; border-radius: 16px; }
+    .hub-top strong { color: var(--orange-deep); }
+    .eq-bar span { background: #FFFFFF; border-color: #F1E3D2; border-radius: 14px; }
+    .eq-bar strong { background: #FFF4E4; color: var(--navy); border: 1.5px solid #F6D7A8; border-bottom: 4px solid #F59E0B; border-radius: 14px; }
+
+    .prompt-clean div { background: #FFFFFF; border: 1.5px solid #F3D7AE; border-radius: 18px; color: var(--navy); box-shadow: 0 10px 24px rgba(120, 72, 20, 0.06); }
+    .prompt-clean span { color: var(--orange-deep); }
+    .prog-bar-big { background: #F6E4CC; }
+    .prog-list { color: #4E4942; }
+
+    .build-pip { background: #FFFFFF; color: var(--navy); border: 1.5px solid #F6D7A8; box-shadow: 0 8px 18px rgba(120, 72, 20, 0.08); }
+    .pip-bar { background: #F6E4CC; }
+
+    .ledger-clean { border-color: #F1E3D2; border-radius: 18px; background: #FFFFFF; box-shadow: 0 10px 24px rgba(120, 72, 20, 0.05); }
+    .ledger-clean div { background: #FFFFFF; border-bottom-color: #F6EBDD; }
+    .ledger-clean .l-tot { background: #FFF4E4; color: var(--navy); }
+    .ledger-clean .l-tot strong { color: var(--orange-deep); }
+
+    .orange-band { background: #F59E0B; border-radius: 999px; letter-spacing: 0.08em; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25); }
+    .bottom-cta-strip { background: #F59E0B; border-radius: 999px; }
+
+    .pricing-two { gap: 28px; }
+    .p-box { background: #FFFFFF; border: 1.5px solid #F1E3D2; border-radius: 24px; box-shadow: 0 14px 32px rgba(120, 72, 20, 0.07); color: var(--navy); }
+    .p-box.featured { border: 2.5px solid #F59E0B; background: linear-gradient(180deg, #FFF6EA 0%, #FFFFFF 42%); }
+    .p-tag.muted { background: #FFF1DC; color: #9A4E08; }
+    .p-name { color: var(--navy); }
+    .p-amt { color: var(--navy); }
+    .p-box.featured .p-amt { color: #C2620A; }
+    .p-sub { color: var(--slate); border-bottom-color: #F3E4D2; }
+    .p-sub strong { color: var(--orange-deep); }
+    .dark-ul li { color: var(--navy); }
+
+    .stack-clean > div { background: #FFFFFF; border-color: #F1E3D2; box-shadow: 0 10px 24px rgba(120, 72, 20, 0.05); }
+    .st-r { border-bottom-color: #F6EBDD; }
+    .total-bar { background: #FFF4E4; color: var(--navy); border: 1.5px solid #F6D7A8; border-left: 6px solid #F59E0B; border-radius: 16px; }
+    .total-bar strong { color: var(--orange-deep); }
+    .total-bar em { color: #5E564C; }
+
+    .cert-clean { border: 2px solid #F0C27A; border-radius: 28px; background: #FFFFFF; box-shadow: 0 16px 36px rgba(120, 72, 20, 0.07); }
+    .cert-seal { border-radius: 999px; background: #F59E0B; }
+
+    .qa-answer { background: #FFFFFF; border: 1.5px solid #F1E3D2; border-left: 7px solid #F59E0B; border-radius: 18px; box-shadow: 0 10px 24px rgba(120, 72, 20, 0.05); }
+
+    .dec-row { background: #FFFFFF; border: 1.5px solid #F1E3D2; box-shadow: 0 8px 20px rgba(120, 72, 20, 0.05); }
+    .dec-row.orange-dec { border: 2.5px solid #F59E0B; background: #FFF8EE; }
+    .dec-row.dark-dec { background: #FFFFFF; color: var(--navy); }
+
+    .final-strip { background: #FFFFFF; border: 1.5px solid #F1E3D2; border-radius: 22px; box-shadow: 0 12px 28px rgba(120, 72, 20, 0.06); color: var(--navy); padding: 22px 48px; }
+    .final-strip span { color: var(--orange-deep); }
+    .f-div { background: #F1E3D2; }
+
+    .dfy-price-tag { color: var(--orange-deep); border-radius: 16px; background: #FFFFFF; }
+    .dfy-split-note { color: var(--slate); }
+    .dfy-first10 { color: var(--navy); }
+
+    .offer-duo { display: flex; align-items: stretch; justify-content: center; gap: 22px; margin: 8px 0 22px; width: 100%; }
+    .offer-duo-card { flex: 0 1 420px; background: #FFFFFF; border: 1.5px solid #F1E3D2; border-radius: 24px; padding: 26px 28px 24px; text-align: center; box-shadow: 0 14px 32px rgba(120, 72, 20, 0.07); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .offer-duo-card.featured { border: 2.5px solid #F59E0B; background: linear-gradient(180deg, #FFF6EA 0%, #FFFFFF 55%); }
+    .offer-duo-card span { font-size: 13px; font-weight: 900; letter-spacing: 0.08em; color: var(--orange-deep); }
+    .offer-duo-card strong { font-size: 54px; font-weight: 900; line-height: 1.05; color: var(--navy); }
+    .offer-duo-card.featured strong { color: #C2620A; }
+    .offer-duo-card em { font-style: normal; font-size: 16px; color: var(--slate); }
+    .offer-duo-or { align-self: center; font-size: 22px; font-weight: 900; color: var(--orange-deep); }
+
+    .brand-hero { letter-spacing: 0.04em; }
+
+    .controls { background: rgba(255, 252, 248, 0.96); color: var(--navy); border-top: 1px solid #F1E3D2; }
+    .ctrl-btn { border-color: #E7D3BC; color: var(--navy); border-radius: 999px; }
+    .progress-wrap { background: #F1E3D2; }
+
     @media print {
       @page { size: 1280px 720px; margin: 0; }
       body, html { background: white; overflow: visible; }
@@ -340,8 +480,7 @@
       
         <section class="slide theme-navy" data-index="1" aria-label="Slide 1">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -357,8 +496,7 @@
         </section>
         <section class="slide theme-white" data-index="2" aria-label="Slide 2">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Where It Started: My Very First Apple App Store Payout</h2>
@@ -372,8 +510,7 @@
         </section>
         <section class="slide theme-white" data-index="3" aria-label="Slide 3">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Recent Monthly Proceeds — Apple App Store Connect</h2>
@@ -387,8 +524,7 @@
         </section>
         <section class="slide theme-white" data-index="4" aria-label="Slide 4">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Direct Bank Deposits — Straight From Apple Every Month</h2>
@@ -402,8 +538,7 @@
         </section>
         <section class="slide theme-navy" data-index="5" aria-label="Slide 5">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -416,8 +551,7 @@
         </section>
         <section class="slide theme-white" data-index="6" aria-label="Slide 6">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="split-clean">
@@ -436,8 +570,7 @@
         </section>
         <section class="slide theme-white" data-index="7" aria-label="Slide 7">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Later Today, Meet Marcus — A Former Logistics Supervisor Who Published Without Writing A Line Of Code</h2>
@@ -452,8 +585,7 @@
         </section>
         <section class="slide theme-white" data-index="8" aria-label="Slide 8">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Real Everyday Publishers — Not Silicon Valley Engineers</h2>
@@ -468,8 +600,7 @@
         </section>
         <section class="slide theme-navy" data-index="9" aria-label="Slide 9">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="kicker">LIVE BUILD STARTED</div>
@@ -485,8 +616,7 @@
         </section>
         <section class="slide theme-white" data-index="10" aria-label="Slide 10">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="split-clean">
@@ -513,8 +643,7 @@
         </section>
         <section class="slide theme-white" data-index="11" aria-label="Slide 11">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -530,8 +659,7 @@
         </section>
         <section class="slide theme-navy" data-index="12" aria-label="Slide 12">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -549,8 +677,7 @@
         </section>
         <section class="slide theme-white" data-index="13" aria-label="Slide 13">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="split-clean">
@@ -577,8 +704,7 @@
         </section>
         <section class="slide theme-navy" data-index="14" aria-label="Slide 14">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -596,8 +722,7 @@
         </section>
         <section class="slide theme-white" data-index="15" aria-label="Slide 15">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -613,8 +738,7 @@
         </section>
         <section class="slide theme-white" data-index="16" aria-label="Slide 16">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">AI Just Demolished The Engineering Wall</h2>
@@ -631,8 +755,7 @@
         </section>
         <section class="slide theme-white" data-index="17" aria-label="Slide 17">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Boring Utility Micro-Apps Beat Flashy Startups Every Time</h2>
@@ -649,8 +772,7 @@
         </section>
         <section class="slide theme-navy" data-index="18" aria-label="Slide 18">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -667,8 +789,7 @@
         </section>
         <section class="slide theme-white" data-index="19" aria-label="Slide 19">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Why Random ChatGPT Prompts Fail — And Structured Engines Win</h2>
@@ -685,8 +806,7 @@
         </section>
         <section class="slide theme-white" data-index="20" aria-label="Slide 20">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main"><h2 class="h-top-center">The 4 Screens Every High-Converting Utility App Needs</h2><div class="four-clean"><div class="step-clean"><span>01</span><strong>Quick Onboarding</strong><p>Clarifies user goal in 15 seconds.</p></div><div class="step-clean"><span>02</span><strong>Daily Core Action</strong><p>One tap solves the recurring habit.</p></div><div class="step-clean"><span>03</span><strong>Smart Reminder</strong><p>Local notification drives retention.</p></div><div class="step-clean"><span>04</span><strong>7-Day Trial Paywall</strong><p>Native Face ID monthly/annual upgrade.</p></div></div></main>
           
@@ -698,8 +818,7 @@
         </section>
         <section class="slide theme-white" data-index="21" aria-label="Slide 21">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -715,8 +834,7 @@
         </section>
         <section class="slide theme-white" data-index="22" aria-label="Slide 22">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">No Mac? No iPhone? Run Everything In The Cloud.</h2>
@@ -736,8 +854,7 @@
         </section>
         <section class="slide theme-white" data-index="23" aria-label="Slide 23">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">What One Simple Utility App Can Look Like Inside App Store Connect</h2>
@@ -756,8 +873,7 @@
         </section>
         <section class="slide theme-navy" data-index="24" aria-label="Slide 24">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -774,8 +890,7 @@
         </section>
         <section class="slide theme-navy" data-index="25" aria-label="Slide 25">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -792,8 +907,7 @@
         </section>
         <section class="slide theme-white" data-index="26" aria-label="Slide 26">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Interrupting Cold Scrollers vs. Capturing Active Search Intent</h2>
@@ -810,8 +924,7 @@
         </section>
         <section class="slide theme-white" data-index="27" aria-label="Slide 27">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -827,8 +940,7 @@
         </section>
         <section class="slide theme-white" data-index="28" aria-label="Slide 28">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Conservative Subscription Math: Small Numbers Compound Quietly</h2>
@@ -847,8 +959,7 @@
         </section>
         <section class="slide theme-navy" data-index="29" aria-label="Slide 29">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -865,8 +976,7 @@
         </section>
         <section class="slide theme-white" data-index="30" aria-label="Slide 30">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">One Apple Account. Multiple Quiet Income Streams.</h2>
@@ -886,8 +996,7 @@
         </section>
         <section class="slide theme-white" data-index="31" aria-label="Slide 31">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Member Portfolio Spotlight: Stacking Simple Utility Apps</h2>
@@ -907,8 +1016,7 @@
         </section>
         <section class="slide theme-white" data-index="32" aria-label="Slide 32">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Member Spotlight: Starting Part-Time With Zero Tech Background</h2>
@@ -928,8 +1036,7 @@
         </section>
         <section class="slide theme-navy" data-index="33" aria-label="Slide 33">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -946,8 +1053,7 @@
         </section>
         <section class="slide theme-white" data-index="34" aria-label="Slide 34">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="split-phone">
@@ -979,8 +1085,7 @@
         </section>
         <section class="slide theme-white" data-index="35" aria-label="Slide 35">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Core Daily Utility: Med Reminders, Vet Vault &amp; Weight Log</h2>
@@ -993,8 +1098,7 @@
         </section>
         <section class="slide theme-white" data-index="36" aria-label="Slide 36">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="split-phone">
@@ -1033,8 +1137,7 @@
         </section>
         <section class="slide theme-white" data-index="37" aria-label="Slide 37">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">App Store Connect Ready — Optimized For Organic Search</h2>
@@ -1052,8 +1155,7 @@
         </section>
         <section class="slide theme-navy" data-index="38" aria-label="Slide 38">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Two Paths From Here</h2>
@@ -1065,8 +1167,7 @@
         </section>
         <section class="slide theme-navy" data-index="39" aria-label="Slide 39">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -1078,8 +1179,7 @@
         </section>
         <section class="slide theme-white" data-index="40" aria-label="Slide 40">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="val-top"><span class="kicker">CORE PILLAR #1</span><span class="val-pill">$3,000 VALUE</span></div>
@@ -1089,8 +1189,7 @@
         </section>
         <section class="slide theme-white" data-index="41" aria-label="Slide 41">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
             <div class="val-top"><span class="kicker">CORE PILLAR #2</span><span class="val-pill">$5,000 VALUE</span></div>
@@ -1103,8 +1202,7 @@
         </section>
         <section class="slide theme-white" data-index="42" aria-label="Slide 42">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="val-top"><span class="kicker">CORE PILLAR #3</span><span class="val-pill">PRICELESS</span></div>
@@ -1114,8 +1212,7 @@
         </section>
         <section class="slide theme-white" data-index="43" aria-label="Slide 43">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Core Pillars #4 &amp; #5: Weekly Live Clinics + Private Community ($3,500 Value)</h2>
@@ -1127,8 +1224,7 @@
         </section>
         <section class="slide theme-white" data-index="44" aria-label="Slide 44">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Core System Subtotal: $11,500 In Proven Value</h2>
@@ -1144,17 +1240,16 @@
         </section>
         <section class="slide theme-navy" data-index="45" aria-label="Slide 45">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
       <div class="kicker">TWO SIMPLE OPTIONS &mdash; IDENTICAL INSTANT ACCESS</div>
       <div class="pricing-two">
         <div class="p-box featured">
-          <div class="p-tag">DO-IT-YOURSELF &middot; BEST VALUE &middot; SAVE $194</div>
+          <div class="p-tag">BEST VALUE &middot; SAVE $394</div>
           <div class="p-name">Full Pay Option</div>
-          <div class="p-amt">$997</div>
-          <div class="p-sub">One-time &middot; <strong>$497 net</strong> after $500 Fast Start Rebate</div>
+          <div class="p-amt">$1,997</div>
+          <div class="p-sub">One-time &middot; <strong>$1,497 net</strong> after $500 Fast Start Rebate</div>
           <ul class="clean-ul dark-ul">
             <li>Core Curriculum + 12-Mo Society App Engine</li>
             <li>60-Min 1-on-1 Niche Call + 52 Weekly Clinics</li>
@@ -1163,10 +1258,10 @@
           </ul>
         </div>
         <div class="p-box">
-          <div class="p-tag muted">FLEXIBLE SPLIT-PAY</div>
+          <div class="p-tag muted">FLEXIBLE SPLIT PAY</div>
           <div class="p-name">3 Monthly Payments</div>
-          <div class="p-amt">3 &times; $397</div>
-          <div class="p-sub">$397 today, then Day 30 &amp; Day 60 &middot; $1,191 total</div>
+          <div class="p-amt">3 &times; $797</div>
+          <div class="p-sub">$797 today, then Day 30 &amp; Day 60 &middot; $2,391 total</div>
           <ul class="clean-ul dark-ul">
             <li>Identical Instant Access Today</li>
             <li>60-Min 1-on-1 Niche Call + 52 Weekly Clinics</li>
@@ -1179,38 +1274,34 @@
         </section>
         <section class="slide theme-navy" data-index="46" aria-label="Slide 46">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
           <div class="mega-num">$500</div>
           <h2 class="h-sub-center">Bonus #1: The $500 Fast Start Rebate</h2>
-          <p class="lead-center on-dark-sub">Submit your first utility app within 30 days &rarr; we pay you $500 straight back (drops Do-It-Yourself Full Pay net cost to $497).</p>
+          <p class="lead-center on-dark-sub">Submit your first utility app within 30 days &rarr; we pay you $500 straight back (drops your Full Pay net cost to $1,497).</p>
           
         </div></main>
           
         </section>
         <section class="slide theme-white" data-index="47" aria-label="Slide 47">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main"><div class="kicker">INCLUDED FREE TODAY</div><h2 class="h-left">Bonuses #2, #3 &amp; #4: Launch Boost, 5-Star Engine &amp; 100-Niche Vault ($4,494 Value)</h2><div class="ledger-clean"><div><span>Bonus #2: App Store Spotlight Launch Boost</span><strong>$2,000</strong></div><div><span>Bonus #3: The 5-Star Rating &amp; Review Engine</span><strong>$997</strong></div><div><span>Bonus #4: 2026 Micro-App Vault (100 Vetted Niches)</span><strong>$1,497</strong></div></div></main>
           
         </section>
         <section class="slide theme-white" data-index="48" aria-label="Slide 48">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main"><div class="kicker">INCLUDED FREE TODAY</div><h2 class="h-left">Bonuses #5, #6, #7 &amp; #8: Retention, Scaling, Entity Briefing &amp; Free Partner Pass ($6,791 Value)</h2><div class="ledger-clean"><div><span>Bonus #5: Sticky Subscriber Retention Playbook</span><strong>$1,297</strong></div><div><span>Bonus #6: Multi-App Portfolio Scaling System</span><strong>$1,997</strong></div><div><span>Bonus #7: 1-on-1 Profit &amp; Entity Protection Briefing</span><strong>$1,500</strong></div><div><span>Bonus #8: Free Partner Seat Pass (Spouse / Partner)</span><strong>$1,997</strong></div></div></main>
           
         </section>
         <section class="slide theme-white" data-index="49" aria-label="Slide 49">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center-sm">The Complete 7 Figure Society Stack: $23,285 In Total Value</h2>
@@ -1234,22 +1325,21 @@
             <div class="st-r"><span>#7 Entity Briefing + #8 Partner Seat Pass</span><b>$3,497</b></div>
           </div>
         </div>
-        <div class="total-bar"><span>TOTAL VALUE</span><strong>$23,285</strong><em>Today: Do-It-Yourself $997 Full Pay or 3 &times; $397</em></div></main>
+        <div class="total-bar"><span>TOTAL VALUE</span><strong>$23,285</strong><em>Today: $1,997 Full Pay or 3 &times; $797 Split Pay</em></div></main>
           
         </section>
         <section class="slide theme-navy" data-index="50" aria-label="Slide 50">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
       <div class="orange-band">ENROLLMENT IS LIVE &mdash; CLICK THE BUTTON BELOW TO CLAIM YOUR SEAT</div>
       <div class="pricing-two">
         <div class="p-box featured">
-          <div class="p-tag">DO-IT-YOURSELF &middot; BEST VALUE &middot; SAVE $194</div>
+          <div class="p-tag">BEST VALUE &middot; SAVE $394</div>
           <div class="p-name">Full Pay Option</div>
-          <div class="p-amt">$997</div>
-          <div class="p-sub">One-time &middot; <strong>$497 net</strong> after $500 Fast Start Rebate</div>
+          <div class="p-amt">$1,997</div>
+          <div class="p-sub">One-time &middot; <strong>$1,497 net</strong> after $500 Fast Start Rebate</div>
           <ul class="clean-ul dark-ul">
             <li>Core Curriculum + 12-Mo Society App Engine</li>
             <li>60-Min 1-on-1 Niche Call + 52 Weekly Clinics</li>
@@ -1258,10 +1348,10 @@
           </ul>
         </div>
         <div class="p-box">
-          <div class="p-tag muted">FLEXIBLE SPLIT-PAY</div>
+          <div class="p-tag muted">FLEXIBLE SPLIT PAY</div>
           <div class="p-name">3 Monthly Payments</div>
-          <div class="p-amt">3 &times; $397</div>
-          <div class="p-sub">$397 today, then Day 30 &amp; Day 60 &middot; $1,191 total</div>
+          <div class="p-amt">3 &times; $797</div>
+          <div class="p-sub">$797 today, then Day 30 &amp; Day 60 &middot; $2,391 total</div>
           <ul class="clean-ul dark-ul">
             <li>Identical Instant Access Today</li>
             <li>60-Min 1-on-1 Niche Call + 52 Weekly Clinics</li>
@@ -1274,8 +1364,7 @@
         </section>
         <section class="slide theme-navy" data-index="51" aria-label="Slide 51">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -1289,8 +1378,7 @@
         </section>
         <section class="slide theme-white" data-index="52" aria-label="Slide 52">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -1302,31 +1390,28 @@
         </section>
         <section class="slide theme-white" data-index="53" aria-label="Slide 53">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="cert-clean">
           <div class="cert-seal">365-DAY GUARANTEE</div>
-          <h2 class="h-top-center">One 365-Day Profit Guarantee &middot; Do-It-Yourself &amp; Done-For-You</h2>
+          <h2 class="h-top-center">One 365-Day Profit Guarantee &middot; Full Pay &amp; Split Pay</h2>
           <div class="cert-big">100% Refund Of Every Dollar Paid <span>+ $500 Out Of Our Pocket</span></div>
           <p class="cert-p">Do the bare minimum within 365 days: <strong>publish 1 app and get 10 reviews</strong>. If your published utility app does not generate a profit, we refund 100% of every dollar paid AND send you $500 USD for your time.</p>
-          <p class="cert-p" style="margin-top:12px;font-weight:700">The same guarantee covers both paths &mdash; Do-It-Yourself and Done-For-You.</p>
+          <p class="cert-p" style="margin-top:12px;font-weight:700">The same guarantee covers both payment options &mdash; Full Pay and Split Pay.</p>
         </div></main>
           
         </section>
         <section class="slide theme-white" data-index="54" aria-label="Slide 54">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
-          <main class="slide-main"><h2 class="h-top-center">The Bare Minimum: Publish 1 App + Get 10 Reviews</h2><div class="four-clean two-clean"><div class="step-clean"><span>STEP 01</span><strong>Publish 1 App</strong><p>Get your first utility app live on the Apple App Store.</p></div><div class="step-clean"><span>STEP 02</span><strong>Get 10 Reviews</strong><p>Collect 10 reviews on your published app within your 365 days.</p></div></div><p class="lead-center" style="margin:26px auto 0;max-width:860px;text-align:center">The same bare minimum for <strong>Do-It-Yourself</strong> and <strong>Done-For-You</strong> partners &mdash; then 100% refund + $500 if your app hasn&rsquo;t generated a profit.</p></main>
+          <main class="slide-main"><h2 class="h-top-center">The Bare Minimum: Publish 1 App + Get 10 Reviews</h2><div class="four-clean two-clean"><div class="step-clean"><span>STEP 01</span><strong>Publish 1 App</strong><p>Get your first utility app live on the Apple App Store.</p></div><div class="step-clean"><span>STEP 02</span><strong>Get 10 Reviews</strong><p>Collect 10 reviews on your published app within your 365 days.</p></div></div><p class="lead-center" style="margin:26px auto 0;max-width:860px;text-align:center">The same bare minimum for <strong>Full Pay</strong> and <strong>Split Pay</strong> members &mdash; then 100% refund + $500 if your app hasn&rsquo;t generated a profit.</p></main>
           
         </section>
         <section class="slide theme-white" data-index="55" aria-label="Slide 55">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Member Proof: Busy Parent Building During Nap Times &amp; Evenings</h2>
@@ -1336,13 +1421,12 @@
           <div class="asset-frame slot-wide"><div class="asset-badge">S14 &middot; DASHBOARD &amp; QUOTE</div><div class="asset-title-sm">S14 · PLACEHOLDER – Verified Member #4 (Busy Parent): photo, app screen, Apple payout dashboard &amp; quote</div></div>
         </div>
         <div class="disclaimer">Real member results vary and are not guaranteed. Verified assets supplied prior to broadcast.</div>
-        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; DO-IT-YOURSELF $997 FULL PAY OR 3 &times; $397 SPLIT-PAY</div></main>
+        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; $1,997 FULL PAY OR 3 &times; $797 SPLIT PAY</div></main>
           
         </section>
         <section class="slide theme-white" data-index="56" aria-label="Slide 56">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Member Proof: Full-Time 9-to-5 Worker Building On Weekends</h2>
@@ -1352,13 +1436,12 @@
           <div class="asset-frame slot-wide"><div class="asset-badge">S15 &middot; DASHBOARD &amp; QUOTE</div><div class="asset-title-sm">S15 · PLACEHOLDER – Verified Member #5 (9-to-5 Worker): photo, app screen, Apple payout dashboard &amp; quote</div></div>
         </div>
         <div class="disclaimer">Real member results vary and are not guaranteed. Verified assets supplied prior to broadcast.</div>
-        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; DO-IT-YOURSELF $997 FULL PAY OR 3 &times; $397 SPLIT-PAY</div></main>
+        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; $1,997 FULL PAY OR 3 &times; $797 SPLIT PAY</div></main>
           
         </section>
         <section class="slide theme-white" data-index="57" aria-label="Slide 57">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Member Proof: Retiree Who Thought Tech Was Past Them</h2>
@@ -1368,13 +1451,12 @@
           <div class="asset-frame slot-wide"><div class="asset-badge">S16 &middot; DASHBOARD &amp; QUOTE</div><div class="asset-title-sm">S16 · PLACEHOLDER – Verified Member #6 (Retiree / 60+ Beginner): photo, app screen, Apple payout dashboard &amp; quote</div></div>
         </div>
         <div class="disclaimer">Real member results vary and are not guaranteed. Verified assets supplied prior to broadcast.</div>
-        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; DO-IT-YOURSELF $997 FULL PAY OR 3 &times; $397 SPLIT-PAY</div></main>
+        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; $1,997 FULL PAY OR 3 &times; $797 SPLIT PAY</div></main>
           
         </section>
         <section class="slide theme-white" data-index="58" aria-label="Slide 58">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Member Proof: Complete Non-Technical First-Timer</h2>
@@ -1384,13 +1466,12 @@
           <div class="asset-frame slot-wide"><div class="asset-badge">S17 &middot; DASHBOARD &amp; QUOTE</div><div class="asset-title-sm">S17 · PLACEHOLDER – Verified Member #7 (Zero Prior Online Income): photo, app screen, Apple payout dashboard &amp; quote</div></div>
         </div>
         <div class="disclaimer">Real member results vary and are not guaranteed. Verified assets supplied prior to broadcast.</div>
-        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; DO-IT-YOURSELF $997 FULL PAY OR 3 &times; $397 SPLIT-PAY</div></main>
+        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; $1,997 FULL PAY OR 3 &times; $797 SPLIT PAY</div></main>
           
         </section>
         <section class="slide theme-white" data-index="59" aria-label="Slide 59">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Member Proof: International Publisher Collecting Global Payouts</h2>
@@ -1400,13 +1481,12 @@
           <div class="asset-frame slot-wide"><div class="asset-badge">S18 &middot; DASHBOARD &amp; QUOTE</div><div class="asset-title-sm">S18 · PLACEHOLDER – Verified Member #8 (International Publisher): photo, app screen, Apple payout dashboard &amp; quote</div></div>
         </div>
         <div class="disclaimer">Real member results vary and are not guaranteed. Verified assets supplied prior to broadcast.</div>
-        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; DO-IT-YOURSELF $997 FULL PAY OR 3 &times; $397 SPLIT-PAY</div></main>
+        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; $1,997 FULL PAY OR 3 &times; $797 SPLIT PAY</div></main>
           
         </section>
         <section class="slide theme-white" data-index="60" aria-label="Slide 60">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Inside The Private Community: Real Wins Every Single Week</h2>
@@ -1420,16 +1500,14 @@
         </section>
         <section class="slide theme-navy" data-index="61" aria-label="Slide 61">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main"><div class="center-stage"><div class="pill orange">LIVE MEMBER SPOTLIGHT</div><h2 class="h-sub-center">Live Member Spotlight: Welcome Marcus To The Call</h2><div class="asset-frame dark-asset"><div class="asset-badge">S20 &middot; LIVE MEMBER INTERVIEW PLACEHOLDER</div><div class="asset-title">S20 · PLACEHOLDER – Live-style member interview video / still frame (Adrian + Real Member Guest)</div></div></div></main>
           
         </section>
         <section class="slide theme-white" data-index="62" aria-label="Slide 62">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Inside Marcus&#x27;s First Utility App &amp; Real Results</h2>
@@ -1439,21 +1517,19 @@
           <div class="asset-frame slot-wide"><div class="asset-badge">S21 &middot; DASHBOARD &amp; QUOTE</div><div class="asset-title-sm">S21 · PLACEHOLDER – Guest Member (&#x27;Marcus&#x27; replacement): live utility app screen &amp; verified Apple Connect payout</div></div>
         </div>
         <div class="disclaimer">Real member results vary and are not guaranteed. Verified assets supplied prior to broadcast.</div>
-        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; DO-IT-YOURSELF $997 FULL PAY OR 3 &times; $397 SPLIT-PAY</div></main>
+        <div class="bottom-cta-strip">ENROLLMENT LIVE BELOW &middot; $1,997 FULL PAY OR 3 &times; $797 SPLIT PAY</div></main>
           
         </section>
         <section class="slide theme-navy" data-index="63" aria-label="Slide 63">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main"><div class="center-stage"><div class="pill orange">LIVE MEMBER SPOTLIGHT</div><h2 class="h-sub-center">Marcus&#x27;s Advice If You&#x27;re On The Fence Right Now</h2><p class="lead-center on-dark-sub">&ldquo;Between the 1-on-1 call, weekly clinics, $500 rebate, and 365-Day Guarantee, the only real risk is staying stuck.&rdquo;</p><div class="orange-band mt-md">Need Card Or Split-Pay Help? Book A 5-Min Enrollment Desk Call In Chat</div></div></main>
           
         </section>
         <section class="slide theme-navy" data-index="64" aria-label="Slide 64">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -1465,8 +1541,7 @@
         </section>
         <section class="slide theme-white" data-index="65" aria-label="Slide 65">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="kicker">LIVE Q&amp;A &middot; MAYA &amp; ADRIAN</div>
@@ -1476,8 +1551,7 @@
         </section>
         <section class="slide theme-white" data-index="66" aria-label="Slide 66">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="kicker">LIVE Q&amp;A &middot; MAYA &amp; ADRIAN</div>
@@ -1487,19 +1561,17 @@
         </section>
         <section class="slide theme-white" data-index="67" aria-label="Slide 67">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="kicker">LIVE Q&amp;A &middot; MAYA &amp; ADRIAN</div>
-        <h2 class="h-left">Q: Full Pay vs. 3 × $397 Split-Pay — And What If My Card Declines?</h2>
-        <div class="qa-answer"><strong>Identical instant access</strong> on both <strong>Do-It-Yourself $997 Full Pay</strong> (save $194 &middot; $497 net after rebate) and <strong>3 &times; $397 Split-Pay</strong> ($397 today). Done-For-You is <strong>$1,997 Full Pay</strong> or <strong>3 &times; $797 split-pay</strong>. Card flagged? Book a 5-min Enrollment Desk call.</div></main>
+        <h2 class="h-left">Q: Full Pay vs. 3 × $797 Split Pay — And What If My Card Declines?</h2>
+        <div class="qa-answer"><strong>Identical instant access</strong> on both <strong>$1,997 Full Pay</strong> (save $394 &middot; $1,497 net after rebate) and <strong>3 &times; $797 Split Pay</strong> ($797 today). Card flagged? Book a 5-min Enrollment Desk call.</div></main>
           
         </section>
         <section class="slide theme-white" data-index="68" aria-label="Slide 68">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="kicker">LIVE Q&amp;A &middot; MAYA &amp; ADRIAN</div>
@@ -1509,19 +1581,17 @@
         </section>
         <section class="slide theme-white" data-index="69" aria-label="Slide 69">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="kicker">LIVE Q&amp;A &middot; MAYA &amp; ADRIAN</div>
         <h2 class="h-left">Q: 365-Day Profit Guarantee, Free Partner Seat &amp; Optional $147 Vault</h2>
-        <div class="qa-answer"><strong>365-Day Profit Guarantee</strong> (100% refund + $500): bare minimum is publish 1 app + get 10 reviews &middot; one guarantee covering Do-It-Yourself and Done-For-You, Full Pay and Split-Pay &middot; <strong>Bonus #8</strong> includes a FREE spouse/partner login &middot; Checkout <strong>$147 ASO Vault</strong> is 100% optional.</div></main>
+        <div class="qa-answer"><strong>365-Day Profit Guarantee</strong> (100% refund + $500): bare minimum is publish 1 app + get 10 reviews &middot; one guarantee covering both payment options, Full Pay and Split Pay &middot; <strong>Bonus #8</strong> includes a FREE spouse/partner login &middot; Checkout <strong>$147 ASO Vault</strong> is 100% optional.</div></main>
           
         </section>
         <section class="slide theme-navy" data-index="70" aria-label="Slide 70">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -1532,8 +1602,7 @@
         </section>
         <section class="slide theme-white" data-index="71" aria-label="Slide 71">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center-sm">Your Life In Weeks</h2>
@@ -1550,8 +1619,7 @@
         </section>
         <section class="slide theme-navy" data-index="72" aria-label="Slide 72">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -1562,54 +1630,64 @@
         </section>
         <section class="slide theme-navy" data-index="73" aria-label="Slide 73">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
-          <div class="pill orange">OPTIONAL UPGRADE &middot; STRICTLY LIMITED</div>
-          <h2 class="h-sub-center">Want Us To Build &amp; Submit Your First App For You?</h2>
-          <div class="dfy-price-tag">DONE-FOR-YOU LAUNCH TIER &middot; $1,997 FULL PAY</div><div class="dfy-split-note">or 3 &times; $797 split-pay &middot; $1,000 more than Do-It-Yourself</div>
-          <p class="lead-center on-dark-sub">Our senior publishing team selects your Quiet Pocket niche, builds App #1, wires StoreKit, designs your screenshots, and submits directly to Apple for you.</p>
-          <div class="dfy-first10">ONLY FOR THE FIRST 10 BUYERS</div>
-          <p class="lead-center on-dark-sub" style="font-size:17px">Covered by the same 365-Day Profit Guarantee as the Do-It-Yourself path.</p>
+          <div class="pill orange">TWO WAYS TO JOIN &middot; IDENTICAL INSTANT ACCESS</div>
+          <h2 class="h-sub-center">Join 7 Figure Society: $1,997 Full Pay Or 3 × $797 Split Pay</h2>
+          <div class="offer-duo">
+            <div class="offer-duo-card featured">
+              <span>FULL PAY &middot; BEST VALUE &middot; SAVE $394</span>
+              <strong>$1,997</strong>
+              <em>One-time &middot; $1,497 net after $500 Fast Start Rebate</em>
+            </div>
+            <div class="offer-duo-or">or</div>
+            <div class="offer-duo-card">
+              <span>SPLIT PAY &middot; 3 MONTHLY PAYMENTS</span>
+              <strong>3 &times; $797</strong>
+              <em>$797 today &middot; $2,391 total</em>
+            </div>
+          </div>
+          <p class="lead-center on-dark-sub">Either way, you get the complete 7 Figure Society system, all 8 session bonuses, and your $500 Fast Start Rebate.</p>
+          <p class="lead-center on-dark-sub" style="font-size:17px">Both payment options are covered by the same 365-Day Profit Guarantee &mdash; 100% refund + $500.</p>
         </div></main>
           
         </section>
         <section class="slide theme-white" data-index="74" aria-label="Slide 74">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
-        <h2 class="h-top-center">Choose Your Path: Core Program vs. Done-For-You Launch</h2>
+        <h2 class="h-top-center">Choose How You Pay: Full Pay Or Split Pay</h2>
         <div class="two-cols">
-          <div class="col-clean">
-            <div class="c-tag">DO-IT-YOURSELF &middot; 7FS CORE PROGRAM</div>
-            <div class="c-title">$997 Full Pay &middot; or 3 &times; $397</div>
+          <div class="col-clean win-col">
+            <div class="c-tag orange-txt">FULL PAY &middot; BEST VALUE &middot; SAVE $394</div>
+            <div class="c-title">$1,997 Full Pay</div>
             <ul class="clean-ul">
+              <li>One payment &middot; $1,497 net after $500 Fast Start Rebate</li>
               <li>12-Mo Society App Engine + 6-Module Curriculum</li>
               <li>1-on-1 Niche Call + 52 Weekly Clinics</li>
               <li>All 8 Bonuses + $500 Rebate + 365-Day Guarantee</li>
             </ul>
           </div>
-          <div class="col-clean win-col">
-            <div class="c-tag orange-txt">OPTIONAL DONE-FOR-YOU LAUNCH TIER</div>
-            <div class="c-title">$1,997 Full Pay &middot; or 3 &times; $797</div>
+          <div class="col-clean">
+            <div class="c-tag">SPLIT PAY &middot; 3 MONTHLY PAYMENTS</div>
+            <div class="c-title">3 &times; $797 Split Pay</div>
             <ul class="clean-ul">
-              <li>Everything Inside 7FS Core Program</li>
-              <li><strong>PLUS:</strong> Our Senior Team Builds &amp; Submits App #1 For You</li>
-              <li><strong>Only For The First 10 Buyers</strong></li>
+              <li>$797 today, then Day 30 &amp; Day 60 &middot; $2,391 total</li>
+              <li>12-Mo Society App Engine + 6-Module Curriculum</li>
+              <li>1-on-1 Niche Call + 52 Weekly Clinics</li>
+              <li>All 8 Bonuses + $500 Rebate + 365-Day Guarantee</li>
             </ul>
           </div>
         </div>
-        <p class="lead-center" style="margin:20px auto 0;max-width:1000px;text-align:center;white-space:nowrap">One 365-Day Profit Guarantee covers both paths &mdash; bare minimum: publish 1 app and get 10 reviews.</p></main>
+        <p class="lead-center" style="margin:20px auto 0;max-width:1000px;text-align:center;white-space:nowrap">Identical instant access either way &mdash; one 365-Day Profit Guarantee covers Full Pay and Split Pay.</p></main>
           
         </section>
         <section class="slide theme-navy" data-index="75" aria-label="Slide 75">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
@@ -1622,8 +1700,7 @@
         </section>
         <section class="slide theme-white" data-index="76" aria-label="Slide 76">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Your Next 48 Hours Start The Moment You Click</h2>
@@ -1636,8 +1713,7 @@
         </section>
         <section class="slide theme-white" data-index="77" aria-label="Slide 77">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <h2 class="h-top-center">Everything Included: $23,285 Value · Protected For 365 Days</h2>
@@ -1652,28 +1728,24 @@
             </ul>
           </div>
           <div class="dec-col">
-            <div class="dec-row dark-dec"><span>DO-IT-YOURSELF &middot; BEST VALUE &middot; SAVE $194</span><strong>$997 Full Pay</strong><em>$497 net after $500 rebate</em></div>
-            <div class="dec-row"><span>FLEXIBLE</span><strong>3 &times; $397 Split-Pay</strong><em>$397 today &middot; $1,191 total</em></div>
-            <div class="dec-row orange-dec"><span>DONE-FOR-YOU &middot; FIRST 10 BUYERS ONLY</span><strong>$1,997 Full Pay</strong><em>or 3 &times; $797 split-pay</em></div>
+            <div class="dec-row orange-dec"><span>FULL PAY &middot; BEST VALUE &middot; SAVE $394</span><strong>$1,997 Full Pay</strong><em>$1,497 net after $500 rebate</em></div>
+            <div class="dec-row"><span>SPLIT PAY &middot; 3 MONTHLY PAYMENTS</span><strong>3 &times; $797 Split Pay</strong><em>$797 today &middot; $2,391 total</em></div>
           </div>
         </div></main>
           
         </section>
         <section class="slide theme-navy" data-index="78" aria-label="Slide 78">
           <header class="slide-chrome">
-            <span class="brand-mark">7FS</span>
-            <span class="brand-wordmark">7 FIGURE SOCIETY</span>
+            <img class="brand-logo" src="7fs-logo-hires.png" alt="7 Figure Society" width="1600" height="320" />
           </header>
           <main class="slide-main">
         <div class="center-stage">
           <div class="pill orange">LAST CALL &middot; ENROLLMENT CLOSING</div>
           <h2 class="h-hero">Claim Your 7 Figure Society Seat Now</h2>
           <div class="final-strip">
-            <div><strong>Do-It-Yourself $997 Full Pay</strong><span>Save $194</span></div>
+            <div><strong>$1,997 Full Pay</strong><span>Best Value &middot; Save $394</span></div>
             <div class="f-div"></div>
-            <div><strong>3 &times; $397 Split-Pay</strong><span>$397 Today &middot; $1,191 Total</span></div>
-            <div class="f-div"></div>
-            <div><strong>Done-For-You $1,997 Full Pay</strong><span>or 3 &times; $797 split-pay</span></div>
+            <div><strong>3 &times; $797 Split Pay</strong><span>$797 Today &middot; $2,391 Total</span></div>
           </div>
           <div class="orange-band big-cta">CLICK THE ENROLLMENT BUTTON BELOW &mdash; ALL 8 BONUSES ACTIVE</div>
           <p class="hero-foot">7 Figure Society &middot; Hosted By Adrian Faris &amp; Maya &middot; $500 Fast Start Rebate &amp; 365-Day Profit Guarantee</p>
@@ -1706,7 +1778,7 @@
   </div>
 
   <script>
-    const SLIDES_DATA = [{"num": 1, "timestamp": "00:00 – 01:05", "sync_badge": "", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "How Everyday Non-Technical People Are Collecting Recurring Monthly Payouts Directly From Apple — Without Coding or Paid Ads", "placeholder": "", "chat_sync": "", "script": "**[MAYA — CO-HOST / MODERATOR | 00:00 – 00:55]:**\n\"Hey everyone, welcome in! I'm Maya, your host and moderator here at **7 Figure Society**, and I can see the room filling up from all over the world. *[OPTIONAL SWAP FOR PARTNER/BUYER TRAFFIC: 'Special welcome to everyone coming over from [Partner / Community Name] — you are in the exact right place today.']*\"\n\n\"Silence your phone for the next ninety minutes because what you're about to see is genuinely different. Today we're pulling back the curtain on how everyday non-technical people — with zero coding skills, zero ad spend, and zero showing their face on camera — are publishing simple AI utility apps to the Apple App Store for recurring monthly income. You'll also meet one of our real members live on this call and watch a brand-new subscription app get built from scratch right before your eyes.\"\n\n\"Walking us through every step is the founder of **7 Figure Society** — **Adrian Faris**. Adrian, are you on the line with us? Can everyone hear him?\"\n\n**[ADRIAN FARIS — LIVE MIC HANDOFF | 00:55 – 01:05]:**\n\"Loud and clear, thanks Maya! Good to be here everyone. Before I tell you a single thing about my story or teach a single strategy, I want to start by showing you real Apple payout dashboards so you know you're learning from someone actually doing this.\"", "theme": "navy"}, {"num": 2, "timestamp": "01:05 – 01:35", "sync_badge": "HOST PROOF #1 (<2 MIN)", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Where It Started: My Very First Apple App Store Payout", "placeholder": "S01 · PLACEHOLDER – Adrian first small Apple App Store payout screenshot", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"This is where it started for me — my very first tiny payout from Apple. Not a screenshot of a rented jet, not some overnight lottery ticket. Just proof that a single, simple utility app built without a coding degree can trigger an automatic monthly deposit straight from Apple.\"", "theme": "white"}, {"num": 3, "timestamp": "01:35 – 02:05", "sync_badge": "HOST PROOF #2", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Recent Monthly Proceeds — Apple App Store Connect", "placeholder": "S02 · PLACEHOLDER – Adrian Apple App Store Connect payout dashboard, Dec 2026", "chat_sync": "**[CHAT DROP #1 at 01:30]** — Welcome + *PawPulse* live build teaser.", "script": "**[ADRIAN FARIS]:**\n\"And here's what that same simple model looks like after stacking multiple utility apps under one Apple Developer account. You're looking at real Apple App Store Connect proceeds — recurring monthly subscribers renewing automatically through Face ID, with zero paid ad spend.\"", "theme": "white"}, {"num": 4, "timestamp": "02:05 – 02:30", "sync_badge": "HOST PROOF #3", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Direct Bank Deposits — Straight From Apple Every Month", "placeholder": "S03 · PLACEHOLDER – Adrian Apple direct-deposit bank payout notifications & multi-month history", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"No chasing client invoices, no shipping boxes, no ad account bans. Apple collects the subscription through the customer's iPhone and sends the payout straight to your bank account every month across 175+ countries.\"", "theme": "white"}, {"num": 5, "timestamp": "02:30 – 03:15", "sync_badge": "DOLLAR PROMISE", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "What We're Breaking Down Today: $1,000 – $5,000 Every Day In Recurring Income From Apple", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"So here is our goal for the next ninety minutes: I'm going to show you the exact blueprint behind how top publishers build a portfolio of boring, useful iOS utility apps targeting **$1,000 to $5,000 every day in recurring income directly from Apple** — without writing code or running paid ads. Of course, results are not typical and depend on your niche, consistency, and execution — so I'm going to show you the honest math, zero hype, and build a working app live so you can judge it for yourself.\"", "theme": "navy"}, {"num": 6, "timestamp": "03:15 – 04:00", "sync_badge": "CHARITY / GIVING-BACK FRAME", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Why We Share This Playbook — And Every Seat Gives Back", "placeholder": "S04 · PLACEHOLDER – Adrian / 7 Figure Society giving-back or charity partner photo | S05 · CONFIRMATION – Exact charity partner name & per-enrollment giving-back allocation", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"People always ask me, 'Adrian, if utility apps work so well, why teach it?' Two reasons. First, the App Store has 1.4 billion active iPhones across thousands of micro-niches — none of us will ever run out of room. Second, part of why we built **7 Figure Society** is to fund real-world impact: a portion of every enrollment goes directly toward our giving-back initiative supporting youth technology access. When our members win, our community gives back.\"", "theme": "white"}, {"num": 7, "timestamp": "04:00 – 04:45", "sync_badge": "EARLY MEMBER GUEST INTRO", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Later Today, Meet Marcus — A Former Logistics Supervisor Who Published Without Writing A Line Of Code", "placeholder": "S06 · PLACEHOLDER – Real Member Guest ('Marcus' replacement): photo, live app screen & Apple payout dashboard", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And you don't just have to take my word for it. Later on this session, I'm bringing one of our actual 7 Figure Society members — Marcus — live on the call with us. Marcus came from a logistics-supervisor background with zero tech experience, published his first utility app part-time, and he's going to walk you through his real experience and answer your questions live.\"", "theme": "white"}, {"num": 8, "timestamp": "04:45 – 05:25", "sync_badge": "EARLY MEMBER PROOF", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Real Everyday Publishers — Not Silicon Valley Engineers", "placeholder": "S07 · PLACEHOLDER – Verified Member #1: photo, published utility app screen & Apple Connect payout", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here's another quick example before we kick off our live build — one of our members who had never built an app or run an online business before joining, now running a clean utility app on Apple's App Store. Results vary, of course, and it takes real execution, which is why I'm going to show you the exact work live.\"", "theme": "white"}, {"num": 9, "timestamp": "05:25 – 06:30", "sync_badge": "LIVE PAWPULSE BUILD KICKOFF", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Live Right Now: Kicking Off Our Brand-New Subscription App — PawPulse", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Right now, let's put our money where our mouth is. I'm opening the Society App Engine and typing in twelve plain-English answers for a brand-new everyday utility app called *PawPulse* — a daily pet-care and vet medication tracker for dog and cat owners priced at $6.99 a month or $49.99 a year. I'm hitting 'Build' right now. You'll see *PawPulse* compiling in the background as we go through today's training, and at minute thirty-four we'll open the finished app live on an iOS simulator.\"", "theme": "navy"}, {"num": 10, "timestamp": "06:30 – 07:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "Who Is Adrian Faris?", "placeholder": "S08 · PLACEHOLDER – Candid grounded photo of Adrian Faris at Austin, TX desk setup", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Quickly, so you know who's talking to you: I'm Adrian Faris, based in Austin, Texas. I wasn't born a software engineer. I spent years as an operations analyst staring at spreadsheets, unit economics, and broken supply chains — which gave me a very low tolerance for hype and a very high appreciation for simple, recurring math.\"", "theme": "white"}, {"num": 11, "timestamp": "07:30 – 08:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "The Online Business Models That Burned Me First", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Before I ever published a single utility app, I walked through the same online-business graveyard a lot of you know too well. Dropshipping where ad costs ate every margin. Amazon FBA where cash stayed trapped in boxes. And a small agency where I traded one boss for five.\"", "theme": "white"}, {"num": 12, "timestamp": "08:30 – 09:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "The -$9,500 Lesson I Will Never Forget", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"The lowest point was wiring nine thousand five hundred dollars into an 'automated e-commerce' program that promised passive income and left me with debt, stalled inventory, and zero real assets. If you've ever been burned by a shiny online promise, I know exactly how that pit in your stomach feels.\"", "theme": "navy"}, {"num": 13, "timestamp": "09:30 – 10:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "One Glance At My iPhone Subscriptions Screen Changed Everything", "placeholder": "", "chat_sync": "**[CHAT DROP #2 at 10:00]** — Engagement prompt on ad-dependent business fatigue.", "script": "**[ADRIAN FARIS]:**\n\"Then one Sunday evening I opened Settings -> Subscriptions on my own iPhone. I was quietly paying $4.99, $6.99, $9.99 every single month for boring little utility apps — a white noise timer, a receipt scanner, a pet reminder — and I had never seen a single ad for any of them. I had searched Apple's App Store, tapped Get, and subscribed with Face ID.\"", "theme": "white"}, {"num": 14, "timestamp": "10:30 – 11:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "1.4 Billion Active iPhones. Zero Paid Ads Required.", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Think about that shelf space. Over 1.4 billion active iPhones across 175 countries, every single one already connected to Face ID billing. People open the App Store specifically looking for a solution to a daily problem.\"", "theme": "navy"}, {"num": 15, "timestamp": "11:30 – 12:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "Why Everyday People Used To Be Locked Out", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"For ten years, that entire shelf was locked behind a brick wall. If you wanted an iOS app, agencies quoted fifteen to forty thousand dollars and six to nine months of engineering — before you even knew if anyone would download it.\"", "theme": "white"}, {"num": 16, "timestamp": "12:30 – 13:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "AI Just Demolished The Engineering Wall", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"In 2025 and 2026, structured AI coding workflows tore that wall flat to the ground. Today, plain-English prompts compile clean, native iOS utility apps in hours instead of months — without hiring an agency or touching Swift.\"", "theme": "white"}, {"num": 17, "timestamp": "13:30 – 14:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "Boring Utility Micro-Apps Beat Flashy Startups Every Time", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And here's the secret most people miss: you don't want to build the next Instagram. You want boring, single-purpose utility micro-apps that solve one recurring daily headache — because boring utilities keep subscribers renewing month after month.\"", "theme": "white"}, {"num": 18, "timestamp": "14:30 – 15:30", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Pillar 1: Plain-English AI App Creation", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Let's walk through the three core pillars that make this repeatable for complete beginners. Pillar One is Plain-English AI App Creation — how you go from an idea to a clean, submission-ready iOS app without writing code.\"", "theme": "navy"}, {"num": 19, "timestamp": "15:30 – 16:45", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Why Random ChatGPT Prompts Fail — And Structured Engines Win", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"If you just open a general chatbot and type 'build me an iPhone app,' you'll get broken code and an instant Apple rejection. That's why we built a structured 12-prompt workflow with pre-tested iOS screens and native Apple StoreKit billing baked in from step one.\"", "theme": "white"}, {"num": 20, "timestamp": "16:45 – 18:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "The 4 Screens Every High-Converting Utility App Needs", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Every winning utility micro-app follows the same four-screen anatomy: a fast 3-screen onboarding, one clean daily action screen, a smart local push reminder that brings users back, and a transparent 7-day trial subscription paywall.\"", "theme": "white"}, {"num": 21, "timestamp": "18:00 – 19:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Does Apple Approve AI-Built Utility Apps?", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Let's kill the biggest myth right now: Apple does not ban AI-assisted code. Apple rejects spammy copycat junk. When your app solves a real problem cleanly with transparent subscription terms, it passes Apple Review.\"", "theme": "white"}, {"num": 22, "timestamp": "19:00 – 20:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "No Mac? No iPhone? Run Everything In The Cloud.", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And you don't need to buy an expensive MacBook. Our cloud build pipeline compiles and signs your iOS build remotely from any regular Windows PC or laptop at your kitchen table.\"", "theme": "white"}, {"num": 23, "timestamp": "20:00 – 21:00", "sync_badge": "MID-TRAINING PROOF", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "What One Simple Utility App Can Look Like Inside App Store Connect", "placeholder": "S09 · PLACEHOLDER – Single utility app App Store Connect analytics & recurring revenue chart", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here's what a single focused utility app looks like once it's live and picking up organic downloads — steady, predictable recurring renewals without running a single paid ad.\"", "theme": "white"}, {"num": 24, "timestamp": "21:00 – 22:00", "sync_badge": "PAWPULSE BUILD CHECK #1", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Live Check-In: PawPulse Screens & Database Are Compiled", "placeholder": "", "chat_sync": "**[CHAT DROP #3 at 21:30]** — *PawPulse* live build check-in #1 (screens compiled!).", "script": "**[ADRIAN FARIS]:**\n\"Quick live check-in on *PawPulse* running in the background: our 12 prompts are processed, the onboarding screens and daily medication database are already compiled, and the engine is now wiring the native Apple StoreKit paywall. We're right on schedule.\"", "theme": "navy"}, {"num": 25, "timestamp": "22:00 – 23:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Pillar 2: Apple App Store Organic Discovery", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Pillar Two is how your app gets found without spending a dime on Meta or TikTok ads: Apple App Store Organic Discovery.\"", "theme": "navy"}, {"num": 26, "timestamp": "23:00 – 24:30", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Interrupting Cold Scrollers vs. Capturing Active Search Intent", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"With social ads, you pay to interrupt cold scrollers watching memes and pray they pull out a credit card. Inside the App Store, someone literally types 'dog med reminder' because they need help today — and subscribes with two taps of Face ID.\"", "theme": "white"}, {"num": 27, "timestamp": "24:30 – 26:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "The 'Quiet Pocket' Formula: High Demand + Weak Competitors", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"We never compete with billion-dollar companies. We look for 'Quiet Pockets' — everyday habits with steady App Store search volume where the top five apps look like they were designed in 2016 and have 3-star reviews.\"", "theme": "white"}, {"num": 28, "timestamp": "26:00 – 27:30", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Conservative Subscription Math: Small Numbers Compound Quietly", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Look at how conservative the math is — purely illustrative, not a guarantee: just one hundred subscribers at $6.99 a month is roughly $594 a month net after Apple's 15% Small Business Program fee. Five hundred subscribers is nearly three thousand dollars a month. You don't need millions of downloads.\"", "theme": "white"}, {"num": 29, "timestamp": "27:30 – 28:30", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Pillar 3: Multi-App Portfolio Compounding", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Which brings us to Pillar Three — the real wealth builder: Multi-App Portfolio Compounding.\"", "theme": "navy"}, {"num": 30, "timestamp": "28:30 – 30:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "One Apple Account. Multiple Quiet Income Streams.", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Instead of betting your entire income on one ad account or one lucky hit, your single $99-a-year Apple Developer account can hold three, five, or ten focused utility apps across completely unrelated niches.\"", "theme": "white"}, {"num": 31, "timestamp": "30:00 – 31:30", "sync_badge": "PORTFOLIO PROOF #1", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Member Portfolio Spotlight: Stacking Simple Utility Apps", "placeholder": "S10 · PLACEHOLDER – Verified Member #2: photo, multi-app portfolio Apple Connect dashboard & quote", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here's what portfolio compounding looks like in real life — one of our publishers who started with a single simple utility app, learned the workflow once, and repeated it across multiple quiet niches.\"", "theme": "white"}, {"num": 32, "timestamp": "31:30 – 33:00", "sync_badge": "PORTFOLIO PROOF #2", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Member Spotlight: Starting Part-Time With Zero Tech Background", "placeholder": "S11 · PLACEHOLDER – Verified Member #3: photo, live iOS utility app screen & Apple payout dashboard", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And here's another member who built on evenings and weekends around a full-time schedule. Again, no coding background — just following the exact 12-prompt workflow and App Store optimization checklist.\"", "theme": "white"}, {"num": 33, "timestamp": "33:00 – 34:00", "sync_badge": "PAWPULSE BUILD CHECK #2", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Live Build Update: PawPulse Paywall Wired & Ready To Launch", "placeholder": "", "chat_sync": "**[CHAT DROP #4 at 33:30]** — *PawPulse* build complete! Launching live simulator next.", "script": "**[ADRIAN FARIS]:**\n\"Look at that notification right there — our *PawPulse* build is 100% complete! Onboarding, daily med schedule, vet vault, and native StoreKit paywall are all compiled. Let's open the live iOS simulator and inspect it together.\"", "theme": "navy"}, {"num": 34, "timestamp": "34:00 – 36:00", "sync_badge": "PAWPULSE LIVE REVEAL", "phase": "PHASE 4: LIVE PAWPULSE REVEAL & PAYWALL WALKTHROUGH", "headline": "Meet PawPulse — Built Live With Zero Hand-Written Code", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here it is live — *PawPulse*, built from scratch while we were talking. Clean native iOS typography, warm pet-care dashboard for Max the Golden Retriever, today's medication schedule, and upcoming vet visit card. Zero hand-written Swift code.\"", "theme": "white"}, {"num": 35, "timestamp": "36:00 – 37:30", "sync_badge": "", "phase": "PHASE 4: LIVE PAWPULSE REVEAL & PAYWALL WALKTHROUGH", "headline": "Core Daily Utility: Med Reminders, Vet Vault & Weight Log", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Look at why this keeps subscribers renewing: one-tap medication alerts trigger native iOS notifications, the vet vault stores rabies certificates and clinic notes, and the weight log builds a sticky weekly habit.\"", "theme": "white"}, {"num": 36, "timestamp": "37:30 – 39:15", "sync_badge": "", "phase": "PHASE 4: LIVE PAWPULSE REVEAL & PAYWALL WALKTHROUGH", "headline": "Native Apple StoreKit Paywall — $6.99/mo or $49.99/yr", "placeholder": "", "chat_sync": "**[CHAT DROP #5 at 38:00]** — Live reaction prompt: drop a '1' if you can see yourself building a utility app like PawPulse!", "script": "**[ADRIAN FARIS]:**\n\"And here's the monetization engine: our native Apple StoreKit paywall with a 7-day free trial, $6.99 monthly or $49.99 annual toggle, and Face ID checkout. Drop a '1' in the chat if seeing this live makes the whole model click for you!\"", "theme": "white"}, {"num": 37, "timestamp": "39:15 – 41:00", "sync_badge": "", "phase": "PHASE 4: LIVE PAWPULSE REVEAL & PAYWALL WALKTHROUGH", "headline": "App Store Connect Ready — Optimized For Organic Search", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Pair that finished app with a keyword-optimized title, clean benefit-led screenshots, and a polite 5-star review prompt triggered right after a user logs a medication — and you're ready to submit directly to Apple App Store Connect.\"", "theme": "white"}, {"num": 38, "timestamp": "41:00 – 42:15", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Two Paths From Here", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Now pause and ask yourself an honest question. You can take what you learned today and try to piece together prompts, StoreKit paywalls, ASO keywords, and Apple review guidelines by yourself over the next six months — or you can plug directly into the exact ecosystem we use every day.\"", "theme": "navy"}, {"num": 39, "timestamp": "42:15 – 43:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Introducing 7 Figure Society", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"That is why we created **7 Figure Society** — the complete AI App Publishing ecosystem built specifically for everyday non-technical people who want to publish recurring utility apps on the Apple App Store.\"", "theme": "navy"}, {"num": 40, "timestamp": "43:30 – 44:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core Pillar #1: The AI App Publishing Curriculum ($3,000 Value)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Inside Core Pillar One, you get our complete 6-module AI App Publishing Curriculum — short, click-by-click over-the-shoulder lessons covering niche discovery, 12-prompt creation, StoreKit paywalls, Apple review approval, organic ASO, and scaling. A $3,000 value on its own.\"", "theme": "white"}, {"num": 41, "timestamp": "44:30 – 45:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core Pillar #2: 12-Month Society App Engine Access ($5,000 Value)", "placeholder": "S12 · PLACEHOLDER – Society App Engine live software UI screenshot", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Core Pillar Two: twelve full months of access to the **Society App Engine** — the exact plain-English prompt-to-iOS builder you just watched create *PawPulse* live. Zero coding, cloud-compiled, StoreKit-ready. Easily a $5,000 value.\"", "theme": "white"}, {"num": 42, "timestamp": "45:30 – 46:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core Pillar #3: Private 1-on-1 Niche & Blueprint Call (Priceless)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Core Pillar Three removes the #1 beginner fear — 'What app should I build first?' Within forty-eight hours of joining, you get a private 60-minute 1-on-1 Niche & Blueprint Call with a senior publisher so you lock in a vetted Quiet Pocket niche right away.\"", "theme": "white"}, {"num": 43, "timestamp": "46:30 – 47:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core Pillars #4 & #5: Weekly Live Clinics + Private Community ($3,500 Value)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Plus Core Pillars Four and Five: fifty-two weekly live implementation clinics where you can share your screen and get live help, plus our private publisher community sharing keyword wins and Apple review tips every single day.\"", "theme": "white"}, {"num": 44, "timestamp": "47:30 – 48:15", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core System Subtotal: $11,500 In Proven Value", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Just the five core pillars alone add up to eleven thousand five hundred dollars in real-world value — less than half of what a single freelance agency charges to build one basic app. Obviously you're not paying eleven thousand five hundred, or ten thousand, or even five thousand today.\"", "theme": "white"}, {"num": 45, "timestamp": "48:15 – 49:45", "sync_badge": "EARLY PRICE REVEAL (48:15)", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Your Investment Today: Do-It-Yourself $997 Full Pay (Save $194) OR 3 × $397 Split-Pay", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"I'm going to show you the exact price right now — before we even open the enrollment button in a few minutes — because I respect your time. Joining **7 Figure Society** is just **$997 Full Pay** for the Do-It-Yourself path (which saves you $194 compared with split-pay) OR **3 monthly payments of $397** ($1,191 total). Both plans unlock identical instant access to everything. And hold on — before the button goes live, let me show you the eight session bonuses we're stacking on top for free.\"", "theme": "navy"}, {"num": 46, "timestamp": "49:45 – 50:45", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Bonus #1: The $500 Fast Start Rebate", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Bonus Number One is my favorite: the **$500 Fast Start Rebate**. Submit your first utility app within thirty days of joining and we literally send you five hundred dollars straight back — dropping your effective Do-It-Yourself Full Pay investment to just $497.\"", "theme": "navy"}, {"num": 47, "timestamp": "50:45 – 51:45", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Bonuses #2, #3 & #4: Launch Boost, 5-Star Engine & 100-Niche Vault ($4,494 Value)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"We're also including Bonuses Two, Three, and Four at zero extra cost: our App Store Spotlight Launch Boost ($2,000 value), the 5-Star Rating & Review Engine ($997 value), and our 2026 Vault of 100 Vetted Micro-App Niches ($1,497 value).\"", "theme": "white"}, {"num": 48, "timestamp": "51:45 – 52:45", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Bonuses #5, #6, #7 & #8: Retention, Scaling, Entity Briefing & Free Partner Pass ($6,791 Value)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Plus Bonuses Five through Eight: our Sticky Subscriber Retention Playbook, the Multi-App Portfolio Scaling System, a 1-on-1 Profit & Entity Protection Briefing, and a Free Partner Seat Pass so your spouse or business partner gets a second full login at $0 extra cost.\"", "theme": "white"}, {"num": 49, "timestamp": "52:45 – 54:00", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "The Complete 7 Figure Society Stack: $23,285 In Total Value", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Put it all together: $11,500 in Core System pillars plus $11,785 in session bonuses — **$23,285 in total value** — all yours today for $997 Full Pay on the Do-It-Yourself path, or three payments of $397. And in five seconds, the enrollment button is going live right below this video.\"", "theme": "white"}, {"num": 50, "timestamp": "54:00 – 55:30", "sync_badge": "PRIMARY OFFER DROP (54:00 / 3,240s)", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "ENROLLMENT IS LIVE — Claim Your 7 Figure Society Seat Now", "placeholder": "", "chat_sync": "**[CHAT DROP #6 at 54:00 — PINNED PRIMARY OFFER DROP]** ({{CHECKOUT_URL}})", "script": "**[ADRIAN FARIS]:**\n\"Enrollment is officially LIVE! You'll see the button right below this video and pinned in the chat. Click it now to choose **$997 Full Pay** for Do-It-Yourself (save $194 — just $497 net after your $500 Fast Start Rebate) or **3 × $397 Split-Pay** ($397 today) with identical instant access to all eight bonuses.\"", "theme": "navy"}, {"num": 51, "timestamp": "55:30 – 57:00", "sync_badge": "LIMITED-SPOTS SCARCITY", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "This Intake: We Are Welcoming 33 New Partners", "placeholder": "S13 · FILLED – Cohort cap confirmed: 33 partner spots", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Before anyone clicks, here's how we run this. Remember earlier, when I told you a portion of every enrollment goes back to our giving-back partner, [CHARITY PARTNER — WARREN TO CONFIRM]? That's why we don't call the people who join 'customers' — we call them partners. And for this intake, we're welcoming **33 new partners**. There's a practical reason for that number too: every partner gets a private 60-minute 1-on-1 Niche Selection Call with our senior publishers within forty-eight hours, plus live screen-share support on our weekly clinics. Once those 33 partner spots are filled, enrollment closes until the next intake.\"", "theme": "navy"}, {"num": 52, "timestamp": "57:00 – 58:15", "sync_badge": "PAYMENT SUPPORT RESCUE #1 (57:00)", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "Card Flagged Or Split-Pay Question? Talk To Our Enrollment Desk", "placeholder": "", "chat_sync": "**[CHAT DROP #7 at 57:00 — PAYMENT SUPPORT RESCUE #1]** ({{CALENDLY_SUPPORT_URL}})", "script": "**[ADRIAN FARIS]:**\n\"Quick heads-up if you're on the checkout page right now: sometimes banks trigger an automated fraud text on a $397, $997 or $1,997 charge. Just approve the text and retry — or if you need help splitting across two cards, click the Enrollment Desk link Maya just dropped in the chat for a quick 5-minute call. We'll hold your seat and all eight bonuses while we help.\"", "theme": "white"}, {"num": 53, "timestamp": "58:15 – 60:00", "sync_badge": "365-DAY PROFIT GUARANTEE", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "One Written 365-Day Profit Guarantee For Both Paths: 100% Refund + $500", "placeholder": "", "chat_sync": "**[CHAT DROP #8 at 59:00]** — Guarantee reveal + checkout reminder.", "script": "**[ADRIAN FARIS]:**\n\"And if a little voice in your head is still saying 'What if I try this and it doesn't work for me?' — I want to take 100% of that risk off your shoulders. Every partner, whether you build it yourself or choose our Done-For-You path later, is protected by the same written **365-Day Profit Guarantee**. Do the bare minimum within your first year — publish 1 app and get 10 reviews — and if your published app doesn't generate a profit, we refund 100% of every dollar you paid AND send you **$500 out of our own pocket** for your time.\"", "theme": "white"}, {"num": 54, "timestamp": "60:00 – 61:30", "sync_badge": "", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "The Bare Minimum: Publish 1 App + Get 10 Reviews", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And here's the bare minimum, in plain English: publish 1 app, and get 10 reviews on it, within your 365 days. That's it — two simple steps, the same for Do-It-Yourself and Done-For-You partners. No hidden hoops, no fine-print traps.\"", "theme": "white"}, {"num": 55, "timestamp": "61:30 – 62:20", "sync_badge": "RAPID PROOF WALL #1", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: Busy Parent Building During Nap Times & Evenings", "placeholder": "S14 · PLACEHOLDER – Verified Member #4 (Busy Parent): photo, app screen, Apple payout dashboard & quote", "chat_sync": "**[CHAT DROP #9 at 62:00]** — Bonus & cohort spot nudge.", "script": "**[ADRIAN FARIS]:**\n\"While seats are claiming right now, let me rapidly show you the variety of everyday backgrounds inside **7 Figure Society**. First, a busy parent building in short evening blocks around family life — no coding, simple utility app, steady monthly renewals.\"", "theme": "white"}, {"num": 56, "timestamp": "62:20 – 63:10", "sync_badge": "RAPID PROOF WALL #2", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: Full-Time 9-to-5 Worker Building On Weekends", "placeholder": "S15 · PLACEHOLDER – Verified Member #5 (9-to-5 Worker): photo, app screen, Apple payout dashboard & quote", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Next, a full-time 9-to-5 employee who never quit their job first — just put in four to six focused hours a week, launched App #1 inside thirty days, and claimed the $500 Fast Start Rebate.\"", "theme": "white"}, {"num": 57, "timestamp": "63:10 – 64:00", "sync_badge": "RAPID PROOF WALL #3", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: Retiree Who Thought Tech Was Past Them", "placeholder": "S16 · PLACEHOLDER – Verified Member #6 (Retiree / 60+ Beginner): photo, app screen, Apple payout dashboard & quote", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"I love this one — a retiree who genuinely thought modern technology had passed them by. With plain-English prompts and weekly clinics, they published a clean utility app in a niche they already knew by heart.\"", "theme": "white"}, {"num": 58, "timestamp": "64:00 – 64:50", "sync_badge": "RAPID PROOF WALL #4", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: Complete Non-Technical First-Timer", "placeholder": "S17 · PLACEHOLDER – Verified Member #7 (Zero Prior Online Income): photo, app screen, Apple payout dashboard & quote", "chat_sync": "**[CHAT DROP #10 at 64:30]** — 100-Niche Vault + $500 Rebate reminder.", "script": "**[ADRIAN FARIS]:**\n\"Another member who had zero prior online income — followed the 1-on-1 Niche Call, used the 100-Niche Vault, and saw their very first Apple App Store subscription payout hit their account.\"", "theme": "white"}, {"num": 59, "timestamp": "64:50 – 65:40", "sync_badge": "RAPID PROOF WALL #5", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: International Publisher Collecting Global Payouts", "placeholder": "S18 · PLACEHOLDER – Verified Member #8 (International Publisher): photo, app screen, Apple payout dashboard & quote", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And for everyone watching outside the US — here's an international publisher collecting direct bank payouts from Apple across 175+ countries.\"", "theme": "white"}, {"num": 60, "timestamp": "65:40 – 66:30", "sync_badge": "RAPID PROOF WALL #6", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Inside The Private Community: Real Wins Every Single Week", "placeholder": "S19 · PLACEHOLDER – Private 7 Figure Society community wins collage (6–8 real member chat/post screenshots)", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And this is what the private publisher community looks like every single week — real members posting their first Apple approvals, their first 5-star reviews, and their monthly payout milestones.\"", "theme": "white"}, {"num": 61, "timestamp": "66:30 – 69:00", "sync_badge": "LIVE-STYLE MEMBER INTERVIEW (PART 1)", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Live Member Spotlight: Welcome Marcus To The Call", "placeholder": "S20 · PLACEHOLDER – Live-style member interview video / still frame (Adrian + Real Member Guest)", "chat_sync": "**[CHAT DROP #11 at 67:00]** — Live member interview starting now! Drop your questions for Marcus.", "script": "**[ADRIAN FARIS]:**\n\"Now, just like I promised at the top of the hour, let's bring **Marcus** live on screen with us! Marcus, thanks for hopping on — tell everyone briefly what you were doing before 7 Figure Society and what almost stopped you from joining.\"\n\n**[MARCUS — REAL MEMBER GUEST PLACEHOLDER]:**\n\"Thanks Adrian! Before this I was working 50 hours a week as a logistics supervisor. I had zero coding skills and honestly I'd been burned by an online course two years earlier, so I was super skeptical. The thing that pushed me over the edge was seeing the live app build and knowing I'd get a 1-on-1 Niche Call within 48 hours so I wouldn't waste months guessing.\"", "theme": "navy"}, {"num": 62, "timestamp": "69:00 – 71:30", "sync_badge": "LIVE-STYLE MEMBER INTERVIEW (PART 2)", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Inside Marcus's First Utility App & Real Results", "placeholder": "S21 · PLACEHOLDER – Guest Member ('Marcus' replacement): live utility app screen & verified Apple Connect payout", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Tell everyone what your first thirty days actually looked like — how many hours a week did you put in, and what happened when Apple approved your app?\"\n\n**[MARCUS — REAL MEMBER GUEST PLACEHOLDER]:**\n\"I did about five hours a week — Saturday mornings and two evenings. My 1-on-1 call nailed down a quiet utility niche I never would have thought of on my own. Using the 12-prompt engine, I submitted within three weeks, claimed my $500 Fast Start Rebate, and when those first recurring Apple subscriptions started showing up without spending a dollar on ads, it completely changed how I look at my future.\"", "theme": "white"}, {"num": 63, "timestamp": "71:30 – 73:30", "sync_badge": "PAYMENT SUPPORT RESCUE #2 (73:00)", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Marcus's Advice If You're On The Fence Right Now", "placeholder": "", "chat_sync": "**[CHAT DROP #12 at 73:00 — PAYMENT SUPPORT RESCUE #2]** ({{CALENDLY_SUPPORT_URL}})", "script": "**[ADRIAN FARIS]:**\n\"Last question for you Marcus — what would you say to someone sitting in the room right now feeling nervous about pulling the trigger?\"\n\n**[MARCUS — REAL MEMBER GUEST PLACEHOLDER]:**\n\"Honestly? Don't wait another year hoping things magically change. Between the 1-on-1 call, the weekly clinics, the $500 rebate, and the 365-Day Guarantee, the only real risk is staying stuck. Just jump in, publish your first app, and get those 10 reviews.\"\n\n**[ADRIAN FARIS]:**\n\"Appreciate you hugely, Marcus! And reminder everyone — if your card gets flagged or you want help with split-pay, grab a 5-minute Enrollment Desk slot in the chat right now.\"", "theme": "navy"}, {"num": 64, "timestamp": "73:30 – 74:30", "sync_badge": "TRIMMED Q&A OPENER (MAYA RETURNS)", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Live Q&A — Your Top Questions Answered Rapid-Fire", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Maya, I've been going nonstop — jump back in and hit me with the top questions coming through the chat right now so we can clear every single hurdle fast.\"\n\n**[MAYA — CO-HOST / MODERATOR]:**\n\"I'm right here, Adrian — the chat has been flying! Let's run through the five biggest questions people are asking right now so everyone can decide with total clarity.\"", "theme": "navy"}, {"num": 65, "timestamp": "74:30 – 75:45", "sync_badge": "", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: Zero Coding & Will Apple Really Approve AI-Built Apps?", "placeholder": "", "chat_sync": "**[CHAT DROP #13 at 75:00]** — Q&A CTA nudge #1 ({{CHECKOUT_URL}}).", "script": "**[MAYA]:** \"Top question from the chat: *'Do I truly need zero coding skills, and will Apple actually approve an AI-built app?'*\"\n\n**[ADRIAN]:** \"Zero coding — you watched *PawPulse* come together from 12 plain-English answers. And Apple reviews the finished utility, stability, and transparent subscription terms, not whether AI helped write the Swift. Our pre-submission checklist walks you cleanly through approval.\"", "theme": "white"}, {"num": 66, "timestamp": "75:45 – 77:00", "sync_badge": "", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: How Many Hours A Week — And Do I Need A Mac Or iPhone?", "placeholder": "", "chat_sync": "", "script": "**[MAYA]:** \"Next two coming in back-to-back: *'How many hours a week if I work full-time?'* and *'Do I need a Mac or iPhone?'*\"\n\n**[ADRIAN]:** \"Plan on four to six focused hours a week — short lessons built for busy schedules. And zero Mac needed: our cloud build pipeline compiles iOS builds remotely from any Windows PC or laptop.\"", "theme": "white"}, {"num": 67, "timestamp": "77:00 – 78:15", "sync_badge": "", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: Full Pay vs. 3 × $397 Split-Pay — And What If My Card Declines?", "placeholder": "", "chat_sync": "**[CHAT DROP #14 at 77:30]** — Q&A CTA nudge #2 (Full Pay vs Split-Pay + Enrollment Desk).", "script": "**[MAYA]:** \"A few folks on checkout are asking: *'What's the difference between Full Pay and the 3-payment split-pay, and what if my bank blocks the card?'*\"\n\n**[ADRIAN]:** \"Identical instant access on both — on the Do-It-Yourself path, Full Pay just saves you $194 right away. And if your bank sends a fraud check, approve the text or book a 5-minute Enrollment Desk call in the chat — we hold your seat and all eight bonuses.\"", "theme": "white"}, {"num": 68, "timestamp": "78:15 – 79:25", "sync_badge": "", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: Outside The US? Paid Ads? Any Hidden Costs?", "placeholder": "", "chat_sync": "", "script": "**[MAYA]:** \"Rapid-fire money & location check: *'Does this work outside the US, do I need ad spend, and are there hidden costs?'*\"\n\n**[ADRIAN]:** \"Works globally across 175+ Apple-supported countries via direct bank deposit. Zero paid ads required. And the only outside cost is Apple's standard $99-a-year Developer account — Society App Engine is included for twelve full months.\"", "theme": "white"}, {"num": 69, "timestamp": "79:25 – 80:30", "sync_badge": "MAYA WRAPS Q&A", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: 365-Day Profit Guarantee, Free Partner Seat & Optional $147 Vault", "placeholder": "", "chat_sync": "**[CHAT DROP #15 at 80:00]** — Q&A wrap + cohort spots running low.", "script": "**[MAYA]:** \"Last quick cluster before we wrap Q&A: *'Can my spouse join free, is the $147 checkout add-on required, and does the 365-Day Guarantee cover split-pay too?'*\"\n\n**[ADRIAN]:** \"Yes — Bonus #8 includes a free second login for your spouse or partner, the $147 ASO Vault add-on is 100% optional, and the 365-Day Profit Guarantee (100% refund + $500) covers Full Pay and Split-Pay identically — and it covers the Done-For-You path too. The bare minimum is the same for everyone: publish 1 app and get 10 reviews.\"\n\n**[MAYA]:** \"Awesome, thanks Adrian — I'm seeing a wave of new members rolling in right now, so I'll hand it back to you for the final stretch before we close out!\"", "theme": "white"}, {"num": 70, "timestamp": "80:30 – 81:30", "sync_badge": "EMOTIONAL URGENCY BEAT #1", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Thanks Maya — Before We Close, Pause And Look At One Chart", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Thanks Maya — welcome in to everyone who just locked in! Before we close out this room, I want to slow down for sixty seconds and show you one chart that changed how I make every single decision in my life. An eighty-year human life is only four thousand, one hundred and sixty weeks.\"", "theme": "navy"}, {"num": 71, "timestamp": "81:30 – 82:30", "sync_badge": "EMOTIONAL URGENCY BEAT #2 — LIFE IN WEEKS", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Your Life In Weeks", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Look at those little squares. Every single row is one year of your life. The dark rows at the top are already gone — we don't get a single one of them back. That bright orange square right there is today. The honest question isn't whether $397 or $997 feels comfortable right now. The honest question is: how many more rows of your life are you willing to trade for 'I'll think about it next year'?\"", "theme": "white"}, {"num": 72, "timestamp": "82:30 – 83:30", "sync_badge": "", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "365 Days From Today Will Arrive Either Way", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Fifty-two squares from now will arrive whether you click the button today or close this tab. You can either look back a year from today with live utility apps paying you monthly — or wish you had started tonight.\"", "theme": "navy"}, {"num": 73, "timestamp": "83:30 – 85:00", "sync_badge": "DONE-FOR-YOU TIER REVEAL", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Want Us To Build & Submit Your First App For You?", "placeholder": "S22 · FILLED – DFY price confirmed: $1,997 Full Pay (DFY seat cap: first 10 buyers)", "chat_sync": "**[CHAT DROP #16 at 84:00]** — Optional Done-For-You Launch Tier unlocked for fast-action takers!", "script": "**[ADRIAN FARIS]:**\n\"And for the small group of you who are thinking, 'Adrian, I love this model, I just have zero spare hours and want your senior team to build and submit my very first app for me' — we opened a **Done-For-You Launch Tier**, and it's only for the **first 10 buyers**. Our team researches your Quiet Pocket niche, builds App #1, wires the native paywall, creates your App Store screenshots, and submits it to Apple for you — available at **$1,997 Full Pay** — $1,000 more than the Do-It-Yourself path — or 3 × $797 split-pay. And yes, the Done-For-You path is covered by the same 365-Day Profit Guarantee.\"", "theme": "navy"}, {"num": 74, "timestamp": "85:00 – 86:30", "sync_badge": "", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Choose Your Path: Core Program vs. Done-For-You Launch", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here are both options side by side. With the Do-It-Yourself Core Program ($997 Full Pay or 3 × $397), you get everything — the curriculum, 12-month App Engine, 1-on-1 Niche Call, 52 weekly clinics, all eight bonuses, $500 Fast Start Rebate, and our 365-Day Profit Guarantee. Or, if you're one of the first 10 buyers and want our senior builders to launch App #1 for you, choose the Done-For-You Launch Tier. Either way, the same 365-Day Profit Guarantee has your back.\"", "theme": "white"}, {"num": 75, "timestamp": "86:30 – 87:30", "sync_badge": "LIMITED-SPOTS FINAL WARNING", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Only A Few Of Those 33 Partner Spots Left", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Quick check before we close: there are only a few of those 33 partner spots left for this intake. When they're gone, the enrollment button comes down so our senior team can deliver every single 1-on-1 Niche Call within forty-eight hours.\"", "theme": "navy"}, {"num": 76, "timestamp": "87:30 – 88:30", "sync_badge": "", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Your Next 48 Hours Start The Moment You Click", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here's what happens the second you click below: minutes from now your portal, Society App Engine, and all eight bonuses unlock. Within forty-eight hours you're on your private 1-on-1 Niche Call. And within thirty days you submit App #1 and collect your $500 Fast Start Rebate.\"", "theme": "white"}, {"num": 77, "timestamp": "88:30 – 89:15", "sync_badge": "", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Everything Included: $23,285 Value · Protected For 365 Days", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Everything is on the table: $23,285 in combined value, $997 Full Pay for Do-It-Yourself (saving $194) or 3 × $397 Split-Pay, or the Done-For-You Launch Tier at $1,997 Full Pay, $500 Fast Start Rebate, and our written 365-Day Profit Guarantee — 100% refund plus $500 out of our pocket.\"", "theme": "white"}, {"num": 78, "timestamp": "89:15 – 90:00", "sync_badge": "LAST CALL (89:45) & 90:00 CLOSE", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "LAST CALL — Claim Your 7 Figure Society Seat Now", "placeholder": "", "chat_sync": "**[CHAT DROP #17 at 89:45 — PINNED LAST CALL]** ({{CHECKOUT_URL}}) → 90:00 close.", "script": "**[ADRIAN FARIS]:**\n\"This is officially Last Call — click the button below right now to lock in your **7 Figure Society** seat, all eight session bonuses, your $500 Fast Start Rebate, and your 365-Day Profit Guarantee. Thank you for spending these ninety minutes with Maya and me — I'll see you inside on your 1-on-1 Niche Call!\"", "theme": "navy"}];
+    const SLIDES_DATA = [{"num": 1, "timestamp": "00:00 – 01:05", "sync_badge": "", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "How Everyday Non-Technical People Are Collecting Recurring Monthly Payouts Directly From Apple — Without Coding or Paid Ads", "placeholder": "", "chat_sync": "", "script": "**[MAYA — CO-HOST / MODERATOR | 00:00 – 00:55]:**\n\"Hey everyone, welcome in! I'm Maya, your host and moderator here at **7 Figure Society**, and I can see the room filling up from all over the world. *[OPTIONAL SWAP FOR PARTNER/BUYER TRAFFIC: 'Special welcome to everyone coming over from [Partner / Community Name] — you are in the exact right place today.']*\"\n\n\"Silence your phone for the next ninety minutes because what you're about to see is genuinely different. Today we're pulling back the curtain on how everyday non-technical people — with zero coding skills, zero ad spend, and zero showing their face on camera — are publishing simple AI utility apps to the Apple App Store for recurring monthly income. You'll also meet one of our real members live on this call and watch a brand-new subscription app get built from scratch right before your eyes.\"\n\n\"Walking us through every step is the founder of **7 Figure Society** — **Adrian Faris**. Adrian, are you on the line with us? Can everyone hear him?\"\n\n**[ADRIAN FARIS — LIVE MIC HANDOFF | 00:55 – 01:05]:**\n\"Loud and clear, thanks Maya! Good to be here everyone. Before I tell you a single thing about my story or teach a single strategy, I want to start by showing you real Apple payout dashboards so you know you're learning from someone actually doing this.\"", "theme": "navy"}, {"num": 2, "timestamp": "01:05 – 01:35", "sync_badge": "HOST PROOF #1 (<2 MIN)", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Where It Started: My Very First Apple App Store Payout", "placeholder": "S01 · PLACEHOLDER – Adrian first small Apple App Store payout screenshot", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"This is where it started for me — my very first tiny payout from Apple. Not a screenshot of a rented jet, not some overnight lottery ticket. Just proof that a single, simple utility app built without a coding degree can trigger an automatic monthly deposit straight from Apple.\"", "theme": "white"}, {"num": 3, "timestamp": "01:35 – 02:05", "sync_badge": "HOST PROOF #2", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Recent Monthly Proceeds — Apple App Store Connect", "placeholder": "S02 · PLACEHOLDER – Adrian Apple App Store Connect payout dashboard, Dec 2026", "chat_sync": "**[CHAT DROP #1 at 01:30]** — Welcome + *PawPulse* live build teaser.", "script": "**[ADRIAN FARIS]:**\n\"And here's what that same simple model looks like after stacking multiple utility apps under one Apple Developer account. You're looking at real Apple App Store Connect proceeds — recurring monthly subscribers renewing automatically through Face ID, with zero paid ad spend.\"", "theme": "white"}, {"num": 4, "timestamp": "02:05 – 02:30", "sync_badge": "HOST PROOF #3", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Direct Bank Deposits — Straight From Apple Every Month", "placeholder": "S03 · PLACEHOLDER – Adrian Apple direct-deposit bank payout notifications & multi-month history", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"No chasing client invoices, no shipping boxes, no ad account bans. Apple collects the subscription through the customer's iPhone and sends the payout straight to your bank account every month across 175+ countries.\"", "theme": "white"}, {"num": 5, "timestamp": "02:30 – 03:15", "sync_badge": "DOLLAR PROMISE", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "What We're Breaking Down Today: $1,000 – $5,000 Every Day In Recurring Income From Apple", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"So here is our goal for the next ninety minutes: I'm going to show you the exact blueprint behind how top publishers build a portfolio of boring, useful iOS utility apps targeting **$1,000 to $5,000 every day in recurring income directly from Apple** — without writing code or running paid ads. Of course, results are not typical and depend on your niche, consistency, and execution — so I'm going to show you the honest math, zero hype, and build a working app live so you can judge it for yourself.\"", "theme": "navy"}, {"num": 6, "timestamp": "03:15 – 04:00", "sync_badge": "CHARITY / GIVING-BACK FRAME", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Why We Share This Playbook — And Every Seat Gives Back", "placeholder": "S04 · PLACEHOLDER – Adrian / 7 Figure Society giving-back or charity partner photo | S05 · CONFIRMATION – Exact charity partner name & per-enrollment giving-back allocation", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"People always ask me, 'Adrian, if utility apps work so well, why teach it?' Two reasons. First, the App Store has 1.4 billion active iPhones across thousands of micro-niches — none of us will ever run out of room. Second, part of why we built **7 Figure Society** is to fund real-world impact: a portion of every enrollment goes directly toward our giving-back initiative supporting youth technology access. When our members win, our community gives back.\"", "theme": "white"}, {"num": 7, "timestamp": "04:00 – 04:45", "sync_badge": "EARLY MEMBER GUEST INTRO", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Later Today, Meet Marcus — A Former Logistics Supervisor Who Published Without Writing A Line Of Code", "placeholder": "S06 · PLACEHOLDER – Real Member Guest ('Marcus' replacement): photo, live app screen & Apple payout dashboard", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And you don't just have to take my word for it. Later on this session, I'm bringing one of our actual 7 Figure Society members — Marcus — live on the call with us. Marcus came from a logistics-supervisor background with zero tech experience, published his first utility app part-time, and he's going to walk you through his real experience and answer your questions live.\"", "theme": "white"}, {"num": 8, "timestamp": "04:45 – 05:25", "sync_badge": "EARLY MEMBER PROOF", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Real Everyday Publishers — Not Silicon Valley Engineers", "placeholder": "S07 · PLACEHOLDER – Verified Member #1: photo, published utility app screen & Apple Connect payout", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here's another quick example before we kick off our live build — one of our members who had never built an app or run an online business before joining, now running a clean utility app on Apple's App Store. Results vary, of course, and it takes real execution, which is why I'm going to show you the exact work live.\"", "theme": "white"}, {"num": 9, "timestamp": "05:25 – 06:30", "sync_badge": "LIVE PAWPULSE BUILD KICKOFF", "phase": "PHASE 1: COLD HOOK, HOST PAYOUT PROOF, CHARITY FRAME & EARLY GUEST INTRO", "headline": "Live Right Now: Kicking Off Our Brand-New Subscription App — PawPulse", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Right now, let's put our money where our mouth is. I'm opening the Society App Engine and typing in twelve plain-English answers for a brand-new everyday utility app called *PawPulse* — a daily pet-care and vet medication tracker for dog and cat owners priced at $6.99 a month or $49.99 a year. I'm hitting 'Build' right now. You'll see *PawPulse* compiling in the background as we go through today's training, and at minute thirty-four we'll open the finished app live on an iOS simulator.\"", "theme": "navy"}, {"num": 10, "timestamp": "06:30 – 07:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "Who Is Adrian Faris?", "placeholder": "S08 · PLACEHOLDER – Candid grounded photo of Adrian Faris at Austin, TX desk setup", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Quickly, so you know who's talking to you: I'm Adrian Faris, based in Austin, Texas. I wasn't born a software engineer. I spent years as an operations analyst staring at spreadsheets, unit economics, and broken supply chains — which gave me a very low tolerance for hype and a very high appreciation for simple, recurring math.\"", "theme": "white"}, {"num": 11, "timestamp": "07:30 – 08:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "The Online Business Models That Burned Me First", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Before I ever published a single utility app, I walked through the same online-business graveyard a lot of you know too well. Dropshipping where ad costs ate every margin. Amazon FBA where cash stayed trapped in boxes. And a small agency where I traded one boss for five.\"", "theme": "white"}, {"num": 12, "timestamp": "08:30 – 09:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "The -$9,500 Lesson I Will Never Forget", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"The lowest point was wiring nine thousand five hundred dollars into an 'automated e-commerce' program that promised passive income and left me with debt, stalled inventory, and zero real assets. If you've ever been burned by a shiny online promise, I know exactly how that pit in your stomach feels.\"", "theme": "navy"}, {"num": 13, "timestamp": "09:30 – 10:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "One Glance At My iPhone Subscriptions Screen Changed Everything", "placeholder": "", "chat_sync": "**[CHAT DROP #2 at 10:00]** — Engagement prompt on ad-dependent business fatigue.", "script": "**[ADRIAN FARIS]:**\n\"Then one Sunday evening I opened Settings -> Subscriptions on my own iPhone. I was quietly paying $4.99, $6.99, $9.99 every single month for boring little utility apps — a white noise timer, a receipt scanner, a pet reminder — and I had never seen a single ad for any of them. I had searched Apple's App Store, tapped Get, and subscribed with Face ID.\"", "theme": "white"}, {"num": 14, "timestamp": "10:30 – 11:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "1.4 Billion Active iPhones. Zero Paid Ads Required.", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Think about that shelf space. Over 1.4 billion active iPhones across 175 countries, every single one already connected to Face ID billing. People open the App Store specifically looking for a solution to a daily problem.\"", "theme": "navy"}, {"num": 15, "timestamp": "11:30 – 12:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "Why Everyday People Used To Be Locked Out", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"For ten years, that entire shelf was locked behind a brick wall. If you wanted an iOS app, agencies quoted fifteen to forty thousand dollars and six to nine months of engineering — before you even knew if anyone would download it.\"", "theme": "white"}, {"num": 16, "timestamp": "12:30 – 13:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "AI Just Demolished The Engineering Wall", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"In 2025 and 2026, structured AI coding workflows tore that wall flat to the ground. Today, plain-English prompts compile clean, native iOS utility apps in hours instead of months — without hiring an agency or touching Swift.\"", "theme": "white"}, {"num": 17, "timestamp": "13:30 – 14:30", "sync_badge": "", "phase": "PHASE 2: ADRIAN FARIS ORIGIN STORY & THE AI APP PUBLISHING SHIFT", "headline": "Boring Utility Micro-Apps Beat Flashy Startups Every Time", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And here's the secret most people miss: you don't want to build the next Instagram. You want boring, single-purpose utility micro-apps that solve one recurring daily headache — because boring utilities keep subscribers renewing month after month.\"", "theme": "white"}, {"num": 18, "timestamp": "14:30 – 15:30", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Pillar 1: Plain-English AI App Creation", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Let's walk through the three core pillars that make this repeatable for complete beginners. Pillar One is Plain-English AI App Creation — how you go from an idea to a clean, submission-ready iOS app without writing code.\"", "theme": "navy"}, {"num": 19, "timestamp": "15:30 – 16:45", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Why Random ChatGPT Prompts Fail — And Structured Engines Win", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"If you just open a general chatbot and type 'build me an iPhone app,' you'll get broken code and an instant Apple rejection. That's why we built a structured 12-prompt workflow with pre-tested iOS screens and native Apple StoreKit billing baked in from step one.\"", "theme": "white"}, {"num": 20, "timestamp": "16:45 – 18:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "The 4 Screens Every High-Converting Utility App Needs", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Every winning utility micro-app follows the same four-screen anatomy: a fast 3-screen onboarding, one clean daily action screen, a smart local push reminder that brings users back, and a transparent 7-day trial subscription paywall.\"", "theme": "white"}, {"num": 21, "timestamp": "18:00 – 19:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Does Apple Approve AI-Built Utility Apps?", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Let's kill the biggest myth right now: Apple does not ban AI-assisted code. Apple rejects spammy copycat junk. When your app solves a real problem cleanly with transparent subscription terms, it passes Apple Review.\"", "theme": "white"}, {"num": 22, "timestamp": "19:00 – 20:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "No Mac? No iPhone? Run Everything In The Cloud.", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And you don't need to buy an expensive MacBook. Our cloud build pipeline compiles and signs your iOS build remotely from any regular Windows PC or laptop at your kitchen table.\"", "theme": "white"}, {"num": 23, "timestamp": "20:00 – 21:00", "sync_badge": "MID-TRAINING PROOF", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "What One Simple Utility App Can Look Like Inside App Store Connect", "placeholder": "S09 · PLACEHOLDER – Single utility app App Store Connect analytics & recurring revenue chart", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here's what a single focused utility app looks like once it's live and picking up organic downloads — steady, predictable recurring renewals without running a single paid ad.\"", "theme": "white"}, {"num": 24, "timestamp": "21:00 – 22:00", "sync_badge": "PAWPULSE BUILD CHECK #1", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Live Check-In: PawPulse Screens & Database Are Compiled", "placeholder": "", "chat_sync": "**[CHAT DROP #3 at 21:30]** — *PawPulse* live build check-in #1 (screens compiled!).", "script": "**[ADRIAN FARIS]:**\n\"Quick live check-in on *PawPulse* running in the background: our 12 prompts are processed, the onboarding screens and daily medication database are already compiled, and the engine is now wiring the native Apple StoreKit paywall. We're right on schedule.\"", "theme": "navy"}, {"num": 25, "timestamp": "22:00 – 23:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Pillar 2: Apple App Store Organic Discovery", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Pillar Two is how your app gets found without spending a dime on Meta or TikTok ads: Apple App Store Organic Discovery.\"", "theme": "navy"}, {"num": 26, "timestamp": "23:00 – 24:30", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Interrupting Cold Scrollers vs. Capturing Active Search Intent", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"With social ads, you pay to interrupt cold scrollers watching memes and pray they pull out a credit card. Inside the App Store, someone literally types 'dog med reminder' because they need help today — and subscribes with two taps of Face ID.\"", "theme": "white"}, {"num": 27, "timestamp": "24:30 – 26:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "The 'Quiet Pocket' Formula: High Demand + Weak Competitors", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"We never compete with billion-dollar companies. We look for 'Quiet Pockets' — everyday habits with steady App Store search volume where the top five apps look like they were designed in 2016 and have 3-star reviews.\"", "theme": "white"}, {"num": 28, "timestamp": "26:00 – 27:30", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Conservative Subscription Math: Small Numbers Compound Quietly", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Look at how conservative the math is — purely illustrative, not a guarantee: just one hundred subscribers at $6.99 a month is roughly $594 a month net after Apple's 15% Small Business Program fee. Five hundred subscribers is nearly three thousand dollars a month. You don't need millions of downloads.\"", "theme": "white"}, {"num": 29, "timestamp": "27:30 – 28:30", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Pillar 3: Multi-App Portfolio Compounding", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Which brings us to Pillar Three — the real wealth builder: Multi-App Portfolio Compounding.\"", "theme": "navy"}, {"num": 30, "timestamp": "28:30 – 30:00", "sync_badge": "", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "One Apple Account. Multiple Quiet Income Streams.", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Instead of betting your entire income on one ad account or one lucky hit, your single $99-a-year Apple Developer account can hold three, five, or ten focused utility apps across completely unrelated niches.\"", "theme": "white"}, {"num": 31, "timestamp": "30:00 – 31:30", "sync_badge": "PORTFOLIO PROOF #1", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Member Portfolio Spotlight: Stacking Simple Utility Apps", "placeholder": "S10 · PLACEHOLDER – Verified Member #2: photo, multi-app portfolio Apple Connect dashboard & quote", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here's what portfolio compounding looks like in real life — one of our publishers who started with a single simple utility app, learned the workflow once, and repeated it across multiple quiet niches.\"", "theme": "white"}, {"num": 32, "timestamp": "31:30 – 33:00", "sync_badge": "PORTFOLIO PROOF #2", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Member Spotlight: Starting Part-Time With Zero Tech Background", "placeholder": "S11 · PLACEHOLDER – Verified Member #3: photo, live iOS utility app screen & Apple payout dashboard", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And here's another member who built on evenings and weekends around a full-time schedule. Again, no coding background — just following the exact 12-prompt workflow and App Store optimization checklist.\"", "theme": "white"}, {"num": 33, "timestamp": "33:00 – 34:00", "sync_badge": "PAWPULSE BUILD CHECK #2", "phase": "PHASE 3: THE 3 CORE PILLARS + RECURRING PAWPULSE LIVE BUILD CHECKS", "headline": "Live Build Update: PawPulse Paywall Wired & Ready To Launch", "placeholder": "", "chat_sync": "**[CHAT DROP #4 at 33:30]** — *PawPulse* build complete! Launching live simulator next.", "script": "**[ADRIAN FARIS]:**\n\"Look at that notification right there — our *PawPulse* build is 100% complete! Onboarding, daily med schedule, vet vault, and native StoreKit paywall are all compiled. Let's open the live iOS simulator and inspect it together.\"", "theme": "navy"}, {"num": 34, "timestamp": "34:00 – 36:00", "sync_badge": "PAWPULSE LIVE REVEAL", "phase": "PHASE 4: LIVE PAWPULSE REVEAL & PAYWALL WALKTHROUGH", "headline": "Meet PawPulse — Built Live With Zero Hand-Written Code", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here it is live — *PawPulse*, built from scratch while we were talking. Clean native iOS typography, warm pet-care dashboard for Max the Golden Retriever, today's medication schedule, and upcoming vet visit card. Zero hand-written Swift code.\"", "theme": "white"}, {"num": 35, "timestamp": "36:00 – 37:30", "sync_badge": "", "phase": "PHASE 4: LIVE PAWPULSE REVEAL & PAYWALL WALKTHROUGH", "headline": "Core Daily Utility: Med Reminders, Vet Vault & Weight Log", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Look at why this keeps subscribers renewing: one-tap medication alerts trigger native iOS notifications, the vet vault stores rabies certificates and clinic notes, and the weight log builds a sticky weekly habit.\"", "theme": "white"}, {"num": 36, "timestamp": "37:30 – 39:15", "sync_badge": "", "phase": "PHASE 4: LIVE PAWPULSE REVEAL & PAYWALL WALKTHROUGH", "headline": "Native Apple StoreKit Paywall — $6.99/mo or $49.99/yr", "placeholder": "", "chat_sync": "**[CHAT DROP #5 at 38:00]** — Live reaction prompt: drop a '1' if you can see yourself building a utility app like PawPulse!", "script": "**[ADRIAN FARIS]:**\n\"And here's the monetization engine: our native Apple StoreKit paywall with a 7-day free trial, $6.99 monthly or $49.99 annual toggle, and Face ID checkout. Drop a '1' in the chat if seeing this live makes the whole model click for you!\"", "theme": "white"}, {"num": 37, "timestamp": "39:15 – 41:00", "sync_badge": "", "phase": "PHASE 4: LIVE PAWPULSE REVEAL & PAYWALL WALKTHROUGH", "headline": "App Store Connect Ready — Optimized For Organic Search", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Pair that finished app with a keyword-optimized title, clean benefit-led screenshots, and a polite 5-star review prompt triggered right after a user logs a medication — and you're ready to submit directly to Apple App Store Connect.\"", "theme": "white"}, {"num": 38, "timestamp": "41:00 – 42:15", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Two Paths From Here", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Now pause and ask yourself an honest question. You can take what you learned today and try to piece together prompts, StoreKit paywalls, ASO keywords, and Apple review guidelines by yourself over the next six months — or you can plug directly into the exact ecosystem we use every day.\"", "theme": "navy"}, {"num": 39, "timestamp": "42:15 – 43:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Introducing 7 Figure Society", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"That is why we created **7 Figure Society** — the complete AI App Publishing ecosystem built specifically for everyday non-technical people who want to publish recurring utility apps on the Apple App Store.\"", "theme": "navy"}, {"num": 40, "timestamp": "43:30 – 44:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core Pillar #1: The AI App Publishing Curriculum ($3,000 Value)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Inside Core Pillar One, you get our complete 6-module AI App Publishing Curriculum — short, click-by-click over-the-shoulder lessons covering niche discovery, 12-prompt creation, StoreKit paywalls, Apple review approval, organic ASO, and scaling. A $3,000 value on its own.\"", "theme": "white"}, {"num": 41, "timestamp": "44:30 – 45:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core Pillar #2: 12-Month Society App Engine Access ($5,000 Value)", "placeholder": "S12 · PLACEHOLDER – Society App Engine live software UI screenshot", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Core Pillar Two: twelve full months of access to the **Society App Engine** — the exact plain-English prompt-to-iOS builder you just watched create *PawPulse* live. Zero coding, cloud-compiled, StoreKit-ready. Easily a $5,000 value.\"", "theme": "white"}, {"num": 42, "timestamp": "45:30 – 46:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core Pillar #3: Private 1-on-1 Niche & Blueprint Call (Priceless)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Core Pillar Three removes the #1 beginner fear — 'What app should I build first?' Within forty-eight hours of joining, you get a private 60-minute 1-on-1 Niche & Blueprint Call with a senior publisher so you lock in a vetted Quiet Pocket niche right away.\"", "theme": "white"}, {"num": 43, "timestamp": "46:30 – 47:30", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core Pillars #4 & #5: Weekly Live Clinics + Private Community ($3,500 Value)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Plus Core Pillars Four and Five: fifty-two weekly live implementation clinics where you can share your screen and get live help, plus our private publisher community sharing keyword wins and Apple review tips every single day.\"", "theme": "white"}, {"num": 44, "timestamp": "47:30 – 48:15", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Core System Subtotal: $11,500 In Proven Value", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Just the five core pillars alone add up to eleven thousand five hundred dollars in real-world value — less than half of what a single freelance agency charges to build one basic app. Obviously you're not paying eleven thousand five hundred, or ten thousand, or even five thousand today.\"", "theme": "white"}, {"num": 45, "timestamp": "48:15 – 49:45", "sync_badge": "EARLY PRICE REVEAL (48:15)", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Your Investment Today: $1,997 Full Pay (Save $394) OR 3 × $797 Split Pay", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"I'm going to show you the exact price right now — before we even open the enrollment button in a few minutes — because I respect your time. Joining **7 Figure Society** is just **$1,997 Full Pay** (which saves you $394 compared with split pay) OR **3 monthly payments of $797** ($2,391 total). Both plans unlock identical instant access to everything. And hold on — before the button goes live, let me show you the eight session bonuses we're stacking on top for free.\"", "theme": "navy"}, {"num": 46, "timestamp": "49:45 – 50:45", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Bonus #1: The $500 Fast Start Rebate", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Bonus Number One is my favorite: the **$500 Fast Start Rebate**. Submit your first utility app within thirty days of joining and we literally send you five hundred dollars straight back — dropping your effective Full Pay investment to just $1,497.\"", "theme": "navy"}, {"num": 47, "timestamp": "50:45 – 51:45", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Bonuses #2, #3 & #4: Launch Boost, 5-Star Engine & 100-Niche Vault ($4,494 Value)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"We're also including Bonuses Two, Three, and Four at zero extra cost: our App Store Spotlight Launch Boost ($2,000 value), the 5-Star Rating & Review Engine ($997 value), and our 2026 Vault of 100 Vetted Micro-App Niches ($1,497 value).\"", "theme": "white"}, {"num": 48, "timestamp": "51:45 – 52:45", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "Bonuses #5, #6, #7 & #8: Retention, Scaling, Entity Briefing & Free Partner Pass ($6,791 Value)", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Plus Bonuses Five through Eight: our Sticky Subscriber Retention Playbook, the Multi-App Portfolio Scaling System, a 1-on-1 Profit & Entity Protection Briefing, and a Free Partner Seat Pass so your spouse or business partner gets a second full login at $0 extra cost.\"", "theme": "white"}, {"num": 49, "timestamp": "52:45 – 54:00", "sync_badge": "", "phase": "PHASE 5: 7 FIGURE SOCIETY CORE SYSTEM, EARLY PRICE REVEAL (48:00) & VALUE STACK", "headline": "The Complete 7 Figure Society Stack: $23,285 In Total Value", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Put it all together: $11,500 in Core System pillars plus $11,785 in session bonuses — **$23,285 in total value** — all yours today for $1,997 Full Pay, or three payments of $797. And in five seconds, the enrollment button is going live right below this video.\"", "theme": "white"}, {"num": 50, "timestamp": "54:00 – 55:30", "sync_badge": "PRIMARY OFFER DROP (54:00 / 3,240s)", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "ENROLLMENT IS LIVE — Claim Your 7 Figure Society Seat Now", "placeholder": "", "chat_sync": "**[CHAT DROP #6 at 54:00 — PINNED PRIMARY OFFER DROP]** ({{CHECKOUT_URL}})", "script": "**[ADRIAN FARIS]:**\n\"Enrollment is officially LIVE! You'll see the button right below this video and pinned in the chat. Click it now to choose **$1,997 Full Pay** (save $394 — just $1,497 net after your $500 Fast Start Rebate) or **3 × $797 Split Pay** ($797 today) with identical instant access to all eight bonuses.\"", "theme": "navy"}, {"num": 51, "timestamp": "55:30 – 57:00", "sync_badge": "LIMITED-SPOTS SCARCITY", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "This Intake: We Are Welcoming 33 New Partners", "placeholder": "S13 · FILLED – Cohort cap confirmed: 33 partner spots", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Before anyone clicks, here's how we run this. Remember earlier, when I told you a portion of every enrollment goes back to our giving-back partner, [CHARITY PARTNER — WARREN TO CONFIRM]? That's why we don't call the people who join 'customers' — we call them partners. And for this intake, we're welcoming **33 new partners**. There's a practical reason for that number too: every partner gets a private 60-minute 1-on-1 Niche Selection Call with our senior publishers within forty-eight hours, plus live screen-share support on our weekly clinics. Once those 33 partner spots are filled, enrollment closes until the next intake.\"", "theme": "navy"}, {"num": 52, "timestamp": "57:00 – 58:15", "sync_badge": "PAYMENT SUPPORT RESCUE #1 (57:00)", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "Card Flagged Or Split-Pay Question? Talk To Our Enrollment Desk", "placeholder": "", "chat_sync": "**[CHAT DROP #7 at 57:00 — PAYMENT SUPPORT RESCUE #1]** ({{CALENDLY_SUPPORT_URL}})", "script": "**[ADRIAN FARIS]:**\n\"Quick heads-up if you're on the checkout page right now: sometimes banks trigger an automated fraud text on a $797 or $1,997 charge. Just approve the text and retry — or if you need help splitting across two cards, click the Enrollment Desk link Maya just dropped in the chat for a quick 5-minute call. We'll hold your seat and all eight bonuses while we help.\"", "theme": "white"}, {"num": 53, "timestamp": "58:15 – 60:00", "sync_badge": "365-DAY PROFIT GUARANTEE", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "One Written 365-Day Profit Guarantee For Both Paths: 100% Refund + $500", "placeholder": "", "chat_sync": "**[CHAT DROP #8 at 59:00]** — Guarantee reveal + checkout reminder.", "script": "**[ADRIAN FARIS]:**\n\"And if a little voice in your head is still saying 'What if I try this and it doesn't work for me?' — I want to take 100% of that risk off your shoulders. Every partner, whether you choose Full Pay or Split Pay, is protected by the same written **365-Day Profit Guarantee**. Do the bare minimum within your first year — publish 1 app and get 10 reviews — and if your published app doesn't generate a profit, we refund 100% of every dollar you paid AND send you **$500 out of our own pocket** for your time.\"", "theme": "white"}, {"num": 54, "timestamp": "60:00 – 61:30", "sync_badge": "", "phase": "PHASE 6: PRIMARY OFFER DROP (54:00), LIMITED-SPOTS SCARCITY & 365-DAY GUARANTEE", "headline": "The Bare Minimum: Publish 1 App + Get 10 Reviews", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And here's the bare minimum, in plain English: publish 1 app, and get 10 reviews on it, within your 365 days. That's it — two simple steps, the same for Full Pay and Split Pay members. No hidden hoops, no fine-print traps.\"", "theme": "white"}, {"num": 55, "timestamp": "61:30 – 62:20", "sync_badge": "RAPID PROOF WALL #1", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: Busy Parent Building During Nap Times & Evenings", "placeholder": "S14 · PLACEHOLDER – Verified Member #4 (Busy Parent): photo, app screen, Apple payout dashboard & quote", "chat_sync": "**[CHAT DROP #9 at 62:00]** — Bonus & cohort spot nudge.", "script": "**[ADRIAN FARIS]:**\n\"While seats are claiming right now, let me rapidly show you the variety of everyday backgrounds inside **7 Figure Society**. First, a busy parent building in short evening blocks around family life — no coding, simple utility app, steady monthly renewals.\"", "theme": "white"}, {"num": 56, "timestamp": "62:20 – 63:10", "sync_badge": "RAPID PROOF WALL #2", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: Full-Time 9-to-5 Worker Building On Weekends", "placeholder": "S15 · PLACEHOLDER – Verified Member #5 (9-to-5 Worker): photo, app screen, Apple payout dashboard & quote", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Next, a full-time 9-to-5 employee who never quit their job first — just put in four to six focused hours a week, launched App #1 inside thirty days, and claimed the $500 Fast Start Rebate.\"", "theme": "white"}, {"num": 57, "timestamp": "63:10 – 64:00", "sync_badge": "RAPID PROOF WALL #3", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: Retiree Who Thought Tech Was Past Them", "placeholder": "S16 · PLACEHOLDER – Verified Member #6 (Retiree / 60+ Beginner): photo, app screen, Apple payout dashboard & quote", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"I love this one — a retiree who genuinely thought modern technology had passed them by. With plain-English prompts and weekly clinics, they published a clean utility app in a niche they already knew by heart.\"", "theme": "white"}, {"num": 58, "timestamp": "64:00 – 64:50", "sync_badge": "RAPID PROOF WALL #4", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: Complete Non-Technical First-Timer", "placeholder": "S17 · PLACEHOLDER – Verified Member #7 (Zero Prior Online Income): photo, app screen, Apple payout dashboard & quote", "chat_sync": "**[CHAT DROP #10 at 64:30]** — 100-Niche Vault + $500 Rebate reminder.", "script": "**[ADRIAN FARIS]:**\n\"Another member who had zero prior online income — followed the 1-on-1 Niche Call, used the 100-Niche Vault, and saw their very first Apple App Store subscription payout hit their account.\"", "theme": "white"}, {"num": 59, "timestamp": "64:50 – 65:40", "sync_badge": "RAPID PROOF WALL #5", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Member Proof: International Publisher Collecting Global Payouts", "placeholder": "S18 · PLACEHOLDER – Verified Member #8 (International Publisher): photo, app screen, Apple payout dashboard & quote", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And for everyone watching outside the US — here's an international publisher collecting direct bank payouts from Apple across 175+ countries.\"", "theme": "white"}, {"num": 60, "timestamp": "65:40 – 66:30", "sync_badge": "RAPID PROOF WALL #6", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Inside The Private Community: Real Wins Every Single Week", "placeholder": "S19 · PLACEHOLDER – Private 7 Figure Society community wins collage (6–8 real member chat/post screenshots)", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"And this is what the private publisher community looks like every single week — real members posting their first Apple approvals, their first 5-star reviews, and their monthly payout milestones.\"", "theme": "white"}, {"num": 61, "timestamp": "66:30 – 69:00", "sync_badge": "LIVE-STYLE MEMBER INTERVIEW (PART 1)", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Live Member Spotlight: Welcome Marcus To The Call", "placeholder": "S20 · PLACEHOLDER – Live-style member interview video / still frame (Adrian + Real Member Guest)", "chat_sync": "**[CHAT DROP #11 at 67:00]** — Live member interview starting now! Drop your questions for Marcus.", "script": "**[ADRIAN FARIS]:**\n\"Now, just like I promised at the top of the hour, let's bring **Marcus** live on screen with us! Marcus, thanks for hopping on — tell everyone briefly what you were doing before 7 Figure Society and what almost stopped you from joining.\"\n\n**[MARCUS — REAL MEMBER GUEST PLACEHOLDER]:**\n\"Thanks Adrian! Before this I was working 50 hours a week as a logistics supervisor. I had zero coding skills and honestly I'd been burned by an online course two years earlier, so I was super skeptical. The thing that pushed me over the edge was seeing the live app build and knowing I'd get a 1-on-1 Niche Call within 48 hours so I wouldn't waste months guessing.\"", "theme": "navy"}, {"num": 62, "timestamp": "69:00 – 71:30", "sync_badge": "LIVE-STYLE MEMBER INTERVIEW (PART 2)", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Inside Marcus's First Utility App & Real Results", "placeholder": "S21 · PLACEHOLDER – Guest Member ('Marcus' replacement): live utility app screen & verified Apple Connect payout", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Tell everyone what your first thirty days actually looked like — how many hours a week did you put in, and what happened when Apple approved your app?\"\n\n**[MARCUS — REAL MEMBER GUEST PLACEHOLDER]:**\n\"I did about five hours a week — Saturday mornings and two evenings. My 1-on-1 call nailed down a quiet utility niche I never would have thought of on my own. Using the 12-prompt engine, I submitted within three weeks, claimed my $500 Fast Start Rebate, and when those first recurring Apple subscriptions started showing up without spending a dollar on ads, it completely changed how I look at my future.\"", "theme": "white"}, {"num": 63, "timestamp": "71:30 – 73:30", "sync_badge": "PAYMENT SUPPORT RESCUE #2 (73:00)", "phase": "PHASE 7: RAPID MEMBER PROOF WALL & LIVE-STYLE MEMBER INTERVIEW", "headline": "Marcus's Advice If You're On The Fence Right Now", "placeholder": "", "chat_sync": "**[CHAT DROP #12 at 73:00 — PAYMENT SUPPORT RESCUE #2]** ({{CALENDLY_SUPPORT_URL}})", "script": "**[ADRIAN FARIS]:**\n\"Last question for you Marcus — what would you say to someone sitting in the room right now feeling nervous about pulling the trigger?\"\n\n**[MARCUS — REAL MEMBER GUEST PLACEHOLDER]:**\n\"Honestly? Don't wait another year hoping things magically change. Between the 1-on-1 call, the weekly clinics, the $500 rebate, and the 365-Day Guarantee, the only real risk is staying stuck. Just jump in, publish your first app, and get those 10 reviews.\"\n\n**[ADRIAN FARIS]:**\n\"Appreciate you hugely, Marcus! And reminder everyone — if your card gets flagged or you want help with split-pay, grab a 5-minute Enrollment Desk slot in the chat right now.\"", "theme": "navy"}, {"num": 64, "timestamp": "73:30 – 74:30", "sync_badge": "TRIMMED Q&A OPENER (MAYA RETURNS)", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Live Q&A — Your Top Questions Answered Rapid-Fire", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Maya, I've been going nonstop — jump back in and hit me with the top questions coming through the chat right now so we can clear every single hurdle fast.\"\n\n**[MAYA — CO-HOST / MODERATOR]:**\n\"I'm right here, Adrian — the chat has been flying! Let's run through the five biggest questions people are asking right now so everyone can decide with total clarity.\"", "theme": "navy"}, {"num": 65, "timestamp": "74:30 – 75:45", "sync_badge": "", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: Zero Coding & Will Apple Really Approve AI-Built Apps?", "placeholder": "", "chat_sync": "**[CHAT DROP #13 at 75:00]** — Q&A CTA nudge #1 ({{CHECKOUT_URL}}).", "script": "**[MAYA]:** \"Top question from the chat: *'Do I truly need zero coding skills, and will Apple actually approve an AI-built app?'*\"\n\n**[ADRIAN]:** \"Zero coding — you watched *PawPulse* come together from 12 plain-English answers. And Apple reviews the finished utility, stability, and transparent subscription terms, not whether AI helped write the Swift. Our pre-submission checklist walks you cleanly through approval.\"", "theme": "white"}, {"num": 66, "timestamp": "75:45 – 77:00", "sync_badge": "", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: How Many Hours A Week — And Do I Need A Mac Or iPhone?", "placeholder": "", "chat_sync": "", "script": "**[MAYA]:** \"Next two coming in back-to-back: *'How many hours a week if I work full-time?'* and *'Do I need a Mac or iPhone?'*\"\n\n**[ADRIAN]:** \"Plan on four to six focused hours a week — short lessons built for busy schedules. And zero Mac needed: our cloud build pipeline compiles iOS builds remotely from any Windows PC or laptop.\"", "theme": "white"}, {"num": 67, "timestamp": "77:00 – 78:15", "sync_badge": "", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: Full Pay vs. 3 × $797 Split Pay — And What If My Card Declines?", "placeholder": "", "chat_sync": "**[CHAT DROP #14 at 77:30]** — Q&A CTA nudge #2 (Full Pay vs Split-Pay + Enrollment Desk).", "script": "**[MAYA]:** \"A few folks on checkout are asking: *'What's the difference between Full Pay and the 3-payment split-pay, and what if my bank blocks the card?'*\"\n\n**[ADRIAN]:** \"Identical instant access on both — Full Pay just saves you $394 right away. And if your bank sends a fraud check, approve the text or book a 5-minute Enrollment Desk call in the chat — we hold your seat and all eight bonuses.\"", "theme": "white"}, {"num": 68, "timestamp": "78:15 – 79:25", "sync_badge": "", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: Outside The US? Paid Ads? Any Hidden Costs?", "placeholder": "", "chat_sync": "", "script": "**[MAYA]:** \"Rapid-fire money & location check: *'Does this work outside the US, do I need ad spend, and are there hidden costs?'*\"\n\n**[ADRIAN]:** \"Works globally across 175+ Apple-supported countries via direct bank deposit. Zero paid ads required. And the only outside cost is Apple's standard $99-a-year Developer account — Society App Engine is included for twelve full months.\"", "theme": "white"}, {"num": 69, "timestamp": "79:25 – 80:30", "sync_badge": "MAYA WRAPS Q&A", "phase": "PHASE 8: TRIMMED LIVE Q&A MODERATED BY MAYA", "headline": "Q: 365-Day Profit Guarantee, Free Partner Seat & Optional $147 Vault", "placeholder": "", "chat_sync": "**[CHAT DROP #15 at 80:00]** — Q&A wrap + cohort spots running low.", "script": "**[MAYA]:** \"Last quick cluster before we wrap Q&A: *'Can my spouse join free, is the $147 checkout add-on required, and does the 365-Day Guarantee cover split-pay too?'*\"\n\n**[ADRIAN]:** \"Yes — Bonus #8 includes a free second login for your spouse or partner, the $147 ASO Vault add-on is 100% optional, and the 365-Day Profit Guarantee (100% refund + $500) covers Full Pay and Split Pay identically. The bare minimum is the same for everyone: publish 1 app and get 10 reviews.\"\n\n**[MAYA]:** \"Awesome, thanks Adrian — I'm seeing a wave of new members rolling in right now, so I'll hand it back to you for the final stretch before we close out!\"", "theme": "white"}, {"num": 70, "timestamp": "80:30 – 81:30", "sync_badge": "EMOTIONAL URGENCY BEAT #1", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Thanks Maya — Before We Close, Pause And Look At One Chart", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Thanks Maya — welcome in to everyone who just locked in! Before we close out this room, I want to slow down for sixty seconds and show you one chart that changed how I make every single decision in my life. An eighty-year human life is only four thousand, one hundred and sixty weeks.\"", "theme": "navy"}, {"num": 71, "timestamp": "81:30 – 82:30", "sync_badge": "EMOTIONAL URGENCY BEAT #2 — LIFE IN WEEKS", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Your Life In Weeks", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Look at those little squares. Every single row is one year of your life. The dark rows at the top are already gone — we don't get a single one of them back. That bright orange square right there is today. The honest question isn't whether $797 or $1,997 feels comfortable right now. The honest question is: how many more rows of your life are you willing to trade for 'I'll think about it next year'?\"", "theme": "white"}, {"num": 72, "timestamp": "82:30 – 83:30", "sync_badge": "", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "365 Days From Today Will Arrive Either Way", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Fifty-two squares from now will arrive whether you click the button today or close this tab. You can either look back a year from today with live utility apps paying you monthly — or wish you had started tonight.\"", "theme": "navy"}, {"num": 73, "timestamp": "83:30 – 85:00", "sync_badge": "OFFER REMINDER", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Join 7 Figure Society: $1,997 Full Pay Or 3 × $797 Split Pay", "placeholder": "", "chat_sync": "**[CHAT DROP #16 at 84:00]** — Optional Done-For-You Launch Tier unlocked for fast-action takers!", "script": "**[ADRIAN FARIS]:**\n\"Before we close, here's the offer one more time. You can join **7 Figure Society** with **$1,997 Full Pay** — which saves you $394, and is just $1,497 net after your $500 Fast Start Rebate — or with **Split Pay, 3 monthly payments of $797** ($797 today, $2,391 total). Either way you get identical instant access to the complete system, all eight session bonuses, and the same written 365-Day Profit Guarantee.\"", "theme": "navy"}, {"num": 74, "timestamp": "85:00 – 86:30", "sync_badge": "", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Choose How You Pay: Full Pay Or Split Pay", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here are both ways to pay, side by side. **Full Pay is $1,997** — one payment, save $394. **Split Pay is 3 monthly payments of $797** — $797 today, $2,391 total. Either way you get everything: the curriculum, 12-month App Engine, 1-on-1 Niche Call, 52 weekly clinics, all eight bonuses, the $500 Fast Start Rebate, and our 365-Day Profit Guarantee.\"", "theme": "white"}, {"num": 75, "timestamp": "86:30 – 87:30", "sync_badge": "LIMITED-SPOTS FINAL WARNING", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Only A Few Of Those 33 Partner Spots Left", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Quick check before we close: there are only a few of those 33 partner spots left for this intake. When they're gone, the enrollment button comes down so our senior team can deliver every single 1-on-1 Niche Call within forty-eight hours.\"", "theme": "navy"}, {"num": 76, "timestamp": "87:30 – 88:30", "sync_badge": "", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Your Next 48 Hours Start The Moment You Click", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Here's what happens the second you click below: minutes from now your portal, Society App Engine, and all eight bonuses unlock. Within forty-eight hours you're on your private 1-on-1 Niche Call. And within thirty days you submit App #1 and collect your $500 Fast Start Rebate.\"", "theme": "white"}, {"num": 77, "timestamp": "88:30 – 89:15", "sync_badge": "", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "Everything Included: $23,285 Value · Protected For 365 Days", "placeholder": "", "chat_sync": "", "script": "**[ADRIAN FARIS]:**\n\"Everything is on the table: $23,285 in combined value, $1,997 Full Pay (saving $394) or 3 × $797 Split Pay, the $500 Fast Start Rebate, and our written 365-Day Profit Guarantee — 100% refund plus $500 out of our pocket.\"", "theme": "white"}, {"num": 78, "timestamp": "89:15 – 90:00", "sync_badge": "LAST CALL (89:45) & 90:00 CLOSE", "phase": "PHASE 9: YOUR LIFE IN WEEKS, DONE-FOR-YOU TIER & FINAL LAST CALL", "headline": "LAST CALL — Claim Your 7 Figure Society Seat Now", "placeholder": "", "chat_sync": "**[CHAT DROP #17 at 89:45 — PINNED LAST CALL]** ({{CHECKOUT_URL}}) → 90:00 close.", "script": "**[ADRIAN FARIS]:**\n\"This is officially Last Call — click the button below right now to lock in your **7 Figure Society** seat, all eight session bonuses, your $500 Fast Start Rebate, and your 365-Day Profit Guarantee. Thank you for spending these ninety minutes with Maya and me — I'll see you inside on your 1-on-1 Niche Call!\"", "theme": "navy"}];
     const slideEls = Array.from(document.querySelectorAll('.slide'));
     const total = slideEls.length;
     let current = 0;
